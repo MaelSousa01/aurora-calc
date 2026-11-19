@@ -1,0 +1,15 @@
+{
+  "source": "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/",
+  "languageId": 5,
+  "sourceType": "Official French Pokémon names and game flavor text via PokeAPI",
+  "scope": "Display only; RR numerical move facts are kept separately",
+  "files": [
+    "move_names.csv",
+    "move_flavor_text.csv",
+    "ability_names.csv",
+    "ability_flavor_text.csv",
+    "item_names.csv",
+    "item_flavor_text.csv"
+  ],
+  "generatedAt": "2026-11-19T20:33:43.909Z"
+}

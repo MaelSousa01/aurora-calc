@@ -1,0 +1,3 @@
+import type {Unit} from './tactics';
+/** HP, status, held items and boosts are observations, never inferred here. */
+export const persistentEffectKeys:(keyof Unit)[]=['movesUsed','lastConsumedItem','lostItem','movesPermanent','abilityOverride','originalAbility','typesOverride','statsOverride','movesOverride','originalMoves','copiedPP','transformed','appearance','focusEnergy','laserFocus','lockOn','identified','miracleEye','attractedTo','stockpile','stockpileBoosts','chargeElectric','imprison','grudge','aquaRing','healBlock','embargo','magnetRise','telekinesis','tarShot','octolock','lastReceivedType','powerTrick','charging','recharge','yawnTurns','perishTurns','encoreMove','encoreTurns','disabledMove','disableTurns','torment','ingrain','nightmare','curse','trapped'];

@@ -1,0 +1,7 @@
+import {asBoss,buildPokemon,type Boss} from './engine';
+import {Portrait} from './BossHub';
+import {ItemSprite} from './ItemSprite';
+import {frenchSpecies} from './names';
+import {leadCount} from './leads';
+import {heldItemInfo} from './heldItems';
+export function OpponentPreview({boss,highest}:{boss:Boss;highest:number}){const count=leadCount(boss);return <section className="panel opponent-preview"><div className="section-heading"><div><h2>Équipe adverse — {boss.title}</h2><p>Équipe documentée pour cette variante. {count===2?'Les deux premiers Pokémon sont les leads supposés.':'Le premier Pokémon est le lead supposé.'}</p></div><span>{boss.pokemon.length} Pokémon</span></div><div className="opponent-grid">{boss.pokemon.map((raw,i)=>{const mon=asBoss(raw,highest);let types:string[]=[];try{types=buildPokemon(mon).types;}catch{}return <article className="opponent-card" key={i}><div className="combat-heading"><Portrait species={mon.species}/><div><small>{i<count?`LEAD ${count===2?i+1:''}`:`RÉSERVE ${i+1}`}</small><h3>{frenchSpecies(mon.species)}</h3><p>Niv. {mon.level} · {types.join(' / ')}</p></div></div><dl><div><dt>Talent</dt><dd>{mon.ability||'Non documenté'}</dd></div><div><dt>Nature</dt><dd>{mon.nature||'Non documentée'}</dd></div><div><dt>Objet</dt><dd><ItemSprite name={mon.item}/>{mon.item?heldItemInfo(mon.item).label:'Aucun objet documenté'}</dd></div></dl><ul>{mon.moves.map((move,j)=><li key={j}>{move}</li>)}</ul></article>;})}</div></section>;}

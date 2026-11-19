@@ -1,0 +1,7 @@
+import {installPolicySamples} from './policyCalibration';
+import {Expectimax,asProposal,searchBudgets} from './expectimax';
+import {initialEnemyPP} from './probabilisticRound';
+import {forecastTurn} from './turnForecast';
+import {type Actor,type SearchMemory,type Conditions} from './tactics';
+const planner=new Expectimax();
+self.onmessage=(event:MessageEvent<{calibration?:import('./policyCalibration').PolicySample[];requestId?:string;allies:Actor[];enemies:Actor[];bench:Actor[];conditions:Conditions;horizon:number;enemyReserve?:Actor[];memory?:SearchMemory;mode?:'forecast';actions?:import('./tactics').Action[]}>)=>{const reply=(value:object)=>self.postMessage({...value,requestId:event.data.requestId});try{const j=event.data;installPolicySamples(j.calibration??[]);if(event.data.mode==='forecast'){reply({forecast:forecastTurn(j.allies,j.enemies,j.bench,j.conditions,event.data.actions??[],j.enemyReserve??[])});return;}const state={allies:j.allies,enemies:initialEnemyPP(j.enemies),bench:j.bench,reserve:initialEnemyPP(j.enemyReserve??[]),conditions:j.conditions};const budget=j.horizon>2?searchBudgets.deep:searchBudgets.fast;const search=planner.search(state,{...budget,maxDepth:Math.max(2,Math.min(budget.maxDepth,j.horizon))},j.memory?.recentSwitches??[]);const result=search.ranked.slice(0,3).map((_,i)=>asProposal(search,state,i));reply({result,forecasts:result.length?[forecastTurn(j.allies,j.enemies,j.bench,j.conditions,result[0].actions,j.enemyReserve??[])]:[]});}catch(e){reply({error:e instanceof Error?e.message:String(e)});}};

@@ -1,0 +1,646 @@
+{
+  "source": "https://radicalredtracker.com/tms",
+  "checkedAt": "2026-11-16",
+  "locations": {
+    "CT1": {
+      "move": "Close Combat",
+      "where": "Caverne Azurée",
+      "unavailable": false
+    },
+    "CT2": {
+      "move": "Dragon Claw",
+      "where": "Route 14",
+      "unavailable": false
+    },
+    "CT3": {
+      "move": "Flip Turn",
+      "where": "Azuria — arène",
+      "unavailable": false
+    },
+    "CT4": {
+      "move": "Seed Bomb",
+      "where": "Route 12",
+      "unavailable": false
+    },
+    "CT5": {
+      "move": "Roar",
+      "where": "Route 4",
+      "unavailable": false
+    },
+    "CT6": {
+      "move": "Toxic",
+      "where": "Casino de Céladopole",
+      "unavailable": false
+    },
+    "CT7": {
+      "move": "Heat Wave",
+      "where": "Cramois’Île — Manoir Pokémon 3F.",
+      "unavailable": false
+    },
+    "CT8": {
+      "move": "Zen Headbutt",
+      "where": "Sylphe SARL, 7F",
+      "unavailable": false
+    },
+    "CT9": {
+      "move": "Bullet Seed",
+      "where": "Mont Sélénite 1F",
+      "unavailable": false
+    },
+    "CT10": {
+      "move": "Hidden Power",
+      "where": "Sylphe SARL, 1F",
+      "unavailable": false
+    },
+    "CT11": {
+      "move": "Supercell Slam",
+      "where": "Plateau Indigo",
+      "unavailable": false
+    },
+    "CT12": {
+      "move": "Taunt",
+      "where": "Repaire Rocket, B2F",
+      "unavailable": false
+    },
+    "CT13": {
+      "move": "Ice Beam",
+      "where": "Casino de Céladopole",
+      "unavailable": false
+    },
+    "CT14": {
+      "move": "Blizzard",
+      "where": "Cramois’Île — Manoir Pokémon B1F.",
+      "unavailable": false
+    },
+    "CT15": {
+      "move": "Electroweb",
+      "where": "Forêt de Jade",
+      "unavailable": false
+    },
+    "CT16": {
+      "move": "Light Screen",
+      "where": "Casino de Céladopole",
+      "unavailable": false
+    },
+    "CT17": {
+      "move": "Protect",
+      "where": "Casino de Céladopole",
+      "unavailable": false
+    },
+    "CT18": {
+      "move": "Hydro Pump",
+      "where": "Route 15",
+      "unavailable": false
+    },
+    "CT19": {
+      "move": "Giga Drain",
+      "where": "Céladopole — arène",
+      "unavailable": false
+    },
+    "CT20": {
+      "move": "Hyper Voice",
+      "where": "Casino de Céladopole",
+      "unavailable": false
+    },
+    "CT21": {
+      "move": "Icy Wind",
+      "where": "Azuria — boutique",
+      "unavailable": false
+    },
+    "CT22": {
+      "move": "Weather Ball",
+      "where": "Cramois’Île — Manoir Pokémon B1F.",
+      "unavailable": false
+    },
+    "CT23": {
+      "move": "Iron Head",
+      "where": "Grotte 1F",
+      "unavailable": false
+    },
+    "CT24": {
+      "move": "Thunderbolt",
+      "where": "Casino de Céladopole",
+      "unavailable": false
+    },
+    "CT25": {
+      "move": "Thunder",
+      "where": "Centrale",
+      "unavailable": false
+    },
+    "CT26": {
+      "move": "Earthquake",
+      "where": "Safrania",
+      "unavailable": false
+    },
+    "CT27": {
+      "move": "Return",
+      "where": "Route 12",
+      "unavailable": false
+    },
+    "CT28": {
+      "move": "Dig",
+      "where": "Azuria",
+      "unavailable": false
+    },
+    "CT29": {
+      "move": "Psychic",
+      "where": "Safrania",
+      "unavailable": false
+    },
+    "CT30": {
+      "move": "Shadow Ball",
+      "where": "Lavanville",
+      "unavailable": false
+    },
+    "CT31": {
+      "move": "Brick Break",
+      "where": "Océane",
+      "unavailable": false
+    },
+    "CT32": {
+      "move": "Aura Sphere",
+      "where": "Parc Safari - Western Area.",
+      "unavailable": false
+    },
+    "CT33": {
+      "move": "Reflect",
+      "where": "Casino de Céladopole",
+      "unavailable": false
+    },
+    "CT34": {
+      "move": "Teleport",
+      "where": "Route 3",
+      "unavailable": false
+    },
+    "CT35": {
+      "move": "Flamethrower",
+      "where": "Casino de Céladopole",
+      "unavailable": false
+    },
+    "CT36": {
+      "move": "Sludge Bomb",
+      "where": "Parmanie — arène",
+      "unavailable": false
+    },
+    "CT37": {
+      "move": "High Horsepower",
+      "where": "Route Victoire 2F",
+      "unavailable": false
+    },
+    "CT38": {
+      "move": "Fire Blast",
+      "where": "Cramois’Île — arène",
+      "unavailable": false
+    },
+    "CT39": {
+      "move": "Rock Tomb",
+      "where": "Argenta — arène",
+      "unavailable": false
+    },
+    "CT40": {
+      "move": "Low Kick",
+      "where": "Route 4 — est",
+      "unavailable": false
+    },
+    "CT41": {
+      "move": "Liquidation",
+      "where": "Sylphe SARL, 4F",
+      "unavailable": false
+    },
+    "CT42": {
+      "move": "Facade",
+      "where": "Route 10",
+      "unavailable": false
+    },
+    "CT43": {
+      "move": "Defog",
+      "where": "Route 25",
+      "unavailable": false
+    },
+    "CT44": {
+      "move": "Rest",
+      "where": "Cave Taupiqueur - Entrance from Route 11.",
+      "unavailable": false
+    },
+    "CT45": {
+      "move": "Draining Kiss",
+      "where": "Route 24",
+      "unavailable": false
+    },
+    "CT46": {
+      "move": "Thief",
+      "where": "Diglett Cave - Entrance below Argenta.",
+      "unavailable": false
+    },
+    "CT47": {
+      "move": "Steel Wing",
+      "where": "Azuria — boutique",
+      "unavailable": false
+    },
+    "CT48": {
+      "move": "Hurricane",
+      "where": "Route 12",
+      "unavailable": false
+    },
+    "CT49": {
+      "move": "Leech Life",
+      "where": "Repaire Rocket, B4F",
+      "unavailable": false
+    },
+    "CT50": {
+      "move": "Overheat",
+      "where": "Route Victoire 3F",
+      "unavailable": false
+    },
+    "CT51": {
+      "move": "Roost",
+      "where": "Argenta — musée, vaincre Falkner",
+      "unavailable": false
+    },
+    "CT52": {
+      "move": "Focus Blast",
+      "where": "Route 20",
+      "unavailable": false
+    },
+    "CT53": {
+      "move": "Energy Ball",
+      "where": "Casino de Céladopole",
+      "unavailable": false
+    },
+    "CT54": {
+      "move": "Grassy Glide",
+      "where": "Parc Safari - Center Area",
+      "unavailable": false
+    },
+    "CT55": {
+      "move": "Expanding Force",
+      "where": "Parc Safari - West Area",
+      "unavailable": false
+    },
+    "CT56": {
+      "move": "Air Slash",
+      "where": "Casino de Céladopole",
+      "unavailable": false
+    },
+    "CT57": {
+      "move": "Temper Flare",
+      "where": "Route 2 — est. (Cut HM required)",
+      "unavailable": false
+    },
+    "CT58": {
+      "move": "Rising Voltage",
+      "where": "Parc Safari - Eastern Area.",
+      "unavailable": false
+    },
+    "CT59": {
+      "move": "Dragon Pulse",
+      "where": "Parc Safari - North Area.",
+      "unavailable": false
+    },
+    "CT60": {
+      "move": "Drain Punch",
+      "where": "Safrania Dojo",
+      "unavailable": false
+    },
+    "CT61": {
+      "move": "Will-O-Wisp",
+      "where": "Lavanville Pokémon Tower",
+      "unavailable": false
+    },
+    "CT62": {
+      "move": "Iron Tail",
+      "where": "Route 7 — herbe.",
+      "unavailable": false
+    },
+    "CT63": {
+      "move": "Venoshock",
+      "where": "Route 6",
+      "unavailable": false
+    },
+    "CT64": {
+      "move": "Explosion",
+      "where": "Casino de Céladopole",
+      "unavailable": false
+    },
+    "CT65": {
+      "move": "Shadow Claw",
+      "where": "Casino de Céladopole",
+      "unavailable": false
+    },
+    "CT66": {
+      "move": "Steel Beam",
+      "where": "Casino de Céladopole",
+      "unavailable": false
+    },
+    "CT67": {
+      "move": "Poltergeist",
+      "where": "Route Victoire 1F",
+      "unavailable": false
+    },
+    "CT68": {
+      "move": "Dual Chop",
+      "where": "Sylphe SARL, 11F",
+      "unavailable": false
+    },
+    "CT69": {
+      "move": "Stomping Tantrum",
+      "where": "Océane 2F",
+      "unavailable": false
+    },
+    "CT70": {
+      "move": "Triple Axel",
+      "where": "Îles Écume B1F",
+      "unavailable": false
+    },
+    "CT71": {
+      "move": "Stone Edge",
+      "where": "Argenta — arène",
+      "unavailable": false
+    },
+    "CT72": {
+      "move": "Draco Barrage",
+      "where": "Après la Ligue — Jadielle",
+      "unavailable": false
+    },
+    "CT73": {
+      "move": "Thunder Wave",
+      "where": "Sylphe SARL, 2F",
+      "unavailable": false
+    },
+    "CT74": {
+      "move": "Gyro Ball",
+      "where": "Casino de Céladopole",
+      "unavailable": false
+    },
+    "CT75": {
+      "move": "Knock Off",
+      "where": "Casino de Céladopole",
+      "unavailable": false
+    },
+    "CT76": {
+      "move": "Earth Power",
+      "where": "Parc Safari - Eastern Area.",
+      "unavailable": false
+    },
+    "CT77": {
+      "move": "Thunder Punch",
+      "where": "Route 24",
+      "unavailable": false
+    },
+    "CT78": {
+      "move": "Low Sweep",
+      "where": "Mont Sélénite B2F",
+      "unavailable": false
+    },
+    "CT79": {
+      "move": "Dark Pulse",
+      "where": "Casino de Céladopole",
+      "unavailable": false
+    },
+    "CT80": {
+      "move": "Rock Slide",
+      "where": "Grotte B1F",
+      "unavailable": false
+    },
+    "CT81": {
+      "move": "X-Scissor",
+      "where": "Forêt de Jade. (Rock Smash HM required)",
+      "unavailable": false
+    },
+    "CT82": {
+      "move": "Sleep Talk",
+      "where": "Casino de Céladopole",
+      "unavailable": false
+    },
+    "CT83": {
+      "move": "Scald",
+      "where": "Casino de Céladopole",
+      "unavailable": false
+    },
+    "CT84": {
+      "move": "Poison Jab",
+      "where": "Casino de Céladopole",
+      "unavailable": false
+    },
+    "CT85": {
+      "move": "Future Sight",
+      "where": "Route 13",
+      "unavailable": false
+    },
+    "CT86": {
+      "move": "Grass Knot",
+      "where": "Céladopole — arène",
+      "unavailable": false
+    },
+    "CT87": {
+      "move": "Aerial Ace",
+      "where": "Azuria — boutique",
+      "unavailable": false
+    },
+    "CT88": {
+      "move": "Pluck",
+      "where": "Azuria — boutique",
+      "unavailable": false
+    },
+    "CT89": {
+      "move": "U-Turn",
+      "where": "Route 25 — est",
+      "unavailable": false
+    },
+    "CT90": {
+      "move": "Gunk Shot",
+      "where": "Manoir Pokémon 1F",
+      "unavailable": false
+    },
+    "CT91": {
+      "move": "Flash Cannon",
+      "where": "Casino de Céladopole",
+      "unavailable": false
+    },
+    "CT92": {
+      "move": "Volt Switch",
+      "where": "Carmin sur Mer — arène",
+      "unavailable": false
+    },
+    "CT93": {
+      "move": "Dragon Tail",
+      "where": "Casino de Céladopole",
+      "unavailable": false
+    },
+    "CT94": {
+      "move": "Scale Shot",
+      "where": "Après la Ligue — One Island - Mt. Ember",
+      "unavailable": false
+    },
+    "CT95": {
+      "move": "Cosmic Power",
+      "where": "Après la Ligue — Three Island",
+      "unavailable": false
+    },
+    "CT96": {
+      "move": "Bulldoze",
+      "where": "Route 5",
+      "unavailable": false
+    },
+    "CT97": {
+      "move": "Frost Breath",
+      "where": "Après la Ligue — Îles Écume",
+      "unavailable": false
+    },
+    "CT98": {
+      "move": "Fire Punch",
+      "where": "Route 11",
+      "unavailable": false
+    },
+    "CT99": {
+      "move": "Wild Charge",
+      "where": "Route 10",
+      "unavailable": false
+    },
+    "CT100": {
+      "move": "Dual Wingbeat",
+      "where": "Route 16",
+      "unavailable": false
+    },
+    "CT101": {
+      "move": "Ice Punch",
+      "where": "Route 9",
+      "unavailable": false
+    },
+    "CT102": {
+      "move": "Dazzling Gleam",
+      "where": "Casino de Céladopole",
+      "unavailable": false
+    },
+    "CT103": {
+      "move": "Sludge Wave",
+      "where": "Après la Ligue — Rock Tunnel entrance near Centrale.",
+      "unavailable": false
+    },
+    "CT104": {
+      "move": "Psyshock",
+      "where": "Route 7/8 Underground Path",
+      "unavailable": false
+    },
+    "CT105": {
+      "move": "Psychic Noise",
+      "where": "Repaire Rocket, B3F",
+      "unavailable": false
+    },
+    "CT106": {
+      "move": "Acrobatics",
+      "where": "Route 8",
+      "unavailable": false
+    },
+    "CT107": {
+      "move": "Terrain Pulse",
+      "where": "Introuvable dans RR 4.1.",
+      "unavailable": true
+    },
+    "CT108": {
+      "move": "Snarl",
+      "where": "Azuria — boutique",
+      "unavailable": false
+    },
+    "CT109": {
+      "move": "Superpower",
+      "where": "Centrale",
+      "unavailable": false
+    },
+    "CT110": {
+      "move": "Scorching Sands",
+      "where": "Casino de Céladopole",
+      "unavailable": false
+    },
+    "CT111": {
+      "move": "Vacuum Wave",
+      "where": "Azuria — boutique",
+      "unavailable": false
+    },
+    "CT112": {
+      "move": "Misty Explosion",
+      "where": "Après la Ligue — One Island",
+      "unavailable": false
+    },
+    "CT113": {
+      "move": "Play Rough",
+      "where": "Centre commercial de Céladopole 3F",
+      "unavailable": false
+    },
+    "CT114": {
+      "move": "Heat Crash",
+      "where": "Route 17",
+      "unavailable": false
+    },
+    "CT115": {
+      "move": "Body Press",
+      "where": "Sylphe SARL, 5F",
+      "unavailable": false
+    },
+    "CT116": {
+      "move": "Trick Room",
+      "where": "Safrania — arène",
+      "unavailable": false
+    },
+    "CT117": {
+      "move": "Brave Bird",
+      "where": "Céladopole — hôtel",
+      "unavailable": false
+    },
+    "CT118": {
+      "move": "Steel Roller",
+      "where": "Introuvable dans RR 4.1.",
+      "unavailable": true
+    },
+    "CT119": {
+      "move": "Draco Meteor",
+      "where": "Jadielle — arène",
+      "unavailable": false
+    },
+    "CT120": {
+      "move": "Ice Spinner",
+      "where": "Jadielle",
+      "unavailable": false
+    },
+    "CS1": {
+      "move": "Cut",
+      "where": "Océane : capitaine dans sa cabine.",
+      "unavailable": false
+    },
+    "CS2": {
+      "move": "Fly",
+      "where": "Route 16 : maison au nord-ouest.",
+      "unavailable": false
+    },
+    "CS3": {
+      "move": "Surf",
+      "where": "Parc Safari, zone 3 : maison de repos au nord.",
+      "unavailable": false
+    },
+    "CS4": {
+      "move": "Strength",
+      "where": "Parmanie : rendre la Dent d’Or au gardien.",
+      "unavailable": false
+    },
+    "CS5": {
+      "move": "Flash",
+      "where": "Route 2 : assistant du professeur dans la porte est.",
+      "unavailable": false
+    },
+    "CS6": {
+      "move": "Rock Smash",
+      "where": "Parmanie : vaincre Brendan devant le Parc Safari.",
+      "unavailable": false
+    },
+    "CS7": {
+      "move": "Waterfall",
+      "where": "Après la Ligue : vieil homme aux Sources Braises, Île 1.",
+      "unavailable": false
+    },
+    "CS8": {
+      "move": "Rock Climb",
+      "where": "Introuvable dans RR 4.1.",
+      "unavailable": true
+    }
+  }
+}

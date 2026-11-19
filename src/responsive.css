@@ -1,0 +1,128 @@
+/* Shared viewport rules also cover deferred feature styles. Keep selectors
+   scoped to the shell so lazy stylesheet loading cannot undo these layouts. */
+.shell .workspace,.shell main,.shell main section,.shell .panel,
+.shell .heading-row>div,.shell .journal>div,.shell .mon-main>div{min-width:0}
+.shell main{overflow-wrap:anywhere}
+.shell .search{max-width:100%;min-width:0}
+.shell .search input{width:100%;min-width:0}
+.shell .filters,.shell footer,.shell .progress-caption{flex-wrap:wrap}
+.shell .combat-launch>label{min-width:min(250px,100%)}
+.shell .combat-launch>div{min-width:0}
+.shell .selection-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,245px),1fr))}
+.shell .selection-mon>span,.shell .fight-label,.shell .combat-heading>div{min-width:0}
+.shell .advisor-table,.shell .matchup-table,.shell .collection-machine-table{max-width:100%;overflow-x:auto}
+.shell .ai-decisions{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.shell .compat-creature{min-height:100px}
+.shell .compat-creature .portrait,.shell .compat-creature .portrait img{width:100px;height:100px}
+.shell .compat-panel-title{flex-wrap:wrap}
+.shell .compat-damage-row>.calculator-hint{overflow-wrap:anywhere}
+.shell .compat-ivs>summary{max-width:100%;white-space:normal}
+.shell .compat-weather{flex-wrap:wrap}
+.shell .compat-stat-tiles select{max-width:100%}
+.shell .compat-footer{flex-wrap:wrap}
+.shell .save-actions{display:flex;flex-direction:column;gap:10px;min-width:0}
+.shell .save-actions button{white-space:normal;justify-content:center}
+.shell .collection-tools{margin:16px 0 24px;color:#93a8bd;font-size:13px}
+.shell .collection-tools summary{cursor:pointer;width:fit-content}
+.shell .collection-tools .actions{justify-content:flex-start;margin-top:12px;flex-wrap:wrap}
+.shell .calculator-combat-picker{margin-bottom:16px;padding:12px 16px}
+.shell .calculator-combat-picker label{display:flex;align-items:center;gap:14px;font-size:14px;color:#a0b7cb}
+.shell .calculator-combat-picker select{width:100%;min-width:0;flex:1;max-width:700px}
+
+/* Boss preparation uses reading-sized text on every viewport. Scope these
+   rules to the fight list rather than changing the calculator's shared styles. */
+.shell .boss-toolbar p,.shell .progress-caption,.shell .fight-label p,
+.shell .fight-controls label,.shell .fight-controls select,
+.shell .fight-list .cap-badge,.shell .fight-list .battle-effect,
+.shell .fight-list .fineprint,.shell .readiness-heading p{font-size:14px;line-height:1.6}
+.shell .fight-label h3,.shell .boss-card-heading h3,.shell .readiness-heading h3{font-size:18px;line-height:1.4}
+.shell .fight-label h3 small,.shell .fight-index,.shell .boss-card-heading small,
+.shell .fight-list .type-pill,.shell .type-relations>div>small{font-size:12px}
+.shell .boss-detail-card dl>div,.shell .boss-moves{font-size:14px;line-height:1.6}
+.shell .boss-detail-card dl>div{flex-wrap:wrap}
+.shell .boss-moves{grid-template-columns:repeat(2,minmax(0,1fr))}
+.shell .boss-stat-grid small{font-size:11px}
+.shell .boss-stat-grid b{font-size:16px}
+.shell .fight-list .calc-shortcut{font-size:13px;white-space:normal}
+.shell .fight-list .pick h3{font-size:16px}
+.shell .fight-list .pick p,.shell .fight-list .pick button,
+.shell .fight-list .matchup-table td,.shell .fight-list .matchup-table th{font-size:13px;line-height:1.6}
+.shell .fight-label h3{flex-wrap:wrap}
+.shell .type-relations>div>small{width:82px}
+.shell .boss-toolbar .checkbox,.shell .fight-list .fineprint,.shell .fight-list .notice{font-size:14px!important;line-height:1.6}
+.shell .fight-list .team-weakness>small{font-size:13px}
+.shell .fight-list .matchup-table td b,.shell .fight-list .matchup-table td span{font-size:inherit}
+
+@media(max-width:1300px){
+ .shell .battle-compact.is-double .combat-panels{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:1000px){
+ .shell .compat-panels{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"left right" "field field"}
+ .shell .compat-panels>section:first-child{grid-area:left}
+ .shell .compat-panels>section:nth-child(2){grid-area:field}
+ .shell .compat-panels>section:last-child{grid-area:right}
+ .shell .compat-stat-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .shell .boss-toolbar>div:first-child{flex-basis:100%}
+}
+@media(max-width:700px){
+ .shell{flex-direction:column}
+ .shell .sidebar{position:static;width:100%;height:auto;min-height:0;padding:12px;align-items:stretch;gap:10px}
+ .shell .brand{margin:0;padding:0;align-self:flex-start}
+ .shell .brand>span:not(.brand-mark){display:block}
+ .shell .run-label,.shell .sidebar-bottom{display:none}
+ .shell .sidebar nav{display:flex;width:100%;margin:0;gap:6px;overflow-x:auto;padding-bottom:4px}
+ .shell .sidebar nav button{flex:0 0 auto;justify-content:center;gap:7px;padding:12px 10px;font-size:12px;white-space:nowrap;min-height:44px}
+ .shell .sidebar nav svg{width:17px;height:17px}
+ .shell .workspace{margin-left:0;width:100%}
+ .shell .topbar{height:auto;min-height:54px;padding:12px;gap:10px;flex-wrap:wrap}
+ .shell main{padding:22px 12px 0}
+ .shell .heading-row{gap:12px}
+ .shell .heading-row h1{font-size:clamp(23px,6vw,32px)}
+ .shell .import-banner{padding:16px;gap:12px}
+ .shell .import-copy{min-width:0;flex:1 1 160px}
+ .shell .import-banner>.primary{margin-left:0;width:100%}
+ .shell .save-actions{flex-basis:100%;width:100%}
+ .shell .calculator-combat-picker label{flex-direction:column;align-items:stretch;gap:8px}
+ .shell .banner-tags{flex-wrap:wrap}
+ .shell .filters{gap:10px}
+ .shell .section-heading{flex-wrap:wrap}
+ .shell .section-heading>.search{width:100%}
+ .shell .panel{padding:16px}
+ .shell .combat-launch{gap:14px}
+ .shell .combat-launch>label{flex-basis:100%}
+ .shell .combat-launch .primary{white-space:normal}
+ .shell .combat-panels,.shell .battle-compact .combat-panels,.shell .battle-compact.is-double .combat-panels,
+ .shell .forecast-columns,.shell .battle-compact .forecast-columns,.shell .advisor-trio,.shell .priority-grid{grid-template-columns:minmax(0,1fr)}
+ .shell .compat-panels{grid-template-columns:minmax(0,1fr);grid-template-areas:"left" "field" "right"}
+ .shell .compat-damage-columns{grid-template-columns:minmax(0,1fr);gap:14px}
+ .shell .compat-panel{padding:14px}
+ .shell .compat-weather{display:flex;flex-wrap:wrap}
+ .shell .compat-identity-row{grid-template-columns:minmax(0,1fr) 60px}
+ .shell .compat-identity-row>:last-child{grid-column:1/-1}
+ .shell .compat-build-row{grid-template-columns:minmax(0,1fr)}
+ .shell .compat-build-row>select{grid-column:auto}
+ .shell .compat-hp{flex-wrap:wrap}
+ .shell .compat-speed{flex-wrap:wrap}
+ .shell .fight-summary{flex-wrap:wrap;gap:10px;padding:14px}
+ .shell .fight-label{min-width:0;flex:1 1 160px}
+ .shell .team-strip{flex-wrap:wrap;max-width:100%}
+ .shell .fight-body{padding:14px}
+ .shell .boss-detail-grid{grid-template-columns:minmax(0,1fr)}
+ .shell .boss-moves{grid-template-columns:minmax(0,1fr)}
+ .shell .boss-stat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .shell .fight-controls select{max-width:100%;width:100%}
+ .shell footer{gap:12px;font-size:9px;line-height:1.6}
+ .shell .overlay{padding:8px}
+ .shell .detail{max-width:100%;max-height:calc(100dvh - 16px)}
+ .shell .detail-meta,.shell .pokemon-meta{grid-template-columns:minmax(0,1fr)}
+ .shell .toxic-spikes-controls fieldset{min-width:0;flex-wrap:wrap}
+ .shell .compat-toggle,.shell .compat-hazards>summary,.shell .compat-extra>summary{white-space:normal}
+ .shell .battle-compact.is-double .forecast-side:has(.forecast-card:nth-of-type(2)){grid-template-columns:minmax(0,1fr)}
+ .shell .observation-panel,.shell .battle-compact .observation-panel{grid-template-columns:minmax(0,1fr)}
+ .shell .actions{flex-wrap:wrap}
+}
+@media(max-width:380px){
+ .shell .stats-grid{grid-template-columns:minmax(0,1fr)}
+ .shell .compat-damage-row{grid-template-columns:100px minmax(0,1fr);gap:8px;padding:9px}
+ .shell .boss-stat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}

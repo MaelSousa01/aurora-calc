@@ -1,0 +1,14 @@
+import {useState} from 'react';
+import {createRoot} from 'react-dom/client';
+import {Observe} from './TacticalBattle';
+import {ReplacementPicker} from './ReplacementPicker';
+import {asBoss} from './engine';
+import {savedUnit} from './movePP';
+import {toggleForced,startObservation} from './switchObservation';
+import {BattleEffectContext} from './BattleEffectContext';
+import type {Actor} from './tactics';
+import './style.css';import './wide.css';import './companion.css';import './battle-friendly.css';import './battle-compact.css';
+function make(key:string,species:string,moves:string[]):Actor{const mon=asBoss({species,level:'50',nature:'Hardy',ability:'',item:'Oran Berry',moves},50);return {key,mon,unit:savedUnit(mon)};}
+const a=make('a-1','Raichu',['Volt Switch','Thunderbolt']),b=make('a-2','Blastoise',['Surf']),e=make('e-0','Snorlax',['Tackle']),f=make('e-1','Pikachu',['Thunderbolt']);
+function Review(){const [mode,setMode]=useState('pivot'),[row,setRow]=useState(()=>startObservation(a,0,'ally',{actor:a.key,kind:'attack',move:'Volt Switch',switchTo:b.key,target:e.key},[a,b])),[chosen,setChosen]=useState('');return <BattleEffectContext.Provider value={{actors:[a,b,e,f],showAll:true}}><main className="guided-battle battle-friendly battle-compact" style={{maxWidth:1100,margin:'20px auto',padding:12}}><h1>Revue du combat</h1><p>Données fictives, sans accès à votre sauvegarde. Tester à 100 % de zoom, puis en fenêtre étroite.</p><label>Parcours<select value={mode} onChange={ev=>{setMode(ev.target.value);setChosen('');const next=startObservation(a,0,'ally',{actor:a.key,kind:ev.target.value==='switch'?'switch':'attack',move:ev.target.value==='switch'?'Switch':'Volt Switch',target:e.key},[a,b]);if(ev.target.value==='forced'){next.action={actor:a.key,kind:'attack',move:'Thunderbolt',target:e.key};Object.assign(next,toggleForced(next,a,true));}if(ev.target.value==='effects')next.after={...next.after,perishTurns:1,confusionTurns:2};setRow(next);}}><option value="pivot">Pivot en double</option><option value="switch">Changement volontaire</option><option value="ko">Entrée après K.-O.</option><option value="forced">Changement forcé subi</option><option value="effects">Compteurs actifs</option></select></label>{mode==='ko'?<><ReplacementPicker allies={[a]} enemies={[{...e,unit:{...e.unit,hp:0}}]} bench={[b]} reserve={[f]} finished={false} onChoose={(_,__,key)=>setChosen(key)}/>{chosen&&<p role="status">Entrant confirmé : Pikachu. Aucun tour supplémentaire.</p>}</>:<Observe actor={a} row={row} onChange={setRow} all={[a,b]} active={[a.key]} foes={[e,f]}/>}<p>À vérifier : cible du pivot, choix de l’entrant, conservation des PV lors d’un second clic, objet accessible, compteurs modifiables au clavier.</p></main></BattleEffectContext.Provider>};
+createRoot(document.getElementById('root')!).render(<Review/>);

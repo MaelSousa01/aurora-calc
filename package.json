@@ -1,0 +1,33 @@
+{
+  "name": "radical-red-companion",
+  "version": "0.47.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "prebuild": "node scripts/sync-collection-dex.mjs",
+    "predev": "node scripts/sync-collection-dex.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "rr-damage-calc": "file:vendor/rr-damage-calc-1.0.0.tgz"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.5.0",
+    "esbuild": "0.25.12",
+    "tailwindcss": "^4.1.0",
+    "typescript": "~5.8.3",
+    "vite": "^6.3.0",
+    "vitest": "4.1.12"
+  },
+  "overrides": {
+    "esbuild": "$esbuild"
+  }
+}

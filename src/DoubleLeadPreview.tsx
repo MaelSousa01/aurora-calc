@@ -1,0 +1,21 @@
+import {useEffect,useState} from 'react';
+import type {Mon} from './model';
+import type {Boss} from './engine';
+import type {DoubleOpening,PairOpening} from './openingBattle';
+import type {Action} from './tactics';
+import {frenchSpecies} from './names';
+export function useDoubleOpening(mons:Mon[],boss:Boss|undefined,highest:number,enabled:boolean){
+ const [result,setResult]=useState<DoubleOpening|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[progress,setProgress]=useState('');
+ const signature=JSON.stringify(mons);
+ useEffect(()=>{setResult(null);setError('');setProgress('');if(!enabled||!boss||mons.length<2){setBusy(false);return;}setBusy(true);const worker=new Worker(new URL('./opening.worker.ts',import.meta.url),{type:'module'});let active=true;
+  worker.onmessage=e=>{if(!active)return;const data=e.data;if(data.type==='progress')setProgress(`${data.done} / ${data.total} paires`);else{if(data.type==='result')setResult(data.result);else setError(data.error);setBusy(false);worker.terminate();}};
+  worker.onerror=()=>{if(active){setError('Analyse des paires interrompue. Les leads restent modifiables.');setBusy(false);}worker.terminate();};worker.postMessage({mons,boss,highest});return()=>{active=false;worker.terminate();};
+ },[signature,boss?.id,highest,enabled]);
+ return {result,busy,error,progress};
+}
+function actionText(action:Action,mons:Mon[],boss:Boss){const actor=mons.find(m=>'a-'+m.id===action.actor);const target=action.target?.startsWith('e-')?boss.pokemon[Number(action.target.slice(2))]?.species:mons.find(m=>'a-'+m.id===action.target)?.species;return `${frenchSpecies(actor?.species??action.actor)} : ${action.move}${target?' → '+frenchSpecies(target):''}`;}
+export function DoubleLeadPreview({result,ids,mons,boss,onChoose}:{result:DoubleOpening;ids:string[];mons:Mon[];boss:Boss;onChoose:(ids:string[])=>void}){
+ const pair=result.pairs.find(p=>p.ids.length===ids.length&&p.ids.every(id=>ids.includes(id))),best=result.pairs[0],alternative=result.pairs.find(p=>!p.ids.every(id=>ids.includes(id)));
+ function line(p:PairOpening){return <>{p.plan.unresolved?<p className="error-text">Mécanique non résolue : la survie de cette ouverture n’est pas validée.</p>:p.plan.expectimax?<p className="fineprint">Risque de perte estimé sur l’horizon exploré : {(100*p.plan.expectimax.value.loss).toFixed(1)} %. Branches et modèle partiels ; aucune garantie de survie.</p>:<p className={p.plan.deaths?'error-text':'green'}>{p.plan.deaths?`${p.plan.deaths} K.-O. allié(s) dans le pire scénario évalué`:'Aucun K.-O. allié dans les scénarios évalués'} · marge minimale {p.plan.minMargin.toFixed(0)} % · {p.plan.enemyKOs} K.-O. adverse(s) minimum.</p>}<ol>{p.plan.actions.map(a=><li key={a.actor}>{actionText(a,mons,boss)}</li>)}</ol><p className="fineprint">{p.plan.scenarios} scénarios pour ce plan · {p.entryScenarios} états d’entrée. {p.truncated?'Limite de recherche atteinte : toutes les actions n’ont pas été comparées.':''}</p></>;}
+ return <section className="battle-top-six"><h3>Ouverture double : les quatre actifs sont simulés</h3><p>{result.pairsCompared} paires comparées. Les conseils ci-dessous correspondent aux leads actuellement sélectionnés.</p>{pair?line(pair):<p>Choisissez deux leads distincts pour afficher leur plan.</p>}{best&&<button className="secondary" onClick={()=>onChoose(best.ids)}>Utiliser la meilleure paire évaluée : {best.ids.map(id=>frenchSpecies(mons.find(m=>m.id===id)?.species??id)).join(' + ')}</button>}{alternative&&<details><summary>Autre paire à comparer : {alternative.ids.map(id=>frenchSpecies(mons.find(m=>m.id===id)?.species??id)).join(' + ')}</summary>{line(alternative)}<button className="secondary" onClick={()=>onChoose(alternative.ids)}>Choisir cette alternative</button></details>}{pair?.alternative&&<details><summary>Autre plan pour vos deux leads</summary><ol>{pair.alternative.actions.map(a=><li key={a.actor}>{actionText(a,mons,boss)}</li>)}</ol><p>{pair.alternative.deaths} K.-O. allié(s) maximum · marge {pair.alternative.minMargin.toFixed(0)} %.</p></details>}<details><summary>Hypothèses et risques</summary>{[...result.warnings,...(pair?.plan.warnings??[])].map((w,i)=><p className="fineprint" key={i}>{w}</p>)}</details></section>;
+}
