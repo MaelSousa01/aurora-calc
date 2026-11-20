@@ -13,6 +13,7 @@ import {CalculatorHint} from './CalculatorHint';
 import {calculatorLabel,calculatorCanonical} from './calculatorLabels';
 import {calculatorEntryBoosts,calculatorBoostChoices} from './calculatorEntryBoosts';
 import {BattleReadiness} from './BattleReadiness';
+import {CalculatorTypeChart} from './CalculatorTypeChart';
 const statLabels:Record<string,string>={hp:'PV',atk:'Attaque',def:'Défense',spa:'Atq. Spé.',spd:'Déf. Spé.',spe:'Vitesse'};
 const statKeys=['hp','atk','def','spa','spd','spe'] as const;
 const statuses=[['','Aucun'],['brn','Brûlure'],['par','Paralysie'],['psn','Poison'],['tox','Poison grave'],['slp','Sommeil'],['frz','Gelure']];
@@ -65,7 +66,7 @@ function CompactFighter({value:f,opponent,change,selector,side}:{value:Fighter|n
  let p:ReturnType<typeof buildPokemon>|undefined,neutral:ReturnType<typeof buildPokemon>|undefined;try{p=buildPokemon(f.mon);neutral=buildPokemon({...f.mon,nature:'Hardy'});}catch{}
  const natural=p?.types??[];const firstType=f.types[0]??natural[0]??'',secondType=f.types.length?(f.types[1]??''):(natural[1]??'');const max=p?.maxHP()??1;
  return <>
-  <div className="compat-creature"><Portrait key={f.mon.species} species={f.mon.species}/><div><strong>{frenchSpecies(f.mon.species)}</strong><small>Niveau {f.mon.level}</small></div></div>
+  <div className="compat-creature"><Portrait key={f.mon.species} species={f.mon.species}/><div className="compat-creature-info"><strong>{frenchSpecies(f.mon.species)}</strong><small>Niveau {f.mon.level}</small><CalculatorTypeChart value={f}/></div></div>
   <div className="compat-identity-row">{selector}<input aria-label={`Niveau ${side}`} type="number" min={1} max={100} value={f.mon.level} onChange={e=>updateMon({level:Math.max(1,Math.min(100,Number(e.target.value)||1))})}/><select aria-label={`Nature ${side}`} value={f.mon.nature} onChange={e=>updateMon({nature:e.target.value})}>{natures.map(n=><option key={n} value={n}>{natureLabel(n)}</option>)}</select></div>
   <div className="compat-build-row"><CalculatorHint kind="abilities" value={f.mon.ability}><input aria-label={'Talent '+side} list="rr-abilities" value={calculatorLabel('abilities',f.mon.ability)} placeholder="Talent" onChange={e=>updateMon({ability:calculatorCanonical('abilities',e.target.value)})}/></CalculatorHint><CalculatorHint kind="items" value={f.mon.item}><span className="compat-item-input">{f.mon.item&&<span aria-hidden="true"><ItemSprite name={f.mon.item}/></span>}<input aria-label={'Objet '+side} list="rr-items" value={calculatorLabel('items',f.mon.item)} placeholder="Aucun objet" onChange={e=>updateMon({item:calculatorCanonical('items',e.target.value)})}/></span></CalculatorHint><select aria-label={'Statut '+side} value={f.status} onChange={e=>update({status:e.target.value})}>{statuses.map(([v,t])=><option key={v} value={v}>{t}</option>)}</select></div>
   <div className="compat-field-toggles">{conditionalAbilities[f.mon.ability]&&<label><input type="checkbox" checked={f.abilityOn??initialAbilityOn(f.mon.ability)} onChange={e=>update({abilityOn:e.target.checked})}/>{conditionalAbilities[f.mon.ability]}</label>}{f.mon.item&&<label><input type="checkbox" checked={!!f.itemUsed} onChange={e=>update({itemUsed:e.target.checked})}/>Objet consommé / retiré</label>}</div>
