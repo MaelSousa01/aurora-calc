@@ -1,0 +1,18 @@
+import * as rr from 'rr-damage-calc';
+import {getFinalSpeed} from 'rr-damage-calc/mechanics/util.js';
+import {gen,pokemon,type Fighter,type DuelField} from './duel';
+export const damageTone=(percent:number)=>percent>=75?'danger':percent>=50?'orange':percent>=25?'warning':'safe';
+export function hpGauge(minDamage:number,maxDamage:number,currentPercent=100){
+ const current=Math.max(0,Math.min(100,currentPercent));
+ const remaining=Math.max(0,current-Math.max(0,maxDamage));
+ return {remaining,uncertain:Math.max(0,current-Math.max(0,minDamage))-remaining,lethal:maxDamage>0&&maxDamage>=current,tone:damageTone(maxDamage)};
+}
+export function currentHpPercent(f:Fighter|null){return f?f.hp/pokemon(f).maxHP()*100:100;}
+export function speedAdvantage(ally:Fighter|null|undefined,enemy:Fighter|null|undefined,field:DuelField){
+ if(!ally||!enemy)return null;
+ try{
+  const f=new rr.Field(field),a=getFinalSpeed(gen,pokemon(ally),f,field.attackerSide),e=getFinalSpeed(gen,pokemon(enemy),f,field.defenderSide);
+  const winner=a===e?'tie':(field.trickRoom?a<e:a>e)?'ally':'enemy';
+  return {winner,label:(winner==='tie'?'Égalité de vitesse':winner==='ally'?'Votre Pokémon a l’avantage de vitesse':'L’adversaire a l’avantage de vitesse')+` (${a} / ${e}${field.trickRoom?', Distorsion':''}) — à priorité égale`};
+ }catch{return null;}
+}

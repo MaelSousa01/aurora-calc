@@ -30,6 +30,9 @@
 .shell .compat-weather{flex-wrap:wrap}
 .shell .compat-stat-tiles select{max-width:100%}
 .shell .compat-footer{flex-wrap:wrap}
+.shell .compat-damage-bar .orange-fill{background:#f49a37}
+.shell .compat-damage-bar.is-lethal{background:#a92e3d;outline:1px solid #f16c76}
+.shell .compat-damage-bar.is-lethal i{background:#ed838955}
 .shell .save-actions{display:flex;flex-direction:column;gap:10px;min-width:0}
 .shell .save-actions button{white-space:normal;justify-content:center}
 .shell .collection-tools{margin:16px 0 24px;color:#93a8bd;font-size:13px}
