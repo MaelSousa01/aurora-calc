@@ -30,6 +30,7 @@
 .shell .compat-weather{flex-wrap:wrap}
 .shell .compat-stat-tiles select{max-width:100%}
 .shell .compat-footer{flex-wrap:wrap}
+.shell .compat-panel .compat-sevii-hint{font-size:12px;color:#8e9db8;line-height:1.5;margin:0 0 12px}
 .shell .compat-damage-bar .orange-fill{background:#f49a37}
 .shell .compat-damage-bar.is-lethal{background:#a92e3d;outline:1px solid #f16c76}
 .shell .compat-damage-bar.is-lethal i{background:#ed838955}

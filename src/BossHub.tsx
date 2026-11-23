@@ -1,11 +1,12 @@
 import './boss-calc.css';
-import {useMemo,useState} from 'react';
+import {useEffect,useMemo,useState} from 'react';
+import {portraitSources} from './pokemonSprites';
 import {ArrowRight,Check,ChevronDown,Search,Swords} from 'lucide-react';
 import {asBoss,buildPokemon,rank,trio,type Boss,type Candidate} from './engine';
 import {fightGroups,typeMatchups} from './duel';
 import type {Mon} from './model';
 import dex from './data/types.json';
-export function Portrait({species}:{species:string}){const[n,setN]=useState(0);const slug=species.toLowerCase().replace(/[^a-z0-9-]/g,'');const id=(dex.spriteIds as Record<string,number>)[species];const urls=[`https://play.pokemonshowdown.com/sprites/gen5/${slug}.png`,`https://play.pokemonshowdown.com/sprites/dex/${slug}.png`,`https://raw.githubusercontent.com/JwowSquared/Radical-Red-Pokedex/master/graphics/species/front/${id}.png`];return <span className="portrait">{n<urls.length?<img key={urls[n]} src={urls[n]} alt={species} loading="lazy" onError={()=>setN(n+1)}/>:<Swords size={23}/>}</span>}
+export function Portrait({species}:{species:string}){const[n,setN]=useState(0);useEffect(()=>setN(0),[species]);const urls=portraitSources(species);return <span className="portrait">{n<urls.length?<img key={urls[n]} src={urls[n]} alt={species} loading="lazy" onError={()=>setN(i=>i+1)}/>:<Swords size={23}/>}</span>}
 export function TypePill({type,children}:{type:string;children?:React.ReactNode}){return <span className="type-pill" style={{color:(dex.colors as Record<string,string>)[type],background:(dex.colors as Record<string,string>)[type]+'20'}}>{type}{children}</span>}
 const statNames:Record<string,string>={hp:'PV',atk:'ATQ',def:'DÉF',spa:'ATQ SPÉ',spd:'DÉF SPÉ',spe:'VIT'};
 export function BossHub({mons,highest,done,onDone,onSelect,onCalc,onAdvice}:{mons:Mon[];highest:number;done:string[];onDone:(id:string)=>void;onSelect:(b:Boss)=>void;onAdvice?:(b:Boss)=>void;onCalc:(b:Boss,index:number,allyId?:string)=>void}){
