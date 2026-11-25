@@ -1,3 +1,4 @@
+import type {StarterChoice} from './rivalStarter';
 import type {LearningAnalysis} from './smogon';
 import type {Access} from './advice';
 export type Stats = Record<'hp'|'atk'|'def'|'spa'|'spd'|'spe',number>;
@@ -5,7 +6,7 @@ export type Player = 'A'|'B';
 export interface Mon {learningAnalysis?:LearningAnalysis; id:string; pid:number; otid:number; speciesId:number; species:string; nickname:string; level:number; nature:string; ability:string; abilitySlot:number; item:string; moves:string[]; movePP?:(number|null)[];movePPMax?:number[];currentStatus?:string;sleepTurns?:number; moveIds:number[]; ivs:Stats; evs:Stats; stats:Stats; currentHP:number|null; location:string; met:number; egg:boolean; warnings:string[]; }
 export interface OwnedItem {id:number;name:string;quantity:number;pocket:string;}
 export interface Inventory {items:OwnedItem[];warnings:string[];}
-export interface Roster { importRevision?:string; trainer:string; trainerId:number; counter:number; filename:string; importedAt:string; mons:Mon[]; warnings:string[]; inventory?:Inventory; }
+export interface Roster { starterChoice?:StarterChoice; importRevision?:string; trainer:string; trainerId:number; counter:number; filename:string; importedAt:string; mons:Mon[]; warnings:string[]; inventory?:Inventory; }
 export interface Death { at:string; reason:string; player:Player; name:string; }
 export interface Pair { a:string; b:string; }
 export interface State { version:1; localSessions?:Record<string,string>; advisorAccess?:Access; bossWins?:Partial<Record<Player,string[]>>; rosters:Partial<Record<Player,Roster>>; deaths:Record<string,Death>; pairs:Pair[]; journal:{at:string;text:string}[]; }
