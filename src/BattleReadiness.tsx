@@ -14,7 +14,7 @@ import './battle-readiness.css';
 
 interface Participant{mon:Mon;value:Fighter|null;error?:string;}
 function participant(mon:Mon,override?:Fighter):Participant{
- try{return {mon,value:override??fighter(mon)};}catch(error){return {mon,value:null,error:error instanceof Error?error.message:String(error)};}
+ try{if(override)pokemon(override);return {mon,value:override??fighter(mon)};}catch(error){return {mon,value:null,error:error instanceof Error?error.message:String(error)};}
 }
 export function BattleReadiness({mons,boss,highest,left,right,index,field,onPair}:{mons:Mon[];boss:Boss;highest:number;left:Fighter|null;right:Fighter|null;index:number;field:DuelField;onPair:(ally:Fighter,enemy:Fighter,index:number)=>void}){
  const [open,setOpen]=useState(false),[incoming,setIncoming]=useState(false),[allySlot,setAllySlot]=useState(0),[enemySlot,setEnemySlot]=useState(0);
