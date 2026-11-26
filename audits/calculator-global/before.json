@@ -1,0 +1,95 @@
+{
+  "method": "Catalogue local RR et moteur embarqué ; aucun tour ROM exécuté.",
+  "importedIdentities": 1233,
+  "comparable": 1227,
+  "unknown": [
+    {
+      "id": 838,
+      "name": "Zygarde-C"
+    },
+    {
+      "id": 1235,
+      "name": "Tauros-Aqua"
+    },
+    {
+      "id": 1240,
+      "name": "Tauros-Blaze"
+    },
+    {
+      "id": 1206,
+      "name": "Eternatus-Max"
+    },
+    {
+      "id": 1234,
+      "name": "Tauros-Combat"
+    },
+    {
+      "id": 1191,
+      "name": "Cramorant-Gorg"
+    }
+  ],
+  "mismatch": [
+    {
+      "id": 705,
+      "name": "Jellicent",
+      "resolved": "Jellicent",
+      "differences": [
+        {
+          "stat": "def",
+          "rom": 70,
+          "calculator": 80
+        },
+        {
+          "stat": "spa",
+          "rom": 85,
+          "calculator": 75
+        }
+      ]
+    },
+    {
+      "id": 1370,
+      "name": "Terapagos",
+      "resolved": "Terapagos",
+      "differences": [
+        {
+          "stat": "hp",
+          "rom": 110,
+          "calculator": 90
+        },
+        {
+          "stat": "atk",
+          "rom": 95,
+          "calculator": 65
+        },
+        {
+          "stat": "def",
+          "rom": 110,
+          "calculator": 85
+        },
+        {
+          "stat": "spa",
+          "rom": 105,
+          "calculator": 65
+        },
+        {
+          "stat": "spd",
+          "rom": 110,
+          "calculator": 85
+        },
+        {
+          "stat": "spe",
+          "rom": 85,
+          "calculator": 60
+        }
+      ]
+    }
+  ],
+  "unhandled": [],
+  "damageErrors": [],
+  "freeSelections": 1412,
+  "freeFailures": [],
+  "ordinaryMoves": 827,
+  "unresolvedMoves": [],
+  "abilityChoices": 330,
+  "itemChoices": 557
+}

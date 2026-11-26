@@ -1,0 +1,724 @@
+{
+  "fallback": [
+    {
+      "id": 201,
+      "name": "Unown",
+      "resolved": "Unown",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 412,
+      "name": "Bad Egg",
+      "resolved": null,
+      "classification": "invalid-egg"
+    },
+    {
+      "id": 413,
+      "name": "UNOWNB",
+      "resolved": "Unown",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 414,
+      "name": "UNOWNC",
+      "resolved": "Unown",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 415,
+      "name": "UNOWND",
+      "resolved": "Unown",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 416,
+      "name": "UNOWNE",
+      "resolved": "Unown",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 417,
+      "name": "UNOWNF",
+      "resolved": "Unown",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 418,
+      "name": "UNOWNG",
+      "resolved": "Unown",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 419,
+      "name": "UNOWNH",
+      "resolved": "Unown",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 420,
+      "name": "UNOWNI",
+      "resolved": "Unown",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 421,
+      "name": "UNOWNJ",
+      "resolved": "Unown",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 422,
+      "name": "UNOWNK",
+      "resolved": "Unown",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 423,
+      "name": "UNOWNL",
+      "resolved": "Unown",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 424,
+      "name": "UNOWNM",
+      "resolved": "Unown",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 425,
+      "name": "UNOWNN",
+      "resolved": "Unown",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 426,
+      "name": "UNOWNO",
+      "resolved": "Unown",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 427,
+      "name": "UNOWNP",
+      "resolved": "Unown",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 428,
+      "name": "UNOWNQ",
+      "resolved": "Unown",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 429,
+      "name": "UNOWNR",
+      "resolved": "Unown",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 430,
+      "name": "UNOWNS",
+      "resolved": "Unown",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 431,
+      "name": "UNOWNT",
+      "resolved": "Unown",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 432,
+      "name": "UNOWNU",
+      "resolved": "Unown",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 433,
+      "name": "UNOWNV",
+      "resolved": "Unown",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 434,
+      "name": "UNOWNW",
+      "resolved": "Unown",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 435,
+      "name": "UNOWNX",
+      "resolved": "Unown",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 436,
+      "name": "UNOWNY",
+      "resolved": "Unown",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 437,
+      "name": "UNOWNZ",
+      "resolved": "Unown",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 438,
+      "name": "UNOWN!",
+      "resolved": "Unown",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 465,
+      "name": "Burmy",
+      "resolved": "Burmy",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 466,
+      "name": "Wormadam",
+      "resolved": "Wormadam",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 475,
+      "name": "Shellos",
+      "resolved": "Shellos",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 476,
+      "name": "Gastrodon",
+      "resolved": "Gastrodon",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 502,
+      "name": "Hippopotas",
+      "resolved": "Hippopotas",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 503,
+      "name": "Hippowdon",
+      "resolved": "Hippowdon",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 574,
+      "name": "Unfezant",
+      "resolved": "Unfezant",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 638,
+      "name": "Deerling",
+      "resolved": "Deerling",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 639,
+      "name": "Sawsbuck",
+      "resolved": "Sawsbuck",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 645,
+      "name": "Frillish",
+      "resolved": "Frillish",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 646,
+      "name": "Jellicent",
+      "resolved": "Jellicent",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 707,
+      "name": "Burmy",
+      "resolved": "Burmy",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 720,
+      "name": "Arceus",
+      "resolved": "Arceus",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 721,
+      "name": "Arceus",
+      "resolved": "Arceus",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 722,
+      "name": "Arceus",
+      "resolved": "Arceus",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 724,
+      "name": "Arceus",
+      "resolved": "Arceus",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 726,
+      "name": "Arceus",
+      "resolved": "Arceus",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 728,
+      "name": "Arceus",
+      "resolved": "Arceus",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 729,
+      "name": "Arceus",
+      "resolved": "Arceus",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 730,
+      "name": "Arceus",
+      "resolved": "Arceus",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 731,
+      "name": "Arceus",
+      "resolved": "Arceus",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 732,
+      "name": "Arceus",
+      "resolved": "Arceus",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 733,
+      "name": "Arceus",
+      "resolved": "Arceus",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 734,
+      "name": "Arceus",
+      "resolved": "Arceus",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 735,
+      "name": "Arceus",
+      "resolved": "Arceus",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 738,
+      "name": "Deerling",
+      "resolved": "Deerling",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 739,
+      "name": "Deerling",
+      "resolved": "Deerling",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 741,
+      "name": "Sawsbuck",
+      "resolved": "Sawsbuck",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 742,
+      "name": "Sawsbuck",
+      "resolved": "Sawsbuck",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 751,
+      "name": "Cherrim",
+      "resolved": "Cherrim",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 757,
+      "name": "Keldeo",
+      "resolved": "Keldeo",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 776,
+      "name": "Pyroar",
+      "resolved": "Pyroar",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 818,
+      "name": "Pumpkaboo",
+      "resolved": "Pumpkaboo",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 819,
+      "name": "Gourgeist",
+      "resolved": "Gourgeist",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 833,
+      "name": "Aegislash",
+      "resolved": "Aegislash",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 853,
+      "name": "Pumpkaboo",
+      "resolved": "Pumpkaboo",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 854,
+      "name": "Pumpkaboo",
+      "resolved": "Pumpkaboo",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 856,
+      "name": "Gourgeist",
+      "resolved": "Gourgeist",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 857,
+      "name": "Gourgeist",
+      "resolved": "Gourgeist",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 885,
+      "name": "Steelix",
+      "resolved": "Steelix",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 889,
+      "name": "Tyranitar",
+      "resolved": "Tyranitar",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 908,
+      "name": "Latios",
+      "resolved": "Latios",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 920,
+      "name": "Palkia",
+      "resolved": "Palkia",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 991,
+      "name": "Minior",
+      "resolved": "Minior",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1018,
+      "name": "Magearna",
+      "resolved": "Magearna",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1036,
+      "name": "Exeggcute",
+      "resolved": "Exeggcute",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1038,
+      "name": "Cubone",
+      "resolved": "Cubone",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1043,
+      "name": "Oricorio",
+      "resolved": "Oricorio",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1044,
+      "name": "Oricorio",
+      "resolved": "Oricorio",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1048,
+      "name": "Silvally",
+      "resolved": "Silvally",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1049,
+      "name": "Silvally",
+      "resolved": "Silvally",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1050,
+      "name": "Silvally",
+      "resolved": "Silvally",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1051,
+      "name": "Silvally",
+      "resolved": "Silvally",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1052,
+      "name": "Silvally",
+      "resolved": "Silvally",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1053,
+      "name": "Silvally",
+      "resolved": "Silvally",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1054,
+      "name": "Silvally",
+      "resolved": "Silvally",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1055,
+      "name": "Silvally",
+      "resolved": "Silvally",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1056,
+      "name": "Silvally",
+      "resolved": "Silvally",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1057,
+      "name": "Silvally",
+      "resolved": "Silvally",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1058,
+      "name": "Silvally",
+      "resolved": "Silvally",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1059,
+      "name": "Silvally",
+      "resolved": "Silvally",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1060,
+      "name": "Silvally",
+      "resolved": "Silvally",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1061,
+      "name": "Silvally",
+      "resolved": "Silvally",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1062,
+      "name": "Silvally",
+      "resolved": "Silvally",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1063,
+      "name": "Silvally",
+      "resolved": "Silvally",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1065,
+      "name": "Minior",
+      "resolved": "Minior",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1066,
+      "name": "Minior",
+      "resolved": "Minior",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1067,
+      "name": "Minior",
+      "resolved": "Minior",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1068,
+      "name": "Minior",
+      "resolved": "Minior",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1069,
+      "name": "Minior",
+      "resolved": "Minior",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1070,
+      "name": "Minior",
+      "resolved": "Minior",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1072,
+      "name": "Mimikyu",
+      "resolved": "Mimikyu",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1087,
+      "name": "Pikachu",
+      "resolved": "Pikachu",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1093,
+      "name": "Pikachu",
+      "resolved": "Pikachu",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1094,
+      "name": "Pikachu",
+      "resolved": "Pikachu",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1095,
+      "name": "Pikachu",
+      "resolved": "Pikachu",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1096,
+      "name": "Pikachu",
+      "resolved": "Pikachu",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1097,
+      "name": "Pikachu",
+      "resolved": "Pikachu",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1098,
+      "name": "Pikachu",
+      "resolved": "Pikachu",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1099,
+      "name": "Pikachu",
+      "resolved": "Pikachu",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1190,
+      "name": "Cramorant",
+      "resolved": "Cramorant",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1201,
+      "name": "Eiscue",
+      "resolved": "Eiscue",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1203,
+      "name": "Morpeko",
+      "resolved": "Morpeko",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1214,
+      "name": "Koffing",
+      "resolved": "Koffing",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1224,
+      "name": "Mime Jr.",
+      "resolved": "Mime Jr.",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1248,
+      "name": "Orbeetle",
+      "resolved": "Orbeetle",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1250,
+      "name": "Coalossal",
+      "resolved": "Coalossal",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1261,
+      "name": "Duraludon",
+      "resolved": "Duraludon",
+      "classification": "numeric-form-needs-review"
+    },
+    {
+      "id": 1375,
+      "name": "Chillet",
+      "resolved": "Chillet",
+      "classification": "numeric-form-needs-review"
+    }
+  ],
+  "statChecks": 30825,
+  "statErrors": [],
+  "moveErrors": [],
+  "itemErrors": [],
+  "abilityErrors": [],
+  "method": "Catalogue local RR et moteur embarqué ; aucun tour ROM exécuté.",
+  "importedIdentities": 1233,
+  "comparable": 1233,
+  "unknown": [],
+  "mismatch": [],
+  "unhandled": [],
+  "damageErrors": [],
+  "freeSelections": 1412,
+  "freeFailures": [],
+  "ordinaryMoves": 827,
+  "unresolvedMoves": [],
+  "abilityChoices": 330,
+  "itemChoices": 557
+}
