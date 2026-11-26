@@ -38,3 +38,11 @@ Avant d'ajouter une déduction, vérifier le script d'obtention de l'objet, tout
 `npx vitest run src/saveProgression.test.ts src/combatOptions.test.ts src/campaignReset.test.ts src/rivalStarter.test.ts`
 
 Tests : huit badges isolés, Clair sans Giovanni, absence de rematch, lecture du bloc actif, repli après corruption, permutation physique des secteurs, maintien des décisions manuelles et absence de victoire sans marqueur.
+
+## Rocket de la maison cambriolée — vérification sur pièce jointe
+
+Le script RR actif à 0x09046F2C contient trainerbattle (opcode 0x5C, type 3) pour le dresseur 0x163. Après victoire, le script donne l'objet 0x13C (316, TM28) à 0x09046F48 via setorcopyvar 0x8000 puis giveitem. Le flag de victoire est 0x500 + 0x163 = 0x663 (convention TRAINER_FLAGS_START du moteur). Sa lecture utilise la banque standard de flags, comme les badges.
+
+La sauvegarde réelle fournie contient ce flag, la CT28 et le flag de disparition 0x23F. Seul le flag de victoire 0x663 est utilisé pour la décision : posséder la CT, tenir un objet ou connaître Tunnel ne suffit pas. Groupe validé : progress-17 (DIG HOUSE), jamais progress-14 (NUGGET BRIDGE).
+
+Le lecteur conserve les sources historiques rr41-badge-flags et émet désormais rr41-victory-flags. Les victoires sont toujours recalculées par import et par joueur. Cette extension détecte un combat supplémentaire, sans activer des inférences sur tous les dresseurs précédents.
