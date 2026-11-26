@@ -4,7 +4,7 @@ import type {LearningAnalysis} from './smogon';
 import type {Access} from './advice';
 export type Stats = Record<'hp'|'atk'|'def'|'spa'|'spd'|'spe',number>;
 export type Player = 'A'|'B';
-export interface Mon {learningAnalysis?:LearningAnalysis; id:string; pid:number; otid:number; speciesId:number; species:string; nickname:string; level:number; nature:string; ability:string; abilitySlot:number; item:string; moves:string[]; movePP?:(number|null)[];movePPMax?:number[];currentStatus?:string;sleepTurns?:number; moveIds:number[]; ivs:Stats; evs:Stats; stats:Stats; currentHP:number|null; location:string; met:number; egg:boolean; warnings:string[]; }
+export interface Mon {learningAnalysis?:LearningAnalysis; id:string; pid:number; otid:number; speciesId:number; species:string; nickname:string; level:number; nature:string; ability:string; abilitySlot:number; item:string; moves:string[]; movePP?:(number|null)[];movePPMax?:number[];currentStatus?:string;toxicCounter?:number;sleepTurns?:number; moveIds:number[]; ivs:Stats; evs:Stats; stats:Stats; currentHP:number|null; location:string; met:number; egg:boolean; warnings:string[]; }
 export interface OwnedItem {id:number;name:string;quantity:number;pocket:string;}
 export interface Inventory {items:OwnedItem[];warnings:string[];}
 export interface Roster {progression?:SaveProgression; starterChoice?:StarterChoice; importRevision?:string; trainer:string; trainerId:number; counter:number; filename:string; importedAt:string; mons:Mon[]; warnings:string[]; inventory?:Inventory; }
