@@ -1,0 +1,27 @@
+import trainerRules from './data/progression-trainers.json';
+import {it,expect} from 'vitest';
+import {fixture} from './testFixture';
+import {checksum,readSave} from './parser';
+import {badgeVictories,completedCombats,readSaveProgression} from './saveProgression';
+import {fightGroups} from './duel';
+import {availableCombats} from './combatOptions';
+const setBadge=(bytes:Uint8Array,slot:number,mask:number)=>{const offset=(slot*14+1)*4096;bytes[offset+0xfe4]=mask;new DataView(bytes.buffer).setUint16(offset+4086,checksum(bytes,offset,4080),true);};
+it.each(badgeVictories)('identifie uniquement la victoire de $trainer à partir de son badge',rule=>{
+ const bytes=fixture();setBadge(bytes,1,1<<(rule.flag-0x820));const roster=readSave(bytes.buffer);
+ expect(roster.progression?.victories.map(v=>v.groupId)).toEqual([rule.groupId]);
+ const group=fightGroups.find(g=>g.id===rule.groupId)!;expect(group).toBeDefined();expect(group.name).not.toContain('REMATCH');expect(group.variants[0].category).toBe('Kanto Leaders');
+ expect(group.name.toLowerCase().replace(/[^a-z]/g,'')).toBe(rule.trainer.toLowerCase().replace(/[^a-z]/g,''));
+ const done=completedCombats([],roster.progression);expect(availableCombats(done).some(o=>group.variants.some(b=>b.id===o.boss.id))).toBe(false);
+});
+it('ne déduit pas tous les badges précédents ni les rematchs ou les Giovanni',()=>{const bytes=fixture();setBadge(bytes,1,128);const wins=readSave(bytes.buffer).progression!.victories;expect(wins.map(v=>v.trainer)).toEqual(['Clair']);expect(wins.some(v=>/Giovanni|Rematch/i.test(v.trainer))).toBe(false);});
+it('utilise le bloc valide le plus récent et ignore un bloc plus récent corrompu',()=>{
+ const bytes=fixture();setBadge(bytes,0,1);setBadge(bytes,1,2);expect(readSave(bytes.buffer).progression!.victories[0].trainer).toBe('Misty');bytes[(14+1)*4096+0xfe4]^=4;expect(readSave(bytes.buffer).progression!.victories[0].trainer).toBe('Brock');
+});
+it('respecte les numéros logiques quand les secteurs physiques sont permutés',()=>{const bytes=fixture(),a=15*4096,b=16*4096;setBadge(bytes,1,8);const old=bytes.slice(a,a+4096);bytes.copyWithin(a,b,b+4096);bytes.set(old,b);expect(readSave(bytes.buffer).progression!.victories[0].trainer).toBe('Erika');});
+it("conserve les saisies manuelles sans figer les détections d'un ancien import",()=>{expect(completedCombats(['progress-4','progress-5'],{source:'rr41-badge-flags',victories:[{...badgeVictories[0],reason:'test'}]})).toEqual(['progress-4','progress-5']);expect(completedCombats(['progress-4'],{source:'rr41-badge-flags',victories:[]})).toEqual(['progress-4']);expect(readSave(fixture().buffer).progression?.victories).toEqual([]);expect(readSaveProgression(new Uint8Array(5),new Map())).toBeUndefined();});
+
+it('détecte le Rocket de la CT Tunnel sans valider le Rocket du Pont Pépite',()=>{const bytes=fixture(),offset=15*4096,flag=0x663;bytes[offset+0xee0+(flag>>>3)]|=1<<(flag&7);new DataView(bytes.buffer).setUint16(offset+4086,checksum(bytes,offset,4080),true);const roster=readSave(bytes.buffer),done=completedCombats([],roster.progression);expect(done).toContain('progress-17');expect(done).not.toContain('progress-14');const grunt=fightGroups.find(g=>g.id==='progress-17')!;expect(grunt.location).toBe('DIG HOUSE');expect(availableCombats(done).some(o=>grunt.variants.some(b=>b.id===o.boss.id))).toBe(false);});
+it('ne déduit pas une victoire du seul nom Tunnel dans les attaques ou objets',()=>{const roster=readSave(fixture().buffer);roster.mons[0].moves=['Dig'];roster.inventory={items:[{id:316,name:'TM28',pocket:'tm',quantity:1}],warnings:[]};expect(completedCombats([],roster.progression)).not.toContain('progress-17');});
+
+it.each(trainerRules.rules)('valide uniquement $trainer avec son propre flag de victoire',rule=>{const bytes=fixture(),offset=15*4096,flag=0x500+rule.trainerId;bytes[offset+0xee0+(flag>>>3)]|=1<<(flag&7);new DataView(bytes.buffer).setUint16(offset+4086,checksum(bytes,offset,4080),true);const roster=readSave(bytes.buffer),wins=roster.progression!.victories;expect(wins.map(v=>v.groupId)).toEqual([rule.groupId]);const group=fightGroups.find(g=>g.id===rule.groupId)!;expect(availableCombats(completedCombats([],roster.progression)).some(o=>group.variants.some(b=>b.id===o.boss.id))).toBe(false);});
+it('sépare les flags du musée, du postgame et des rematchs',()=>{const bytes=fixture(),offset=15*4096;for(const id of [43,414]){const flag=0x500+id;bytes[offset+0xee0+(flag>>>3)]|=1<<(flag&7);}new DataView(bytes.buffer).setUint16(offset+4086,checksum(bytes,offset,4080),true);const done=completedCombats([],readSave(bytes.buffer).progression);expect(done).not.toContain('progress-4');expect(done).not.toContain('progress-62');});

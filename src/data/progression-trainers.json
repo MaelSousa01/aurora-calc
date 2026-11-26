@@ -1,0 +1,85 @@
+{
+  "romSha256": "679d112cdfe699c2793d82c7e7999ac9dfca9e222ad5a85d4f8f1e457cd0283f",
+  "rules": [
+    {
+      "groupId": "progress-4",
+      "trainer": "Falkner — musée d’Argenta",
+      "trainerId": 45,
+      "scriptHex": "0x09050ED3",
+      "rewardScriptHex": "0x09050EE5",
+      "rewardItemId": 376
+    },
+    {
+      "groupId": "progress-15",
+      "trainer": "Bugsy — Route 25",
+      "trainerId": 47,
+      "scriptHex": "0x09053AD4",
+      "rewardScriptHex": "0x09053AEB",
+      "rewardItemId": 414
+    },
+    {
+      "groupId": "progress-24",
+      "trainer": "Morty — Lavanville",
+      "trainerId": 52,
+      "scriptHex": "0x0904B115",
+      "rewardScriptHex": "0x0904B127",
+      "rewardItemId": 318
+    },
+    {
+      "groupId": "progress-31",
+      "trainer": "Beauty Sam — hôtel de Céladopole",
+      "trainerId": 16,
+      "scriptHex": "0x09046193",
+      "rewardScriptHex": "0x090461D6",
+      "rewardItemId": 442
+    },
+    {
+      "groupId": "progress-32",
+      "trainer": "Beauty Shelly — hôtel de Céladopole",
+      "trainerId": 17,
+      "scriptHex": "0x090461A8",
+      "rewardScriptHex": "0x090461D6",
+      "rewardItemId": 442
+    },
+    {
+      "groupId": "progress-37",
+      "trainer": "Chuck — Safrania",
+      "trainerId": 317,
+      "scriptHex": "0x09054D7E",
+      "rewardScriptHex": "0x09054D90",
+      "rewardItemId": 385
+    },
+    {
+      "groupId": "progress-39",
+      "trainer": "Dumass Kid — Safrania",
+      "trainerId": 25,
+      "scriptHex": "0x09048AEB",
+      "rewardScriptHex": "0x09048B00",
+      "rewardItemId": 314
+    },
+    {
+      "groupId": "progress-62",
+      "trainer": "Brock — rematch",
+      "trainerId": 56,
+      "scriptHex": "0x0905100D",
+      "rewardScriptHex": "0x09051048",
+      "rewardItemId": 396
+    },
+    {
+      "groupId": "progress-65",
+      "trainer": "Erika — rematch",
+      "trainerId": 65,
+      "scriptHex": "0x09046047",
+      "rewardScriptHex": "0x09046085",
+      "rewardItemId": 411
+    },
+    {
+      "groupId": "progress-17",
+      "trainer": "Rocket — maison cambriolée",
+      "trainerId": 355,
+      "scriptHex": "0x09046F2C",
+      "rewardScriptHex": "0x09046F48",
+      "rewardItemId": 316
+    }
+  ]
+}
