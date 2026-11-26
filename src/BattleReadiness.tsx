@@ -1,3 +1,4 @@
+import {KoRiskSummary} from './KoRiskSummary';
 import {useMemo,useState} from 'react';
 import {asBoss,type Boss} from './engine';
 import {fighter,pokemon,type Fighter,type DuelField,type CalcLine} from './duel';
@@ -42,7 +43,7 @@ export function BattleReadiness({mons,boss,highest,left,right,index,field,onPair
      const ally=incoming?team[column]:team[row.source],enemy=incoming?enemies[row.source]:enemies[column];
      return <ReadinessTargetCard key={column} target={targets[column]?.value??null} species={targets[column]?.mon.species} cell={cell} incoming={incoming} speed={speedAdvantage(ally?.value,enemy?.value,field)} onClick={()=>{if(ally?.value&&enemy?.value)onPair(ally.value,enemy.value,incoming?row.source:column);}}/>;
     })}</div></div>)}{!rows.some(r=>r.source===activeSlot)&&<p>Aucune attaque renseignée pour ce Pokémon.</p>}</div></div></div>}
-   <p className="readiness-legend">* Le jet maximal atteint les PV actuels, si l’attaque touche ; Fermeté et Ceinture Force peuvent empêcher le K.-O. Les critiques suivent le réglage Crit du duel. Cette grille compare les dégâts directs et ne prédit pas les actions adverses. Sur petit écran, faites défiler le tableau horizontalement.</p>
+   <p className="readiness-legend">* Le jet maximal atteint les PV actuels, si l’attaque touche ; Fermeté et Ceinture Force peuvent empêcher le K.-O. Les jauges suivent le réglage Crit du duel ; les alertes de critique mortel sont vérifiées même quand Crit est décoché. Les protections à 1 PV ne couvrent pas les dégâts de fin de tour. Cette grille compare les dégâts directs et ne prédit pas les actions adverses. Sur petit écran, faites défiler le tableau horizontalement.</p>
   </div>}
  </details>;
 }
@@ -55,10 +56,10 @@ function ReadinessAttacker({value}:{value:Fighter}){
 export function ReadinessTargetCard({target,species,cell,incoming,speed,onClick}:{target:Fighter|null;species?:string;cell:CalcLine|null;incoming:boolean;speed?:ReturnType<typeof speedAdvantage>;onClick:()=>void}){
  if(!species)return <div className="readiness-target-card readiness-empty"><span>Emplacement vide</span></div>;
  const max=cell?.maxPct??0,min=cell?.minPct??0;
- const {remaining,uncertain,lethal,tone}=hpGauge(min,max,currentHpPercent(target));
- const possible=!!cell&&!cell.error&&!cell.status&&!!target&&cell.max>=target.hp;
- const guarded=cell?.ko.includes('survie');
+ const {remaining,uncertain,lethal,tone}=hpGauge(min,max,currentHpPercent(target),cell?.risk?.survivalPercent);
+ const possible=!!cell&&!cell.error&&!cell.status&&!!target&&cell.max>=target.hp&&!cell.risk?.selectedProtection;
+ const guarded=cell?.risk?.selectedProtection??cell?.ko.includes('survie');
  return <button type="button" className={'readiness-target-card'+(possible?' readiness-ko':'')} disabled={!target||!cell} onClick={onClick} title={cell?.error??(cell?cell.min+'–'+cell.max+' PV · '+cell.ko:'Calcul indisponible')} aria-label={species+' : '+(cell?.error??(cell?min.toFixed(1)+' à '+max.toFixed(1)+' % de dégâts':'indisponible'))}>
-  <Portrait species={species}/><span className="readiness-target-info"><strong>{frenchSpecies(species)}{speed&&<span className={`readiness-speed ${speed.winner}`} role="img" aria-label={speed.label} title={speed.label}>{speed.winner==='tie'?<Equal size={14}/>:<Zap size={14}/>}</span>}</strong>{cell&&!cell.error&&!cell.status&&<span className={`readiness-hp-track tone-${tone} ${lethal?'is-lethal':''}`} aria-hidden="true"><i className={tone+'-fill'} style={{width:remaining+'%'}}/><i className="readiness-hp-range" style={{left:remaining+'%',width:uncertain+'%'}}/></span>}<small className={possible?(incoming?'readiness-threat':'readiness-finish'):''}>{!cell?'Indisponible':cell.error?'Non résolu':cell.status?'Effet de statut':(possible?(guarded?'Survie à 1 PV · ':'K.-O. possible · '):'')+min.toFixed(1)+'–'+max.toFixed(1)+' %'}</small></span>
+  <Portrait species={species}/><span className="readiness-target-info"><strong>{frenchSpecies(species)}{speed&&<span className={`readiness-speed ${speed.winner}`} role="img" aria-label={speed.label} title={speed.label}>{speed.winner==='tie'?<Equal size={14}/>:<Zap size={14}/>}</span>}</strong>{cell&&!cell.error&&!cell.status&&<span className={`readiness-hp-track tone-${tone} ${lethal?'is-lethal':''}`} aria-hidden="true"><i className={tone+'-fill'} style={{width:remaining+'%'}}/><i className="readiness-hp-range" style={{left:remaining+'%',width:uncertain+'%'}}/></span>}<small className={possible?(incoming?'readiness-threat':'readiness-finish'):''}>{!cell?'Indisponible':cell.error?'Non résolu':cell.status?'Effet de statut':(guarded?'Survie à 1 PV · ':possible?'K.-O. possible · ':'')+min.toFixed(1)+'–'+max.toFixed(1)+' %'}</small><KoRiskSummary risk={cell?.risk} compact/></span>
  </button>;
 }

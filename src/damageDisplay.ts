@@ -3,10 +3,10 @@ import {getFinalSpeed} from 'rr-damage-calc/mechanics/util.js';
 import {gen,pokemon,type Fighter,type DuelField} from './duel';
 import {buildPokemon} from './engine';
 export const damageTone=(percent:number)=>percent>=75?'danger':percent>=50?'orange':percent>=25?'warning':'safe';
-export function hpGauge(minDamage:number,maxDamage:number,currentPercent=100){
+export function hpGauge(minDamage:number,maxDamage:number,currentPercent=100,survivalPercent=0){
  const current=Math.max(0,Math.min(100,currentPercent));
- const remaining=Math.max(0,current-Math.max(0,maxDamage));
- return {remaining,uncertain:Math.max(0,current-Math.max(0,minDamage))-remaining,lethal:maxDamage>0&&maxDamage>=current,tone:damageTone(maxDamage)};
+ const remaining=Math.max(survivalPercent,current-Math.max(0,maxDamage));
+ return {remaining,uncertain:Math.max(survivalPercent,current-Math.max(0,minDamage))-remaining,lethal:!survivalPercent&&maxDamage>0&&maxDamage>=current,tone:damageTone(maxDamage)};
 }
 export function currentHpPercent(f:Fighter|null){if(!f)return 100;try{return f.hp/pokemon(f).maxHP()*100;}catch{return f.hp/buildPokemon({...f.mon,item:'',ability:''}).maxHP()*100;}}
 export function speedAdvantage(ally:Fighter|null|undefined,enemy:Fighter|null|undefined,field:DuelField){

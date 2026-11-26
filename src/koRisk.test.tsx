@@ -1,0 +1,20 @@
+import {it,expect} from 'vitest';
+import {createElement} from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {asBoss} from './engine';
+import {fighter,calculateLines} from './duel';
+import {damageRisk} from './koRisk';
+import {KoRiskSummary} from './KoRiskSummary';
+import {hpGauge} from './damageDisplay';
+const make=(species:string,move='Tackle',ability='',item='',level='50')=>fighter(asBoss({species,moves:[move],ability,item,level,nature:'Hardy'},50));
+const field={attackerSide:{},defenderSide:{}};
+it('distingue tous les jets, certains jets et absence de KO sans inventer une probabilité',()=>{expect(damageRisk(10,20,15)).toMatchObject({ko:'possible'});expect(damageRisk(10,20,15).rollChance).toBeUndefined();expect(damageRisk(10,20,10).ko).toBe('all-rolls');expect(damageRisk(10,20,21).ko).toBe('none');expect(damageRisk(10,20,15,undefined,[10,15,20]).rollChance).toBe(2/3);});
+it('alerte sur un critique mortel même quand Crit est décoché et ne dit jamais sûr',()=>{
+ const a=make('Rattata'),b=make('Snorlax');const initial=calculateLines(a,b,field).lines[0].risk!;expect(initial.critical.max).toBeGreaterThan(initial.normal.max);b.hp=initial.normal.max+1;
+ const risk=calculateLines(a,b,field).lines[0].risk!;expect(risk.normal.ko).toBe('none');expect(risk.critical.ko).not.toBe('none');const html=renderToStaticMarkup(createElement(KoRiskSummary,{risk}));expect(html).toContain('Critique mortel possible');expect(html).not.toContain('sûr');expect(html).toContain('probabilité de faire un critique');
+});
+it('utilise les PV actuels et conserve les deux scénarios quand Crit est coché',()=>{const a=make('Rattata'),b=make('Snorlax');const full=calculateLines(a,b,field).lines[0].risk!;b.hp=full.normal.min;a.crit=true;const line=calculateLines(a,b,field).lines[0];expect(line.risk!.normal.ko).toBe('all-rolls');expect(line.risk!.selectedCritical).toBe(true);expect(line.max).toBe(line.risk!.critical.max);expect(line.risk!.normal.max).toBe(full.normal.max);});
+it('respecte Ceinture Force à PV pleins, son retrait et les PV manquants',()=>{const a=make('Mewtwo','Psychic'),b=make('Magikarp','Splash','Swift Swim','Focus Sash','5');const first=calculateLines(a,b,field).lines[0].risk!;expect(first.normal.ko).toBe('none');expect(first.critical.ko).toBe('none');expect(first.selectedProtection).toBe('Ceinture Force');expect(hpGauge(100,200,100,first.survivalPercent)).toMatchObject({remaining:first.survivalPercent,lethal:false});b.itemUsed=true;expect(calculateLines(a,b,field).lines[0].risk!.normal.ko).toBe('all-rolls');b.itemUsed=false;b.hp--;expect(calculateLines(a,b,field).lines[0].risk!.normal.ko).toBe('all-rolls');});
+it('respecte Fermeté et le contournement effectif du talent par le moteur',()=>{const a=make('Haxorus','Dragon Claw'),b=make('Magikarp','Splash','Sturdy','','5');expect(calculateLines(a,b,field).lines[0].risk!.normal.protection).toBe('Fermeté');a.mon.ability='Mold Breaker';expect(calculateLines(a,b,field).lines[0].risk!.normal.protection).toBeUndefined();expect(calculateLines(a,b,field).lines[0].risk!.normal.ko).toBe('all-rolls');});
+it('ne promet pas une protection contre plusieurs coups et ne chiffre pas leur distribution sans preuve',()=>{const a=make('Mewtwo','Double Slap'),b=make('Magikarp','Splash','Swift Swim','Focus Sash','5');const risk=calculateLines(a,b,field).lines[0].risk!;expect(risk.normal.protection).toBeUndefined();expect(risk.normal.ko).not.toBe('none');expect(risk.normal.rollChance).toBeUndefined();});
+it('respecte les immunités, les talents anti-critiques et les attaques de statut',()=>{const a=make('Rattata'),ghost=make('Gengar');expect(calculateLines(a,ghost,field).lines[0].risk!.critical.ko).toBe('none');const b=make('Snorlax','Tackle','Battle Armor');const risk=calculateLines(a,b,field).lines[0].risk!;expect(risk.critical.max).toBe(risk.normal.max);expect(calculateLines(make('Snorlax','Growl'),b,field).lines[0].risk).toBeUndefined();});
