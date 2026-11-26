@@ -1,0 +1,40 @@
+# Détection des victoires — Radical Red 4.1
+
+## Périmètre actif
+
+À chaque import, lecture indépendante des huit badges. La victoire initiale correspondante est masquée dans le calculateur et marquée « Confirmé dans la sauvegarde » dans la préparation. Les rematchs et les rencontres avec Giovanni ne sont pas déduits de ces badges. Un badge ultérieur ne valide pas artificiellement les badges précédents.
+
+Les détections restent dans le roster du joueur concerné, distinctes de `bossWins` (saisies manuelles). Chaque réimport remplace les détections : importer une sauvegarde plus ancienne ne conserve pas de fausses victoires automatiques. Les déclarations manuelles sont conservées. Les sauvegardes déjà importées doivent être réimportées une fois.
+
+## Provenance
+
+ROM locale lue sans écriture : SHA256 `679d112cdfe699c2793d82c7e7999ac9dfca9e222ad5a85d4f8f1e457cd0283f`.
+
+Les scripts de la ROM contiennent les commandes `setflag` (opcode `0x29`) ci-dessous. Les constantes correspondent à `FLAG_BADGE01_GET` à `FLAG_BADGE08_GET` dans [pret/pokefirered, include/constants/flags.h](https://github.com/pret/pokefirered/blob/master/include/constants/flags.h), section System Flags. Leur présence a été contrôlée dans la ROM RR : aucun raisonnement fondé sur le niveau des Pokémon.
+
+| Victoire initiale | Flag | Offset ROM d'une commande setflag |
+| --- | --- | --- |
+| Brock | 0x820 | 0x1050FB5 |
+| Misty | 0x821 | 0x1046B04 |
+| Lt. Surge | 0x822 | 0x105A417 |
+| Erika | 0x823 | 0x1045F6A |
+| Koga | 0x824 | 0x104A67A |
+| Sabrina | 0x825 | 0x105517E et 0x10551CE |
+| Blaine | 0x826 | 0x1047DE6 |
+| Clair | 0x827 | 0x105B31D |
+
+Stockage des flags standards : secteur logique 1, base `0xEE0`, adresse `base + (flag >> 3)`, masque `1 << (flag & 7)`. Les huit bits de badge sont donc dans l'octet `0xFE4`. Cohérent avec le lecteur RR existant de `FLAG_SYS_POKEMON_GET` (0x828, octet 0xFE5). La détection utilise exclusivement les secteurs du bloc actif validé par signature, compteurs et checksums du parseur existant. Aucune écriture dans le .sav.
+
+Confiance : structure de lecture et correspondances testées ; tests sur sauvegardes synthétiques et commandes ROM, pas une campagne de huit victoires enregistrées avant/après dans mGBA. Les identifiants `progress-*` sont vérifiés contre le catalogue des combats par les tests.
+
+## Objets, CT et passages obligatoires
+
+Aucune règle « objet trouvé donc tous les dresseurs précédents battus ». Un objet tenu peut venir d'un échange ; certains objets ont plusieurs sources ; un dresseur sur le chemin peut être évitable ; une attaque peut être apprise autrement qu'avec une CT. Les captures seules ne prouvent pas non plus un parcours.
+
+Avant d'ajouter une déduction, vérifier le script d'obtention de l'objet, toutes ses autres sources et chaque verrou de progression. Préférer le flag de victoire ou le flag d'événement qui prouve le passage. Les CT, récompenses et niveaux ne sont actuellement pas utilisés comme preuves de victoires. Les autres boss et dresseurs gardent le marquage manuel.
+
+## Reproduction
+
+`npx vitest run src/saveProgression.test.ts src/combatOptions.test.ts src/campaignReset.test.ts src/rivalStarter.test.ts`
+
+Tests : huit badges isolés, Clair sans Giovanni, absence de rematch, lecture du bloc actif, repli après corruption, permutation physique des secteurs, maintien des décisions manuelles et absence de victoire sans marqueur.

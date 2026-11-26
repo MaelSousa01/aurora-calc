@@ -1,3 +1,4 @@
+import {readSaveProgression} from './saveProgression';
 import {readStarterChoice} from './rivalStarter';
 import {canonicalAbility} from './abilityNames';
 import {canonicalItem} from './itemNames';
@@ -59,5 +60,5 @@ export function readSave(buffer:ArrayBuffer,filename='partie.sav'):Roster {
  if(pc.length!==750*58)throw new Error('Disposition PC incohérente.');for(let i=0;i<750;i++)decode(pc.subarray(i*58,(i+1)*58),false,`Boîte ${Math.floor(i/30)+1} · ${i%30+1}`);
  const ids=new Set<string>();for(const m of mons){if(ids.has(m.id))throw new Error('Identités Pokémon en double : le fichier contient des clones ou sa lecture est ambiguë.');ids.add(m.id);}
  const inventory=readInventory(bytes,selected.sections);
- return {starterChoice:readStarterChoice(bytes,selected.sections),trainer:text(bytes.subarray(sec(0),sec(0)+7)),trainerId,counter:selected.counter,filename,importedAt:new Date().toISOString(),mons,warnings:[...warnings,...inventory.warnings],inventory};
+ return {progression:readSaveProgression(bytes,selected.sections),starterChoice:readStarterChoice(bytes,selected.sections),trainer:text(bytes.subarray(sec(0),sec(0)+7)),trainerId,counter:selected.counter,filename,importedAt:new Date().toISOString(),mons,warnings:[...warnings,...inventory.warnings],inventory};
 }
