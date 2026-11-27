@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.47.8 - 27 novembre 2026
+
+- Battle Readiness : conditions individuelles reconstruites pour chaque paire ; Abri, Coup de Main et Vampigraine ne sont plus transférés aux autres Pokémon. Les écrans et effets de camp restent communs.
+- Alertes de K.-O. : pourcentage et protection cohérents avec le scénario normal ou critique affiché ; alertes de critiques mortels conservées en mode normal.
+
+## 0.47.7 - 27 novembre 2026
+
+- Statut d’enregistrement réel, export immédiat et nouvelle tentative en cas d’échec du stockage local.
+- Récupération exacte des suivis illisibles ; restauration confirmée avec export préalable et remplacement transactionnel des sessions.
+- Table des types explicitement théorique ; attaques offensives sans dégâts identifiées dans le contexte du duel via le moteur existant, y compris Gravité et Brise Moule.
+
 ## 0.47.6 — 27 novembre 2026
 
 - Préparer un boss : récompenses documentées affichées en pastilles cadeau orangées avant le cap de niveau ; aucun gain inventé pour les rencontres sans donnée.

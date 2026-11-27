@@ -21,5 +21,15 @@ export function validateState(value:unknown):State{
  if(s.localSessions){if(typeof s.localSessions!=='object'||Array.isArray(s.localSessions))throw new Error('Sessions invalides.');for(const[k,v]of Object.entries(s.localSessions)){if(!sessionKey(k)||typeof v!=='string')throw new Error('Session non reconnue.');JSON.parse(v);}}
  return applyDeathBox(s);
 }
-export function loadState():{state:State;error?:string}{try{const raw=localStorage.getItem(STORAGE_KEY);return {state:raw?validateState(JSON.parse(raw)):emptyState()};}catch{return {state:emptyState(),error:'Le suivi local est illisible. Exportez les données de récupération avant de remplacer le suivi.'};}}
+export function loadState(storage?:Pick<Storage,'getItem'>):{state:State;error?:string;raw?:string}{let raw:string|null=null;try{raw=(storage??localStorage).getItem(STORAGE_KEY);return {state:raw?validateState(JSON.parse(raw)):emptyState()};}catch{return {state:emptyState(),raw:raw??undefined,error:'Le suivi local est illisible. Téléchargez le contenu brut avant de remplacer le suivi.'};}}
+/** Preserve exact bytes of unreadable JSON instead of exporting an empty fallback. */
+export function downloadText(name:string,text:string){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+/** Transactional replacement of campaign AND its sessions; reject before writing. */
+export function restoreBackup(value:unknown,storage:Store=localStorage):State{
+ const next=validateState(value);const snapshot=new Map<string,string>();
+ for(let i=0;i<storage.length;i++){const k=storage.key(i);if(k&&(k===STORAGE_KEY||sessionKey(k))){const v=storage.getItem(k);if(v!==null)snapshot.set(k,v);}}
+ const {localSessions,...campaign}=next;
+ try{replaceCampaign(campaign,storage);restoreSessions(next,storage);return campaign;}
+ catch(error){const current:string[]=[];for(let i=0;i<storage.length;i++){const k=storage.key(i);if(k&&(k===STORAGE_KEY||sessionKey(k)))current.push(k);}for(const k of current)try{storage.removeItem(k);}catch{}for(const[k,v]of snapshot)try{storage.setItem(k,v);}catch{}throw error;}
+}
 export function download(name:string,value:unknown){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}

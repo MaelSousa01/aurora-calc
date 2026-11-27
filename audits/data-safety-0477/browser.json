@@ -1,0 +1,77 @@
+{
+  "syntheticOnly": true,
+  "browser": "Edg/158.0.4370.45",
+  "checks": [
+    {
+      "name": "write-failure-visible",
+      "passed": true
+    },
+    {
+      "name": "export-and-retry-accessible",
+      "passed": true
+    },
+    {
+      "name": "retry-saves-in-memory-changes",
+      "passed": true
+    },
+    {
+      "name": "normal-export-disabled-on-corruption",
+      "passed": true
+    },
+    {
+      "name": "exact-raw-recovery",
+      "passed": true
+    },
+    {
+      "name": "cancel-preserves-current-state",
+      "passed": true
+    },
+    {
+      "name": "restore-on-existing-collection",
+      "passed": true
+    },
+    {
+      "name": "pre-replacement-backup-exported",
+      "passed": true
+    },
+    {
+      "name": "restored-state-survives-refresh",
+      "passed": true
+    },
+    {
+      "name": "theoretical-and-contextual-views-explicit",
+      "passed": true
+    },
+    {
+      "name": "levitate-blocks-earthquake-in-ui",
+      "passed": true
+    },
+    {
+      "name": "mold-breaker-removes-false-immunity-in-ui",
+      "passed": true
+    },
+    {
+      "name": "gravity-removes-false-immunity-in-ui",
+      "passed": true
+    },
+    {
+      "name": "no-runtime-exceptions",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "no-console-errors",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "exceptions": [],
+  "consoleIssues": [],
+  "resourceIssues": [
+    {
+      "level": "error",
+      "url": "http://127.0.0.1:5188/favicon.ico",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+  ]
+}

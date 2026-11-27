@@ -1,0 +1,7 @@
+PASS selected-ally-protected
+PASS other-ally-not-protected
+PASS normal-mode-warns-lethal-crit
+PASS critical-mode-primary-risk-matches
+PASS critical-scenario-labelled
+PASS no-runtime-exceptions
+PASS no-console-errors

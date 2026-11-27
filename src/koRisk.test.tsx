@@ -18,3 +18,12 @@ it('respecte Ceinture Force à PV pleins, son retrait et les PV manquants',()=>{
 it('respecte Fermeté et le contournement effectif du talent par le moteur',()=>{const a=make('Haxorus','Dragon Claw'),b=make('Magikarp','Splash','Sturdy','','5');expect(calculateLines(a,b,field).lines[0].risk!.normal.protection).toBe('Fermeté');a.mon.ability='Mold Breaker';expect(calculateLines(a,b,field).lines[0].risk!.normal.protection).toBeUndefined();expect(calculateLines(a,b,field).lines[0].risk!.normal.ko).toBe('all-rolls');});
 it('ne promet pas une protection contre plusieurs coups et ne chiffre pas leur distribution sans preuve',()=>{const a=make('Mewtwo','Double Slap'),b=make('Magikarp','Splash','Swift Swim','Focus Sash','5');const risk=calculateLines(a,b,field).lines[0].risk!;expect(risk.normal.protection).toBeUndefined();expect(risk.normal.ko).not.toBe('none');expect(risk.normal.rollChance).toBeUndefined();});
 it('respecte les immunités, les talents anti-critiques et les attaques de statut',()=>{const a=make('Rattata'),ghost=make('Gengar');expect(calculateLines(a,ghost,field).lines[0].risk!.critical.ko).toBe('none');const b=make('Snorlax','Tackle','Battle Armor');const risk=calculateLines(a,b,field).lines[0].risk!;expect(risk.critical.max).toBe(risk.normal.max);expect(calculateLines(make('Snorlax','Growl'),b,field).lines[0].risk).toBeUndefined();});
+
+it('aligne le pourcentage principal sur le scénario Crit sans annoncer la probabilité du critique',()=>{
+ const risk={selectedCritical:true,normal:{min:40,max:60,ko:'possible' as const,rollChance:.5},critical:{min:70,max:90,ko:'all-rolls' as const,rollChance:1}};
+ const html=renderToStaticMarkup(createElement(KoRiskSummary,{risk}));expect(html).toContain('100 %');expect(html).not.toContain('50 %');expect(html).toContain('Scénario critique');expect(html).toContain('probabilité de faire un critique');expect(html).not.toContain('ko-risk-badge critical');
+ const normal=renderToStaticMarkup(createElement(KoRiskSummary,{risk:{...risk,selectedCritical:false}}));expect(normal).toContain('50 %');expect(normal).toContain('ko-risk-badge critical');
+});
+it('ne transfère ni protection ni risque résiduel du scénario non affiché en mode Crit',()=>{
+ const html=renderToStaticMarkup(createElement(KoRiskSummary,{risk:{selectedCritical:true,normal:{min:10,max:20,ko:'none',protection:'Ceinture Force'},critical:{min:30,max:40,ko:'none'},normalEndHp:0,criticalEndHp:1}}));expect(html).not.toContain('ko-risk-badge protection');expect(html).not.toContain('Fin de tour : K.-O. possible');
+});

@@ -3,7 +3,7 @@ import {initialReadinessTeam,normalizeReadinessTeam,moveReadinessSlot} from './r
 import {KoRiskSummary} from './KoRiskSummary';
 import {useMemo,useState} from 'react';
 import {asBoss,type Boss} from './engine';
-import {fighter,pokemon,type Fighter,type DuelField,type CalcLine} from './duel';
+import {fighter,pokemon,type Fighter,type DuelField,type CalcLine,type Side} from './duel';
 import type {Mon} from './model';
 import {frenchSpecies} from './names';
 import {calculatorLabel} from './calculatorLabels';
@@ -19,7 +19,7 @@ interface Participant{mon:Mon;value:Fighter|null;error?:string;}
 function participant(mon:Mon,override?:Fighter):Participant{
  try{if(override)pokemon(override);return {mon,value:override??fighter(mon)};}catch(error){return {mon,value:null,error:error instanceof Error?error.message:String(error)};}
 }
-export function BattleReadiness({mons,boss,highest,left,right,index,field,onPair,allyValues={},enemyValues={},teamIds,onTeamChange}:{mons:Mon[];boss:Boss;highest:number;left:Fighter|null;right:Fighter|null;index:number;field:DuelField;teamIds?:string[];onTeamChange?:(ids:string[])=>void;allyValues?:Record<string,Fighter>;enemyValues?:Record<string,Fighter>;onPair:(ally:Fighter,enemy:Fighter,index:number)=>void}){
+export function BattleReadiness({mons,boss,highest,left,right,index,field,onPair,allyValues={},enemyValues={},allyConditions={},enemyConditions={},teamIds,onTeamChange}:{mons:Mon[];boss:Boss;highest:number;left:Fighter|null;right:Fighter|null;index:number;field:DuelField;teamIds?:string[];onTeamChange?:(ids:string[])=>void;allyValues?:Record<string,Fighter>;enemyValues?:Record<string,Fighter>;allyConditions?:Record<string,Partial<Side>>;enemyConditions?:Record<string,Partial<Side>>;onPair:(ally:Fighter,enemy:Fighter,index:number)=>void}){
  const [open,setOpen]=useState(false),[incoming,setIncoming]=useState(false),[allySlot,setAllySlot]=useState(0),[enemySlot,setEnemySlot]=useState(0);
  const [localIds,setLocalIds]=useState<string[]|null>(null),[editSlot,setEditSlot]=useState<number|null>(null),[dragSlot,setDragSlot]=useState<number|null>(null);
  const ids=useMemo(()=>normalizeReadinessTeam(teamIds??localIds??initialReadinessTeam(mons),mons),[teamIds,localIds,mons]);
@@ -28,7 +28,7 @@ export function BattleReadiness({mons,boss,highest,left,right,index,field,onPair
  const enemies=useMemo(()=>boss.pokemon.slice(0,6).map((raw,i)=>{
   try{const p=participant(asBoss(raw,highest),i===index&&right?right:enemyValues[i]);if(p.value&&i!==index)p.value={...p.value,crit:!!right?.crit};return p;}catch(error){return {mon:{species:raw.species} as Mon,value:null,error:error instanceof Error?error.message:String(error)};}
  }),[boss,highest,right,index,enemyValues]);
- const rows=useMemo(()=>open?readinessRows(team.map(m=>m?.value??null),enemies.map(m=>m.value),field,incoming):[],[open,team,enemies,field,incoming]);
+ const rows=useMemo(()=>open?readinessRows(team.map(m=>m?.value??null),enemies.map(m=>m.value),field,incoming,{allies:ids.map(id=>allyConditions[id]),enemies:enemies.map((_,i)=>enemyConditions[i])}):[],[open,team,enemies,field,incoming,ids,allyConditions,enemyConditions]);
  const sources=incoming?enemies:team,targets=incoming?team:enemies;
  const sourceSlot=incoming?enemySlot:allySlot;
  const activeSlot=sources[sourceSlot]?.value?sourceSlot:sources.findIndex(p=>p?.value);

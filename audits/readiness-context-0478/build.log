@@ -1,0 +1,44 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> radical-red-companion@0.47.8 prebuild
+> node scripts/sync-collection-dex.mjs
+
+
+> radical-red-companion@0.47.8 build
+> tsc -b && vite build
+
+vite v6.4.6 building for production...
+transforming...
+Ô£ô 1786 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                       0.51 kB Ôöé gzip:   0.33 kB
+dist/.vite/manifest.json                              4.11 kB Ôöé gzip:   0.73 kB
+dist/assets/tactics.worker-BPAYZ7C9.js            2,032.89 kB
+dist/assets/validation.worker-C5AFsbsj.js         2,044.49 kB
+dist/assets/advice.worker-Cav22Kv8.js             2,281.54 kB
+dist/assets/BossHub-DlLFuSiW.css                     11.19 kB Ôöé gzip:   2.81 kB
+dist/assets/CollectionPokemonDetail-anN2TCce.css     13.04 kB Ôöé gzip:   3.41 kB
+dist/assets/Battle-p2FjX_Hm.css                      23.54 kB Ôöé gzip:   5.24 kB
+dist/assets/Calculator-COGjbWkm.css                  27.70 kB Ôöé gzip:   5.68 kB
+dist/assets/index-DXgrq4qu.css                       73.07 kB Ôöé gzip:  16.29 kB
+dist/assets/commonjs-runtime-CqkleIqs.js              0.12 kB Ôöé gzip:   0.13 kB
+dist/assets/rotate-ccw-DJs9_Hic.js                    0.37 kB Ôöé gzip:   0.29 kB
+dist/assets/combatOptions-Du2ZrM4n.js                 0.47 kB Ôöé gzip:   0.32 kB
+dist/assets/battleCatalog-CGmnmbdO.js                 0.52 kB Ôöé gzip:   0.35 kB
+dist/assets/ItemSprite-DkgXGbVQ.js                    1.02 kB Ôöé gzip:   0.64 kB
+dist/assets/BossHub-BHqmIkcs.js                       9.10 kB Ôöé gzip:   3.57 kB
+dist/assets/CollectionPokemonDetail-V1eou4Ja.js       9.49 kB Ôöé gzip:   4.04 kB
+dist/assets/duel-C0jO1zkL.js                        179.20 kB Ôöé gzip:  50.58 kB
+dist/assets/Battle-PgK_tc_M.js                      187.25 kB Ôöé gzip:  61.43 kB
+dist/assets/index-CXPyZY0p.js                       356.58 kB Ôöé gzip: 116.98 kB
+dist/assets/parser-D54UZM99.js                      432.65 kB Ôöé gzip:  99.10 kB
+dist/assets/calculator-DTVXZpC8.js                  484.34 kB Ôöé gzip: 116.95 kB
+dist/assets/Calculator-XBKfoDeB.js                  844.60 kB Ôöé gzip: 179.14 kB
+dist/assets/engine-DnTLj9XK.js                    1,074.88 kB Ôöé gzip: 227.41 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+Ô£ô built in 11.53s

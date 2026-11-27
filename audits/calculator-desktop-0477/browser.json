@@ -1,0 +1,84 @@
+{
+  "browser": "Edg/158.0.4370.45",
+  "syntheticOnly": true,
+  "desktop": [
+    {
+      "width": 1366,
+      "height": 768,
+      "damage": {
+        "top": 432,
+        "height": 304
+      },
+      "phases": {
+        "top": 749,
+        "height": 210
+      },
+      "controls": {
+        "top": 973,
+        "height": 1206
+      },
+      "damageFont": "12px",
+      "pageOverflow": 0,
+      "readiness": {
+        "visibleWidth": 1052,
+        "contentWidth": 1060,
+        "overflow": 8
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "damage": {
+        "top": 432,
+        "height": 304
+      },
+      "phases": {
+        "top": 749,
+        "height": 210
+      },
+      "controls": {
+        "top": 973,
+        "height": 1206
+      },
+      "damageFont": "12px",
+      "pageOverflow": 0,
+      "readiness": {
+        "visibleWidth": 1126,
+        "contentWidth": 1126,
+        "overflow": 0
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "damage": {
+        "top": 434,
+        "height": 328
+      },
+      "phases": {
+        "top": 776,
+        "height": 190
+      },
+      "controls": {
+        "top": 980,
+        "height": 1260
+      },
+      "damageFont": "16px",
+      "pageOverflow": 0,
+      "readiness": {
+        "visibleWidth": 1372,
+        "contentWidth": 1372,
+        "overflow": 0
+      }
+    }
+  ],
+  "exceptions": [],
+  "consoleIssues": [],
+  "resourceIssues": [
+    {
+      "level": "error",
+      "url": "http://127.0.0.1:5188/favicon.ico",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+  ]
+}
