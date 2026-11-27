@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.47.4 — 27 novembre 2026
+
+- Collection : uniquement les cartes, suppression du choix liste/cartes.
+- Calculateur : le sélecteur de combat et son menu restent sous l’en-tête de navigation pendant le défilement.
+
 ## 0.47.3 — 27 novembre 2026
 
 - Boîte 25 : décès détectés à l’import et pour les collections déjà enregistrées ; historique préservé, exclusion des Pokémon vivants et propagation Soul Link aux paires enregistrées.

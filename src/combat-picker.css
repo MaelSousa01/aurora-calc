@@ -1,4 +1,4 @@
-.shell .calculator-combat-picker{position:relative;z-index:21;overflow:visible}
+.shell .calculator-combat-picker{position:relative;z-index:5;overflow:visible}
 .combat-picker{position:relative;flex:1;min-width:0;max-width:900px}.combat-picker-label{display:block;color:var(--muted,#ada8bc);font-size:.875rem;margin-bottom:6px}
 .shell .combat-picker-trigger{width:100%;display:flex;align-items:center;gap:12px;min-height:68px;text-align:left;padding:8px 14px;font-size:1rem;background:#222029;border:1px solid #ffffff26;border-radius:12px}.combat-picker-trigger>span:nth-last-child(2){flex:1}.combat-picker-trigger>svg{flex-shrink:0}
 .combat-trainer-head{width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;background:#ffffff08;border-radius:10px;overflow:hidden}.combat-trainer-head img{width:48px;height:48px;object-fit:contain;image-rendering:pixelated}
