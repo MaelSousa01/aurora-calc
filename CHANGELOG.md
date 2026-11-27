@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.47.9 - 27 novembre 2026
+
+- Alertes de K.-O. : suppression de la mention critique redondante lorsqu’un K.-O. est déjà possible en dégâts normaux. L’alerte critique reste affichée lorsqu’elle révèle un risque supplémentaire.
+
 ## 0.47.8 - 27 novembre 2026
 
 - Battle Readiness : conditions individuelles reconstruites pour chaque paire ; Abri, Coup de Main et Vampigraine ne sont plus transférés aux autres Pokémon. Les écrans et effets de camp restent communs.

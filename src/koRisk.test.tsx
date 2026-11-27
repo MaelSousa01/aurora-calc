@@ -22,8 +22,10 @@ it('respecte les immunités, les talents anti-critiques et les attaques de statu
 it('aligne le pourcentage principal sur le scénario Crit sans annoncer la probabilité du critique',()=>{
  const risk={selectedCritical:true,normal:{min:40,max:60,ko:'possible' as const,rollChance:.5},critical:{min:70,max:90,ko:'all-rolls' as const,rollChance:1}};
  const html=renderToStaticMarkup(createElement(KoRiskSummary,{risk}));expect(html).toContain('100 %');expect(html).not.toContain('50 %');expect(html).toContain('Scénario critique');expect(html).toContain('probabilité de faire un critique');expect(html).not.toContain('ko-risk-badge critical');
- const normal=renderToStaticMarkup(createElement(KoRiskSummary,{risk:{...risk,selectedCritical:false}}));expect(normal).toContain('50 %');expect(normal).toContain('ko-risk-badge critical');
+ const normal=renderToStaticMarkup(createElement(KoRiskSummary,{risk:{...risk,selectedCritical:false}}));expect(normal).toContain('50 %');expect(normal).not.toContain('ko-risk-badge critical');
 });
 it('ne transfère ni protection ni risque résiduel du scénario non affiché en mode Crit',()=>{
  const html=renderToStaticMarkup(createElement(KoRiskSummary,{risk:{selectedCritical:true,normal:{min:10,max:20,ko:'none',protection:'Ceinture Force'},critical:{min:30,max:40,ko:'none'},normalEndHp:0,criticalEndHp:1}}));expect(html).not.toContain('ko-risk-badge protection');expect(html).not.toContain('Fin de tour : K.-O. possible');
 });
+
+it('ne répète pas le risque critique si un KO normal est déjà possible',()=>{for(const ko of ['possible','all-rolls'] as const){const html=renderToStaticMarkup(createElement(KoRiskSummary,{risk:{selectedCritical:false,normal:{min:40,max:60,ko,rollChance:.5},critical:{min:70,max:90,ko:'all-rolls',rollChance:1}}}));expect(html).toContain('K.-O. possible');expect(html).not.toContain('ko-risk-badge critical');expect(html).not.toContain('Critique mortel possible');}});
