@@ -7,3 +7,5 @@
 .shell .calc-compat .compat-entry-hazards>label{display:flex;flex-direction:column;align-items:stretch;gap:5px;text-align:left}
 .shell .calc-compat .compat-entry-hazards select{width:100%;min-width:0;height:40px;font-size:.875rem;padding:6px 10px}
 .shell .calc-compat .compat-hazard-note{font-size:.8125rem;color:#ada8bc;line-height:1.5;text-align:left}
+
+.shell .fight-rewards{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px;max-width:min(100%,480px);margin-left:auto}.shell .fight-reward{display:inline-flex;align-items:center;gap:7px;max-width:100%;padding:4px 12px;border:1px solid #ffb247;border-radius:999px;color:#ffb247;background:#2d221340;font-size:14px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}.shell .fight-reward>span{flex-shrink:0}@media(max-width:700px){.shell .fight-rewards{flex-basis:100%;order:3;justify-content:flex-start;margin-left:0}.shell .fight-reward{font-size:13px}}

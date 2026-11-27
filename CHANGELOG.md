@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.47.6 — 27 novembre 2026
+
+- Préparer un boss : récompenses documentées affichées en pastilles cadeau orangées avant le cap de niveau ; aucun gain inventé pour les rencontres sans donnée.
+
 ## 0.47.5 — 27 novembre 2026
 
 - Battle Readiness : sens des dégâts choisi uniquement par clic sur les sprites, suppression des deux boutons redondants.
