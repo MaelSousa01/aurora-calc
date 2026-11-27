@@ -1,0 +1,10 @@
+import {expect,it} from 'vitest';
+import {initialReadinessTeam,normalizeReadinessTeam,moveReadinessSlot,replaceReadinessSlot} from './readinessTeam';
+import {readSave} from './parser';
+import {fixture} from './testFixture';
+it('initialise les six emplacements depuis l’équipe sans incorporer le PC',()=>{const mons=readSave(fixture(719).buffer).mons;expect(initialReadinessTeam(mons)).toEqual([mons[0].id,'','','','','']);});
+it('réordonne les Pokémon sans dupliquer ni changer la taille de l’équipe',()=>{expect(moveReadinessSlot(['a','b','c','','',''],0,2)).toEqual(['b','c','a','','','']);});
+it('échange directement un emplacement avec le PC et autorise les cases vides',()=>{expect(replaceReadinessSlot(['a','b','','','',''],1,'pc')).toEqual(['a','pc','','','','']);expect(replaceReadinessSlot(['a','b','','','',''],0,'')).toEqual(['','b','','','','']);});
+it('échange deux membres déjà présents au lieu de créer un doublon',()=>{expect(replaceReadinessSlot(['a','b','','','',''],0,'b')).toEqual(['b','a','','','','']);});
+it('retire les morts, disparus et doublons en conservant les autres positions',()=>{const mons=readSave(fixture(719).buffer).mons;expect(normalizeReadinessTeam([mons[0].id,mons[0].id,'dead',mons[1].id],mons)).toEqual([mons[0].id,'','',mons[1].id,'','']);});
+it('ignore les déplacements hors limites et conserve les entrées originales',()=>{const ids=['a','b','','','',''];expect(moveReadinessSlot(ids,-1,0)).toBe(ids);expect(replaceReadinessSlot(ids,8,'pc')).toBe(ids);moveReadinessSlot(ids,0,1);expect(ids[0]).toBe('a');});

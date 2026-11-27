@@ -1,3 +1,4 @@
+import {normalizeReadinessTeam} from './readinessTeam';
 import type {Mon,Player} from './model';
 import {asBoss,buildPokemon,fieldFor,type Boss} from './engine';
 import {fighter,initialAbilityOn,types,type Fighter,type DuelField,type Side} from './duel';
@@ -9,7 +10,7 @@ export type BuildOverrides=Partial<Pick<Mon,OverrideKey>>;
 const individualSideKeys=['isSeeded','isProtected','isHelpingHand'] as const;
 type IndividualConditions=Partial<Pick<Side,typeof individualSideKeys[number]>>;
 export interface CalculatorSlot {conditions:IndividualConditions;origin:'collection'|'free'|'boss';source:Mon;overrides:BuildOverrides;value:Fighter;conflicts:OverrideKey[];}
-export interface CalculatorSession {selectionRequest?:string;version:2;player:Player;bossId:string;seedIndex:number;index:number;saveRevision:string;leftKey:string|null;allies:Record<string,CalculatorSlot>;enemies:Record<string,CalculatorSlot>;field:DuelField;opponentCleared:boolean;messages:string[];}
+export interface CalculatorSession {readinessIds?:string[];selectionRequest?:string;version:2;player:Player;bossId:string;seedIndex:number;index:number;saveRevision:string;leftKey:string|null;allies:Record<string,CalculatorSlot>;enemies:Record<string,CalculatorSlot>;field:DuelField;opponentCleared:boolean;messages:string[];}
 export interface CalculatorContext {selectionRequest?:string;player:Player;mons:Mon[];boss:Boss;index:number;highest:number;saveRevision:string;allyId?:string;buildOverride?:Mon;}
 const same=(a:unknown,b:unknown)=>JSON.stringify(a)===JSON.stringify(b);
 const clone=<T,>(v:T):T=>structuredClone(v);
@@ -57,12 +58,14 @@ function rebase(s:CalculatorSlot,source:Mon,newImport:boolean):CalculatorSlot {
  return {...next,value,...(newImport?{conditions:{}}:{})};
 }
 export function reconcileCalculatorSession(s:CalculatorSession,c:CalculatorContext):CalculatorSession {
- if(s.bossId!==c.boss.id||s.player!==c.player)return newCalculatorSession(c);
+ if(s.player!==c.player)return newCalculatorSession(c);
+ if(s.bossId!==c.boss.id){const fresh=newCalculatorSession(c);if(s.readinessIds)fresh.readinessIds=normalizeReadinessTeam(s.readinessIds,c.mons);return fresh;}
  let changed=false;const newImport=s.saveRevision!==c.saveRevision,allies={...s.allies},enemies={...s.enemies},messages=[...s.messages];let leftKey=s.leftKey;
  for(const [k,v]of Object.entries(allies)){if(v.origin!=='collection')continue;const source=c.mons.find(m=>m.id===v.source.id);if(!source){delete allies[k];changed=true;if(leftKey===k){leftKey=null;messages.push('Le Pokémon sélectionné a disparu ou a été déclaré mort. Sélection invalidée ; un autre Pokémon vivant est choisi s’il est disponible.');}}else{try{const next=rebase(v,source,newImport);if(next!==v){allies[k]=next;changed=true;}}catch(e){delete allies[k];changed=true;if(leftKey===k)leftKey=null;messages.push(`Pokémon indisponible : ${source.species} — ${e instanceof Error?e.message:String(e)}`);}}}
  if(s.leftKey&&!leftKey){for(const m of c.mons){try{allies[m.id]??=slot(m,'collection');leftKey=m.id;break;}catch{/* The selected invalid build was reported above. */}}}
  for(const [k,v]of Object.entries(enemies)){const i=Number(k);if(!c.boss.pokemon[i]){delete enemies[k];changed=true;continue;}const next=rebase(v,enemyMon(c,i),false);if(next!==v){enemies[k]=next;changed=true;}}
- const next=!changed&&!newImport?s:{...s,saveRevision:c.saveRevision,leftKey,allies,enemies,messages:[...new Set(messages)]};
+ const readinessIds=s.readinessIds?normalizeReadinessTeam(s.readinessIds,c.mons):undefined;if(!same(readinessIds,s.readinessIds))changed=true;
+ const next=!changed&&!newImport?s:{...s,saveRevision:c.saveRevision,readinessIds,leftKey,allies,enemies,messages:[...new Set(messages)]};
  return applySelectionRequest(next,c);
 }
 function applySelectionRequest(s:CalculatorSession,c:CalculatorContext):CalculatorSession {
@@ -77,8 +80,8 @@ export function selectCalculatorEnemy(s:CalculatorSession,c:CalculatorContext,in
  if(!Number.isInteger(index)||!c.boss.pokemon[index])throw new Error('Emplacement adverse invalide.');
  return {...s,index,opponentCleared:false,enemies:{...s.enemies,[index]:s.enemies[index]??slot(enemyMon(c,index),'boss')}};
 }
-export function patchCalculatorSession(s:CalculatorSession,p:Partial<{left:Fighter|null;right:Fighter;field:DuelField;opponentCleared:boolean}>):CalculatorSession {
- let next={...s};if('left' in p){if(!p.left)next.leftKey=null;else if(next.leftKey){next.allies={...next.allies,[next.leftKey]:updateSlot(next.allies[next.leftKey],p.left)};}}
+export function patchCalculatorSession(s:CalculatorSession,p:Partial<{left:Fighter|null;right:Fighter;field:DuelField;opponentCleared:boolean;readinessIds:string[]}>):CalculatorSession {
+ let next={...s};if(p.readinessIds){if(p.readinessIds.length!==6||p.readinessIds.some(id=>typeof id!=='string')||new Set(p.readinessIds.filter(Boolean)).size!==p.readinessIds.filter(Boolean).length)throw new Error('Équipe de comparaison invalide.');next.readinessIds=[...p.readinessIds];}if('left' in p){if(!p.left)next.leftKey=null;else if(next.leftKey){next.allies={...next.allies,[next.leftKey]:updateSlot(next.allies[next.leftKey],p.left)};}}
  if(p.right)next.enemies={...next.enemies,[s.index]:updateSlot(s.enemies[s.index],p.right)};
  if(p.field){const field=clone(validateField(p.field));for(const [side,entriesKey,key]of [['attackerSide','allies',next.leftKey],['defenderSide','enemies',String(next.index)]] as const){
   const conditions:IndividualConditions={};for(const k of individualSideKeys){if(k in field[side])conditions[k]=!!field[side][k];delete field[side][k];}
@@ -101,10 +104,12 @@ function validateField(f:DuelField){
 }
 export function restoreCalculatorSession(raw:unknown,c:CalculatorContext):CalculatorSession {
  if(!raw||typeof raw!=='object')return newCalculatorSession(c);const r=raw as CalculatorSession & {left?:Fighter|null;right?:Fighter};
- if(r.bossId!==c.boss.id||r.player&&r.player!==c.player)return newCalculatorSession(c);
+ if(r.player&&r.player!==c.player)return newCalculatorSession(c);
+ if(r.bossId!==c.boss.id){const fresh=newCalculatorSession(c);if(r.player===c.player&&Array.isArray(r.readinessIds)&&r.readinessIds.every(id=>typeof id==='string'))fresh.readinessIds=normalizeReadinessTeam(r.readinessIds,c.mons);return fresh;}
  const version=(raw as {version?:unknown}).version;if(version!==undefined&&version!==1&&version!==2)throw new Error('Version de brouillon non prise en charge.');
  validateField(r.field);
  if(r.version===2){if(typeof r.saveRevision!=='string'||!Array.isArray(r.messages)||r.messages.some(m=>typeof m!=='string')||!Number.isInteger(r.index)||!c.boss.pokemon[r.index])throw new Error('Métadonnées de session invalides.');if(!r.allies||!r.enemies||!r.enemies[r.index]||r.leftKey!==null&&!r.allies[r.leftKey])throw new Error('Sélection sauvegardée invalide.');
+ if(r.readinessIds!==undefined&&(!Array.isArray(r.readinessIds)||r.readinessIds.some(id=>typeof id!=='string')))throw new Error('Équipe de comparaison invalide.');
  const next=clone(r);for(const entry of [...Object.values(next.allies),...Object.values(next.enemies)]){entry.conditions??={};for(const [k,v]of Object.entries(entry.conditions))if(!individualSideKeys.includes(k as typeof individualSideKeys[number])||typeof v!=='boolean')throw new Error('Condition individuelle sauvegardée invalide.');if(!['collection','free','boss'].includes(entry.origin)||!entry.overrides||!Array.isArray(entry.conflicts))throw new Error('Source de build invalide.');for(const k of Object.keys(entry.overrides))if(!overrideKeys.includes(k as OverrideKey))throw new Error('Surcharge inconnue.');entry.value=normalizeValue(entry.value,effective(entry));}
  return reconcileCalculatorSession(next,c);}
  // Version 1 mixed imported data and edits: never infer a hidden override from

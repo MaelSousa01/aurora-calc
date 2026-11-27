@@ -1,0 +1,9 @@
+
+ RUN  v4.1.12 C:/Users/Mael/Documents/ChatGPT/Radical red/source
+
+
+ Test Files  109 passed (109)
+      Tests  811 passed (811)
+   Start at  10:37:36
+   Duration  16.61s (transform 14.66s, setup 0ms, import 70.21s, tests 100.00s, environment 11ms)
+

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.47.5 — 27 novembre 2026
+
+- Battle Readiness : sens des dégâts choisi uniquement par clic sur les sprites, suppression des deux boutons redondants.
+- Échanges rapides entre les six emplacements et les Pokémon vivants du PC, avec recherche et sprites.
+- Réorganisation par glisser-déposer et boutons de déplacement accessibles ; équipe de comparaison conservée dans la session du calculateur par joueur.
+
 ## 0.47.4 — 27 novembre 2026
 
 - Collection : uniquement les cartes, suppression du choix liste/cartes.

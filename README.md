@@ -1,4 +1,4 @@
-# Radical Link 0.47.4
+# Radical Link 0.47.5
 
 Application existante Radical Red 4.1 Default/MGM, import .sav local et données propres au navigateur.
 

@@ -85,3 +85,9 @@ it('écarte un Pokémon au build invalide avec un message et choisit un autre vi
 it('une ouverture explicite depuis les boss sélectionne le matchup demandé une seule fois',()=>{
  const c=ctx();let s=newCalculatorSession(c);s=patchCalculatorSession(s,{field:{...s.field,weather:'Rain'}});const request={...c,index:1,allyId:'b',selectionRequest:'open-1'};s=reconcileCalculatorSession(s,request);expect(s.index).toBe(1);expect(s.leftKey).toBe('b');expect(s.field.weather).toBe('Rain');s=selectCalculatorEnemy(s,c,2);expect(reconcileCalculatorSession(s,request).index).toBe(2);expect(roundTrip(s,request).index).toBe(2);
 });
+
+it('conserve l’équipe de comparaison par joueur et retire les Pokémon devenus indisponibles',()=>{
+ const c=ctx();let s=patchCalculatorSession(newCalculatorSession(c),{readinessIds:['b','a','','','','']});expect(roundTrip(s,c).readinessIds).toEqual(['b','a','','','','']);s=reconcileCalculatorSession(s,{...c,mons:[c.mons[0]]});expect(s.readinessIds).toEqual(['','a','','','','']);expect(roundTrip(s,{...c,player:'B'}).readinessIds).toBeUndefined();
+});
+
+it('conserve l’équipe de comparaison en changeant de boss sans conserver son terrain',()=>{const c=ctx();let s=patchCalculatorSession(newCalculatorSession(c),{readinessIds:['b','a','','','',''],field:{weather:'Rain',attackerSide:{isSR:true},defenderSide:{}}});const next={...c,boss:{...c.boss,id:'another-boss',battleEffect:''}};expect(roundTrip(s,next).readinessIds).toEqual(['b','a','','','','']);expect(roundTrip(s,next).field.attackerSide).toEqual({});});
