@@ -1,0 +1,41 @@
+vite v6.4.6 building for production...
+transforming...
+Ô£ô 1782 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                       0.51 kB Ôöé gzip:   0.33 kB
+dist/.vite/manifest.json                              6.27 kB Ôöé gzip:   0.98 kB
+dist/assets/tactics.worker-Csed3pgY.js            2,009.14 kB
+dist/assets/validation.worker-bo7wb83B.js         2,020.74 kB
+dist/assets/advice.worker-D58bq-_c.js             2,257.80 kB
+dist/assets/BossHub-BHN6Yt5Q.css                     10.61 kB Ôöé gzip:   2.68 kB
+dist/assets/CollectionPokemonDetail-anN2TCce.css     13.04 kB Ôöé gzip:   3.41 kB
+dist/assets/Battle-p2FjX_Hm.css                      23.54 kB Ôöé gzip:   5.24 kB
+dist/assets/Calculator-D-BAql6r.css                  25.46 kB Ôöé gzip:   5.29 kB
+dist/assets/index-BGyjWovF.css                       73.31 kB Ôöé gzip:  16.32 kB
+dist/assets/commonjs-runtime-CqkleIqs.js              0.12 kB Ôöé gzip:   0.13 kB
+dist/assets/rotate-ccw-BUt52AZU.js                    0.37 kB Ôöé gzip:   0.29 kB
+dist/assets/external-link-BSm6gIV1.js                 0.42 kB Ôöé gzip:   0.30 kB
+dist/assets/combatOptions-BvcWmKux.js                 0.47 kB Ôöé gzip:   0.32 kB
+dist/assets/battleCatalog-BaxmcPLq.js                 0.59 kB Ôöé gzip:   0.39 kB
+dist/assets/pokemonSprites-DGE16X_o.js                0.73 kB Ôöé gzip:   0.43 kB
+dist/assets/ItemSprite-Cbsw6ipm.js                    1.03 kB Ôöé gzip:   0.64 kB
+dist/assets/CollectionWorkbench-CoJoXbd8.js           5.80 kB Ôöé gzip:   2.21 kB
+dist/assets/BossHub-BbVSJZNm.js                       8.31 kB Ôöé gzip:   3.22 kB
+dist/assets/CollectionPokemonDetail-DNddW03a.js      19.58 kB Ôöé gzip:   6.40 kB
+dist/assets/parser-XY4PFb26.js                       35.39 kB Ôöé gzip:  13.90 kB
+dist/assets/Calculator-GcQRnzt_.js                   48.90 kB Ôöé gzip:  16.49 kB
+dist/assets/duel-D_WWdDaO.js                        178.74 kB Ôöé gzip:  50.30 kB
+dist/assets/Battle-BOUdu0nu.js                      187.36 kB Ôöé gzip:  61.48 kB
+dist/assets/rrMoveCatalog-Cwi0_xJZ.js               345.96 kB Ôöé gzip:  67.58 kB
+dist/assets/index-Dxaw6hFU.js                       355.14 kB Ôöé gzip: 116.47 kB
+dist/assets/abilityNames-Pm-ihKJC.js                397.26 kB Ôöé gzip:  83.70 kB
+dist/assets/CalculatorHint-q-ALUC_S.js              471.32 kB Ôöé gzip:  98.22 kB
+dist/assets/calculator-DTVXZpC8.js                  484.34 kB Ôöé gzip: 116.95 kB
+dist/assets/engine-C_dSE2Zy.js                      718.73 kB Ôöé gzip: 157.77 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+Ô£ô built in 15.43s

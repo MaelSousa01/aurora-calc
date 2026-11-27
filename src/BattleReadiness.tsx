@@ -17,13 +17,13 @@ interface Participant{mon:Mon;value:Fighter|null;error?:string;}
 function participant(mon:Mon,override?:Fighter):Participant{
  try{if(override)pokemon(override);return {mon,value:override??fighter(mon)};}catch(error){return {mon,value:null,error:error instanceof Error?error.message:String(error)};}
 }
-export function BattleReadiness({mons,boss,highest,left,right,index,field,onPair}:{mons:Mon[];boss:Boss;highest:number;left:Fighter|null;right:Fighter|null;index:number;field:DuelField;onPair:(ally:Fighter,enemy:Fighter,index:number)=>void}){
+export function BattleReadiness({mons,boss,highest,left,right,index,field,onPair,allyValues={},enemyValues={}}:{mons:Mon[];boss:Boss;highest:number;left:Fighter|null;right:Fighter|null;index:number;field:DuelField;allyValues?:Record<string,Fighter>;enemyValues?:Record<string,Fighter>;onPair:(ally:Fighter,enemy:Fighter,index:number)=>void}){
  const [open,setOpen]=useState(false),[incoming,setIncoming]=useState(false),[allySlot,setAllySlot]=useState(0),[enemySlot,setEnemySlot]=useState(0);
  const [ids,setIds]=useState(()=>Array.from({length:6},(_,i)=>mons.filter(m=>m.location.startsWith('Équipe'))[i]?.id??''));
- const team=useMemo(()=>ids.map(id=>{const mon=mons.find(m=>m.id===id);if(!mon)return null;const p=participant(mon,left?.mon.id===id?left:undefined);if(p.value&&left?.mon.id!==id)p.value={...p.value,crit:!!left?.crit};return p;}),[ids,mons,left]);
+ const team=useMemo(()=>ids.map(id=>{const mon=mons.find(m=>m.id===id);if(!mon)return null;const p=participant(mon,left?.mon.id===id?left:allyValues[id]);if(p.value&&left?.mon.id!==id)p.value={...p.value,crit:!!left?.crit};return p;}),[ids,mons,left,allyValues]);
  const enemies=useMemo(()=>boss.pokemon.slice(0,6).map((raw,i)=>{
-  try{const p=participant(asBoss(raw,highest),i===index&&right?right:undefined);if(p.value&&i!==index)p.value={...p.value,crit:!!right?.crit};return p;}catch(error){return {mon:{species:raw.species} as Mon,value:null,error:error instanceof Error?error.message:String(error)};}
- }),[boss,highest,right,index]);
+  try{const p=participant(asBoss(raw,highest),i===index&&right?right:enemyValues[i]);if(p.value&&i!==index)p.value={...p.value,crit:!!right?.crit};return p;}catch(error){return {mon:{species:raw.species} as Mon,value:null,error:error instanceof Error?error.message:String(error)};}
+ }),[boss,highest,right,index,enemyValues]);
  const rows=useMemo(()=>open?readinessRows(team.map(m=>m?.value??null),enemies.map(m=>m.value),field,incoming):[],[open,team,enemies,field,incoming]);
  const sources=incoming?enemies:team,targets=incoming?team:enemies;
  const sourceSlot=incoming?enemySlot:allySlot;

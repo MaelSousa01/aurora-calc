@@ -1,0 +1,67 @@
+{
+  "mode": "before",
+  "syntheticOnly": true,
+  "checks": [
+    {
+      "name": "enemy-selection-preserves-weather",
+      "passed": false
+    },
+    {
+      "name": "enemy-selection-preserves-terrain",
+      "passed": false
+    },
+    {
+      "name": "enemy-selection-preserves-hazards",
+      "passed": false
+    },
+    {
+      "name": "ally-selection-does-not-transfer-hp-status-boosts",
+      "passed": true
+    },
+    {
+      "name": "return-restores-individual-state",
+      "passed": false
+    },
+    {
+      "name": "tab-return-restores-individual-state",
+      "passed": false
+    },
+    {
+      "name": "real-sav-reimport-updates-evolution-level-moves",
+      "passed": true
+    },
+    {
+      "name": "reimport-retains-explicit-item-override",
+      "passed": false
+    },
+    {
+      "name": "reimport-reports-override-conflict",
+      "passed": false
+    },
+    {
+      "name": "reimport-resets-temporary-state",
+      "passed": true
+    },
+    {
+      "name": "reload-keeps-latest-import",
+      "passed": true
+    },
+    {
+      "name": "new-tab-restores-latest-import",
+      "passed": true
+    },
+    {
+      "name": "no-browser-runtime-exceptions",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "no-console-warnings-or-errors",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "consoleIssues": [],
+  "exceptions": [],
+  "browser": "Edg/158.0.4370.45"
+}
