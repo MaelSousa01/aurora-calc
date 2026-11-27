@@ -25,3 +25,18 @@ it('ne déduit pas une victoire du seul nom Tunnel dans les attaques ou objets',
 
 it.each(trainerRules.rules)('valide uniquement $trainer avec son propre flag de victoire',rule=>{const bytes=fixture(),offset=15*4096,flag=0x500+rule.trainerId;bytes[offset+0xee0+(flag>>>3)]|=1<<(flag&7);new DataView(bytes.buffer).setUint16(offset+4086,checksum(bytes,offset,4080),true);const roster=readSave(bytes.buffer),wins=roster.progression!.victories;expect(wins.map(v=>v.groupId)).toEqual([rule.groupId]);const group=fightGroups.find(g=>g.id===rule.groupId)!;expect(availableCombats(completedCombats([],roster.progression)).some(o=>group.variants.some(b=>b.id===o.boss.id))).toBe(false);});
 it('sépare les flags du musée, du postgame et des rematchs',()=>{const bytes=fixture(),offset=15*4096;for(const id of [43,414]){const flag=0x500+id;bytes[offset+0xee0+(flag>>>3)]|=1<<(flag&7);}new DataView(bytes.buffer).setUint16(offset+4086,checksum(bytes,offset,4080),true);const done=completedCombats([],readSave(bytes.buffer).progression);expect(done).not.toContain('progress-4');expect(done).not.toContain('progress-62');});
+
+it('sépare le Rocket du pont et le rematch de Misty des premières victoires',()=>{
+ const bytes=fixture(),offset=15*4096;for(const id of [356,48]){const flag=0x500+id;bytes[offset+0xee0+(flag>>>3)]|=1<<(flag&7);}new DataView(bytes.buffer).setUint16(offset+4086,checksum(bytes,offset,4080),true);
+ const done=completedCombats([],readSave(bytes.buffer).progression);expect(done).toEqual(['progress-14','progress-63']);expect(done).not.toContain('progress-17');expect(done).not.toContain('progress-16');
+});
+it('retire les nouvelles détections lors d’un réimport antérieur sans perdre les saisies manuelles',()=>{
+ const bytes=fixture(),offset=15*4096,flag=0x500+406;bytes[offset+0xee0+(flag>>>3)]|=1<<(flag&7);new DataView(bytes.buffer).setUint16(offset+4086,checksum(bytes,offset,4080),true);
+ expect(completedCombats(['progress-7'],readSave(bytes.buffer).progression)).toEqual(['progress-7','progress-84']);
+ expect(completedCombats(['progress-7'],readSave(fixture().buffer).progression)).toEqual(['progress-7']);
+});
+
+it('ignore les autres rencontres de même nom et les marqueurs voisins',()=>{
+ const bytes=fixture(),offset=15*4096;for(const id of [32,76,125,297,111,124]){const flag=0x500+id;bytes[offset+0xee0+(flag>>>3)]|=1<<(flag&7);}new DataView(bytes.buffer).setUint16(offset+4086,checksum(bytes,offset,4080),true);
+ expect(readSave(bytes.buffer).progression?.victories).toEqual([]);
+});

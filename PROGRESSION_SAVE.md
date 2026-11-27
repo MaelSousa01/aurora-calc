@@ -2,7 +2,7 @@
 
 ## Périmètre actif
 
-À chaque import, lecture indépendante des huit badges et des dix marqueurs de dresseurs documentés ci-dessous. La victoire initiale correspondante est masquée dans le calculateur et marquée « Confirmé dans la sauvegarde » dans la préparation. Les rematchs et les rencontres avec Giovanni ne sont pas déduits de ces badges. Un badge ultérieur ne valide pas artificiellement les badges précédents.
+À chaque import, lecture indépendante des huit badges et des cinquante marqueurs de dresseurs documentés ci-dessous. La victoire initiale correspondante est masquée dans le calculateur et marquée « Confirmé dans la sauvegarde » dans la préparation. Les rematchs et les rencontres avec Giovanni ne sont pas déduits de ces badges. Un badge ultérieur ne valide pas artificiellement les badges précédents.
 
 Les détections restent dans le roster du joueur concerné, distinctes de `bossWins` (saisies manuelles). Chaque réimport remplace les détections : importer une sauvegarde plus ancienne ne conserve pas de fausses victoires automatiques. Les déclarations manuelles sont conservées. Les sauvegardes déjà importées doivent être réimportées une fois.
 
@@ -73,3 +73,64 @@ Vérification sur la pièce jointe utilisateur : Falkner et le Rocket de la mais
 Reproduction ciblée : npx vitest run src/progressionRomAudit.test.ts src/saveProgression.test.ts src/mistyAttachment.test.ts src/combatOptions.test.ts src/campaignReset.test.ts src/rivalStarter.test.ts. Le contrôle ROM est automatiquement ignoré si oracle/inputs/rr41.gba est absent ; il ne devient pas artificiellement une validation contre la ROM.
 
 Validation finale : 37 tests ciblés réussis ; suite complète : 101 fichiers et 639 tests réussis. Journaux conservés dans audits/progression-extension/.
+
+## Extension du 27 novembre 2026 — 58 combats
+
+40 nouveaux groupes : 35 dresseurs avec lien direct vers les événements de carte, plus le Rocket du Pont Pépite, Whitney, May, Ace Cole de la Route 8 et le rematch de Misty. Total : 8 badges et 50 marqueurs de dresseurs. La logique de lecture existante est conservée ; seuls les rapprochements vérifiés sont ajoutés au registre.
+
+Chaque ligne ci-dessous est vérifiée dans la même ROM SHA256 documentée plus haut. Pour les 35 événements de carte, les tests suivent le pointeur du MapHeader vers la liste des objets, puis le script de l’objet et ses éventuelles redirections goto (opcode 0x05). Le script doit atteindre directement trainerbattle ; pour les trois dresseurs de l’arène de Cramois’Île, le préfixe de 18 octets contient les contrôles de flag et de disponibilité de l’arène. Le nom du dresseur est vérifié dans la table ROM à 0x0823EAC8 (entrées de 40 octets). La section de carte est contrôlée contre le lieu du catalogue. Aucun script voisin n’est accepté comme preuve de rattachement.
+
+Les cinq autres correspondances utilisent les scripts RR nommés et les récompenses qui les suivent, jamais la simple possession de la récompense dans la sauvegarde. Le nom et l’ID du dresseur sont également contrôlés dans la ROM. Les champs mapEvidence du JSON conservent les adresses, la section et le préfixe exacts.
+
+| Groupe | Rencontre | ID dresseur | Flag de victoire | trainerbattle ROM | Preuve complémentaire |
+| --- | --- | ---: | --- | --- | --- |
+| progress-9 | CATCHER CALE — NUGGET BRIDGE | 110 | 0x56E | 0x81a9635 | Carte 0x7C ; objet 0x8726824 |
+| progress-10 | LASS ALI — NUGGET BRIDGE | 123 | 0x57B | 0x81a96b1 | Carte 0x7C ; objet 0x872680c |
+| progress-11 | YOUNGSTER TIMMY — NUGGET BRIDGE | 92 | 0x55C | 0x81a95f7 | Carte 0x7C ; objet 0x87267f4 |
+| progress-12 | LASS RELI — NUGGET BRIDGE | 122 | 0x57A | 0x81a9673 | Carte 0x7C ; objet 0x87267dc |
+| progress-13 | CAMPER ETHAN — NUGGET BRIDGE | 144 | 0x590 | 0x81a972d | Carte 0x7C ; objet 0x87267c4 |
+| progress-23 | PICNICKER CAITLIN — ROUTE 9 | 155 | 0x59B | 0x81a9eaf | Carte 0x6D ; objet 0x87281e4 |
+| progress-40 | ROCKER LUCA — ROUTE 12 | 285 | 0x61D | 0x81aa587 | Carte 0x70 ; objet 0x87279b8 |
+| progress-41 | CAMPER JUSTIN — ROUTE 12 | 477 | 0x6DD | 0x81aa5c5 | Carte 0x70 ; objet 0x87279d0 |
+| progress-42 | FISHERMAN ANDREW — ROUTE 12 | 233 | 0x5E9 | 0x9053328 | Carte 0x70 ; objet 0x87279e8 |
+| progress-43 | BIRD KE. SEBASTIAN — ROUTE 13 | 300 | 0x62C | 0x81aa749 | Carte 0x71 ; objet 0x87297e4 |
+| progress-44 | PICNICKER SUSIE — ROUTE 13 | 467 | 0x6D3 | 0x81aa841 | Carte 0x71 ; objet 0x87297fc |
+| progress-45 | PICNICKER ALMA — ROUTE 13 | 466 | 0x6D2 | 0x81aa803 | Carte 0x71 ; objet 0x87297cc |
+| progress-47 | BIRD KEEPER PERRY — ROUTE 13 | 301 | 0x62D | 0x81aa787 | Carte 0x71 ; objet 0x872988c |
+| progress-48 | BIKER JARED — ROUTE 13 | 195 | 0x5C3 | 0x81aa68f | Carte 0x71 ; objet 0x87298a4 |
+| progress-49 | BIRD KEEPER ROBERT — ROUTE 13 | 302 | 0x62E | 0x81aa7c5 | Carte 0x71 ; objet 0x8729874 |
+| progress-51 | BIKER LAO — ROUTE 16 | 199 | 0x5C7 | 0x81aaeeb | Carte 0x74 ; objet 0x872897c |
+| progress-52 | CUE BALL KOJI — ROUTE 16 | 249 | 0x5F9 | 0x81aafa5 | Carte 0x74 ; objet 0x8728994 |
+| progress-53 | CUE BALL LUKE — ROUTE 16 | 250 | 0x5FA | 0x81aafe3 | Carte 0x74 ; objet 0x87289ac |
+| progress-54 | BIKER RUBEN — ROUTE 16 | 202 | 0x5CA | 0x81aaf67 | Carte 0x74 ; objet 0x87289c4 |
+| progress-55 | CUE BALL CAMRON — ROUTE 16 | 251 | 0x5FB | 0x81ab021 | Carte 0x74 ; objet 0x87289f4 |
+| progress-56 | BIKER HIDEO — ROUTE 16 | 201 | 0x5C9 | 0x81aaf29 | Carte 0x74 ; objet 0x87289dc |
+| progress-57 | BIKER WILLIAM — ROUTE 18 | 206 | 0x5CE | 0x81ab1a5 | Carte 0x76 ; objet 0x8721dd4 |
+| progress-58 | BIRD KEEPER JACOB — ROUTE 18 | 309 | 0x635 | 0x81ab3d3 | Carte 0x76 ; objet 0x8721d74 |
+| progress-60 | ACE WILTON — ROUTE 18 | 307 | 0x633 | 0x81ab357 | Carte 0x76 ; objet 0x8721da4 |
+| progress-84 | ACE NAOMI — VICTORY ROAD | 406 | 0x696 | 0x8160f64 | Carte 0x84 ; objet 0x83af4f8 |
+| progress-85 | ACE ROLANDO — VICTORY ROAD | 396 | 0x68C | 0x8160f7b | Carte 0x84 ; objet 0x83af4e0 |
+| progress-86 | ACE GEORGE — VICTORY ROAD | 393 | 0x689 | 0x8161103 | Carte 0x84 ; objet 0x87262f8 |
+| progress-87 | ACE CAROLINE — VICTORY ROAD | 403 | 0x693 | 0x8161131 | Carte 0x84 ; objet 0x8726340 |
+| progress-88 | ACE COLBY — VICTORY ROAD | 394 | 0x68A | 0x816111a | Carte 0x84 ; objet 0x8726328 |
+| progress-89 | ACE ALEXA — VICTORY ROAD | 404 | 0x694 | 0x8161148 | Carte 0x84 ; objet 0x8726310 |
+| progress-80 | BURGLAR MAX — POKEMON MANSION 4F | 454 | 0x6C6 | 0x9048a23 | Carte 0x87 ; objet 0x8739494 |
+| progress-81 | BURGLAR ANSON — POKEMON MANSION 4F | 455 | 0x6C7 | 0x9048a3a | Carte 0x87 ; objet 0x87394ac |
+| progress-71 | ACE DEREK — CINNABAR ISLAND GYM | 179 | 0x5B3 | 0x9048537 | Carte 0x60 ; objet 0x83bc4e8 |
+| progress-72 | ACE LUCY — CINNABAR ISLAND GYM | 215 | 0x5D7 | 0x90485ae | Carte 0x60 ; objet 0x83bc500 |
+| progress-73 | ACE ZAC — CINNABAR ISLAND GYM | 180 | 0x5B4 | 0x904863c | Carte 0x60 ; objet 0x83bc518 |
+| progress-14 | GRUNT — NUGGET BRIDGE | 356 | 0x664 | 0x9053ba4 | Récompense 115 à 0x9053bb6 |
+| progress-21 | WHITNEY — ROUTE 11 | 49 | 0x531 | 0x9052f45 | Récompense 655 à 0x9052f5a |
+| progress-69 | MAY — CINNABAR ISLAND | 61 | 0x53D | 0x9047b3f | Récompense 555 à 0x9047b51 |
+| progress-63 | MISTY (REMATCH) — CERULEAN CITY | 48 | 0x530 | 0x9046b4d | Récompense 544 à 0x9046b79 |
+| progress-30 | ACE COLE — ROUTE 8 | 18 | 0x512 | 0x905438f | Récompense 702 à 0x90543a2 |
+
+### Limites et reproduction
+
+La confiance porte sur les correspondances statiques de scripts et le lecteur existant des marqueurs. Aucune campagne de 40 victoires avant/après en émulateur n’a été effectuée. Une règle statiquement vérifiée ne constitue pas une mesure de fidélité du prédicteur adverse. Les combats multi-adversaires, variantes de boss insuffisamment distinguées, Ligue et autres rencontres non répertoriées restent manuels ; aucune victoire n’est déduite en cascade. Les anciens imports doivent être actualisés pour bénéficier des nouveaux marqueurs.
+
+Tests reproductibles : node node_modules/vitest/vitest.mjs run src/progressionRomAudit.test.ts src/progressionExtendedAudit.test.ts src/saveProgression.test.ts src/mistyAttachment.test.ts src/combatOptions.test.ts src/campaignReset.test.ts src/rivalStarter.test.ts. Les audits ROM sont ignorés explicitement si oracle/inputs/rr41.gba est absent. Les tests synthétiques activent chaque marqueur isolément, contrôlent le retrait du calculateur et vérifient la séparation Rocket/rematch, les homonymes non couverts, le réimport antérieur et les saisies manuelles.
+
+Les tests et rapports ne contiennent aucune ROM ni sauvegarde personnelle.
+
+Validation du 27 novembre : 131 tests ciblés réussis (7 fichiers), puis 752 tests réussis sur la suite complète (104 fichiers). Journaux : audits/progression-extension-58/.

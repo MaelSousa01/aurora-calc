@@ -1,0 +1,290 @@
+{
+  "date": "2026-11-27",
+  "previousGroups": 18,
+  "addedGroups": 40,
+  "totalGroups": 58,
+  "romSha256": "679d112cdfe699c2793d82c7e7999ac9dfca9e222ad5a85d4f8f1e457cd0283f",
+  "verification": "Static ROM scripts and synthetic save fixtures; no new emulator victory campaign",
+  "added": [
+    {
+      "groupId": "progress-9",
+      "trainer": "CATCHER CALE — NUGGET BRIDGE",
+      "trainerId": 110,
+      "flag": "0x56E",
+      "scriptHex": "0x81a9635"
+    },
+    {
+      "groupId": "progress-10",
+      "trainer": "LASS ALI — NUGGET BRIDGE",
+      "trainerId": 123,
+      "flag": "0x57B",
+      "scriptHex": "0x81a96b1"
+    },
+    {
+      "groupId": "progress-11",
+      "trainer": "YOUNGSTER TIMMY — NUGGET BRIDGE",
+      "trainerId": 92,
+      "flag": "0x55C",
+      "scriptHex": "0x81a95f7"
+    },
+    {
+      "groupId": "progress-12",
+      "trainer": "LASS RELI — NUGGET BRIDGE",
+      "trainerId": 122,
+      "flag": "0x57A",
+      "scriptHex": "0x81a9673"
+    },
+    {
+      "groupId": "progress-13",
+      "trainer": "CAMPER ETHAN — NUGGET BRIDGE",
+      "trainerId": 144,
+      "flag": "0x590",
+      "scriptHex": "0x81a972d"
+    },
+    {
+      "groupId": "progress-23",
+      "trainer": "PICNICKER CAITLIN — ROUTE 9",
+      "trainerId": 155,
+      "flag": "0x59B",
+      "scriptHex": "0x81a9eaf"
+    },
+    {
+      "groupId": "progress-40",
+      "trainer": "ROCKER LUCA — ROUTE 12",
+      "trainerId": 285,
+      "flag": "0x61D",
+      "scriptHex": "0x81aa587"
+    },
+    {
+      "groupId": "progress-41",
+      "trainer": "CAMPER JUSTIN — ROUTE 12",
+      "trainerId": 477,
+      "flag": "0x6DD",
+      "scriptHex": "0x81aa5c5"
+    },
+    {
+      "groupId": "progress-42",
+      "trainer": "FISHERMAN ANDREW — ROUTE 12",
+      "trainerId": 233,
+      "flag": "0x5E9",
+      "scriptHex": "0x9053328"
+    },
+    {
+      "groupId": "progress-43",
+      "trainer": "BIRD KE. SEBASTIAN — ROUTE 13",
+      "trainerId": 300,
+      "flag": "0x62C",
+      "scriptHex": "0x81aa749"
+    },
+    {
+      "groupId": "progress-44",
+      "trainer": "PICNICKER SUSIE — ROUTE 13",
+      "trainerId": 467,
+      "flag": "0x6D3",
+      "scriptHex": "0x81aa841"
+    },
+    {
+      "groupId": "progress-45",
+      "trainer": "PICNICKER ALMA — ROUTE 13",
+      "trainerId": 466,
+      "flag": "0x6D2",
+      "scriptHex": "0x81aa803"
+    },
+    {
+      "groupId": "progress-47",
+      "trainer": "BIRD KEEPER PERRY — ROUTE 13",
+      "trainerId": 301,
+      "flag": "0x62D",
+      "scriptHex": "0x81aa787"
+    },
+    {
+      "groupId": "progress-48",
+      "trainer": "BIKER JARED — ROUTE 13",
+      "trainerId": 195,
+      "flag": "0x5C3",
+      "scriptHex": "0x81aa68f"
+    },
+    {
+      "groupId": "progress-49",
+      "trainer": "BIRD KEEPER ROBERT — ROUTE 13",
+      "trainerId": 302,
+      "flag": "0x62E",
+      "scriptHex": "0x81aa7c5"
+    },
+    {
+      "groupId": "progress-51",
+      "trainer": "BIKER LAO — ROUTE 16",
+      "trainerId": 199,
+      "flag": "0x5C7",
+      "scriptHex": "0x81aaeeb"
+    },
+    {
+      "groupId": "progress-52",
+      "trainer": "CUE BALL KOJI — ROUTE 16",
+      "trainerId": 249,
+      "flag": "0x5F9",
+      "scriptHex": "0x81aafa5"
+    },
+    {
+      "groupId": "progress-53",
+      "trainer": "CUE BALL LUKE — ROUTE 16",
+      "trainerId": 250,
+      "flag": "0x5FA",
+      "scriptHex": "0x81aafe3"
+    },
+    {
+      "groupId": "progress-54",
+      "trainer": "BIKER RUBEN — ROUTE 16",
+      "trainerId": 202,
+      "flag": "0x5CA",
+      "scriptHex": "0x81aaf67"
+    },
+    {
+      "groupId": "progress-55",
+      "trainer": "CUE BALL CAMRON — ROUTE 16",
+      "trainerId": 251,
+      "flag": "0x5FB",
+      "scriptHex": "0x81ab021"
+    },
+    {
+      "groupId": "progress-56",
+      "trainer": "BIKER HIDEO — ROUTE 16",
+      "trainerId": 201,
+      "flag": "0x5C9",
+      "scriptHex": "0x81aaf29"
+    },
+    {
+      "groupId": "progress-57",
+      "trainer": "BIKER WILLIAM — ROUTE 18",
+      "trainerId": 206,
+      "flag": "0x5CE",
+      "scriptHex": "0x81ab1a5"
+    },
+    {
+      "groupId": "progress-58",
+      "trainer": "BIRD KEEPER JACOB — ROUTE 18",
+      "trainerId": 309,
+      "flag": "0x635",
+      "scriptHex": "0x81ab3d3"
+    },
+    {
+      "groupId": "progress-60",
+      "trainer": "ACE WILTON — ROUTE 18",
+      "trainerId": 307,
+      "flag": "0x633",
+      "scriptHex": "0x81ab357"
+    },
+    {
+      "groupId": "progress-84",
+      "trainer": "ACE NAOMI — VICTORY ROAD",
+      "trainerId": 406,
+      "flag": "0x696",
+      "scriptHex": "0x8160f64"
+    },
+    {
+      "groupId": "progress-85",
+      "trainer": "ACE ROLANDO — VICTORY ROAD",
+      "trainerId": 396,
+      "flag": "0x68C",
+      "scriptHex": "0x8160f7b"
+    },
+    {
+      "groupId": "progress-86",
+      "trainer": "ACE GEORGE — VICTORY ROAD",
+      "trainerId": 393,
+      "flag": "0x689",
+      "scriptHex": "0x8161103"
+    },
+    {
+      "groupId": "progress-87",
+      "trainer": "ACE CAROLINE — VICTORY ROAD",
+      "trainerId": 403,
+      "flag": "0x693",
+      "scriptHex": "0x8161131"
+    },
+    {
+      "groupId": "progress-88",
+      "trainer": "ACE COLBY — VICTORY ROAD",
+      "trainerId": 394,
+      "flag": "0x68A",
+      "scriptHex": "0x816111a"
+    },
+    {
+      "groupId": "progress-89",
+      "trainer": "ACE ALEXA — VICTORY ROAD",
+      "trainerId": 404,
+      "flag": "0x694",
+      "scriptHex": "0x8161148"
+    },
+    {
+      "groupId": "progress-80",
+      "trainer": "BURGLAR MAX — POKEMON MANSION 4F",
+      "trainerId": 454,
+      "flag": "0x6C6",
+      "scriptHex": "0x9048a23"
+    },
+    {
+      "groupId": "progress-81",
+      "trainer": "BURGLAR ANSON — POKEMON MANSION 4F",
+      "trainerId": 455,
+      "flag": "0x6C7",
+      "scriptHex": "0x9048a3a"
+    },
+    {
+      "groupId": "progress-71",
+      "trainer": "ACE DEREK — CINNABAR ISLAND GYM",
+      "trainerId": 179,
+      "flag": "0x5B3",
+      "scriptHex": "0x9048537"
+    },
+    {
+      "groupId": "progress-72",
+      "trainer": "ACE LUCY — CINNABAR ISLAND GYM",
+      "trainerId": 215,
+      "flag": "0x5D7",
+      "scriptHex": "0x90485ae"
+    },
+    {
+      "groupId": "progress-73",
+      "trainer": "ACE ZAC — CINNABAR ISLAND GYM",
+      "trainerId": 180,
+      "flag": "0x5B4",
+      "scriptHex": "0x904863c"
+    },
+    {
+      "groupId": "progress-14",
+      "trainer": "GRUNT — NUGGET BRIDGE",
+      "trainerId": 356,
+      "flag": "0x664",
+      "scriptHex": "0x9053ba4"
+    },
+    {
+      "groupId": "progress-21",
+      "trainer": "WHITNEY — ROUTE 11",
+      "trainerId": 49,
+      "flag": "0x531",
+      "scriptHex": "0x9052f45"
+    },
+    {
+      "groupId": "progress-69",
+      "trainer": "MAY — CINNABAR ISLAND",
+      "trainerId": 61,
+      "flag": "0x53D",
+      "scriptHex": "0x9047b3f"
+    },
+    {
+      "groupId": "progress-63",
+      "trainer": "MISTY (REMATCH) — CERULEAN CITY",
+      "trainerId": 48,
+      "flag": "0x530",
+      "scriptHex": "0x9046b4d"
+    },
+    {
+      "groupId": "progress-30",
+      "trainer": "ACE COLE — ROUTE 8",
+      "trainerId": 18,
+      "flag": "0x512",
+      "scriptHex": "0x905438f"
+    }
+  ]
+}
