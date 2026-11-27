@@ -1,0 +1,110 @@
+{
+  "mode": "after",
+  "syntheticOnly": true,
+  "checks": [
+    {
+      "name": "move-tooltip-uses-exact-smogon-english",
+      "passed": true
+    },
+    {
+      "name": "ability-tooltip-keeps-french-name-and-mechanics",
+      "passed": true
+    },
+    {
+      "name": "tooltip-allows-reading-and-source-link",
+      "passed": true
+    },
+    {
+      "name": "enemy-selection-preserves-weather",
+      "passed": true
+    },
+    {
+      "name": "enemy-selection-preserves-terrain",
+      "passed": true
+    },
+    {
+      "name": "enemy-selection-preserves-hazards",
+      "passed": true
+    },
+    {
+      "name": "enemy-selection-preserves-screens-trick-room-tailwind",
+      "passed": true
+    },
+    {
+      "name": "ally-selection-does-not-transfer-hp-status-boosts",
+      "passed": true
+    },
+    {
+      "name": "return-restores-individual-state",
+      "passed": true
+    },
+    {
+      "name": "item-tooltip-shows-exact-healing-fraction",
+      "passed": true
+    },
+    {
+      "name": "tab-return-restores-individual-state",
+      "passed": true
+    },
+    {
+      "name": "real-sav-reimport-updates-evolution-level-moves",
+      "passed": true
+    },
+    {
+      "name": "reimport-retains-explicit-item-override",
+      "passed": true
+    },
+    {
+      "name": "reimport-reports-override-conflict",
+      "passed": true
+    },
+    {
+      "name": "reimport-resets-temporary-state",
+      "passed": true
+    },
+    {
+      "name": "restore-imported-build-uses-new-item",
+      "passed": true
+    },
+    {
+      "name": "boss-change-resets-previous-field",
+      "passed": true
+    },
+    {
+      "name": "reload-restores-nondefault-boss-and-field",
+      "passed": true
+    },
+    {
+      "name": "reload-keeps-latest-import",
+      "passed": true
+    },
+    {
+      "name": "new-tab-restores-latest-import",
+      "passed": true
+    },
+    {
+      "name": "no-local-application-asset-failures",
+      "passed": true
+    },
+    {
+      "name": "no-browser-runtime-exceptions",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "no-console-warnings-or-errors",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "consoleIssues": [],
+  "exceptions": [],
+  "resourceIssues": [
+    {
+      "level": "error",
+      "url": "http://127.0.0.1:5188/favicon.ico",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+  ],
+  "browser": "Edg/158.0.4370.45"
+}

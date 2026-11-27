@@ -1,0 +1,19 @@
+{
+  "repository": "https://github.com/smogon/pokemon-showdown",
+  "commit": "c7fa6f16503de510c319239b5b2d29d4f7abd8c4",
+  "language": "en",
+  "generation": 8,
+  "license": "MIT",
+  "selection": "Exact desc, otherwise shortDesc; apply gen9 then gen8 overrides. Only entries in the calculator label catalog.",
+  "sha256": {
+    "data/text/moves.ts": "811028921074d1fd8ea8798bc0f0e29602a59f639e58bdf53b0eedf3fdcf54e5",
+    "data/text/abilities.ts": "f6f2a0d4fc8be06cc6051d39e11f5f0a3d3d9d11020d5855b09c9b2f34a00568",
+    "data/text/items.ts": "344f23db9773f17c7bae6bdec848f27134047661d0f991c9a25763d7161d144c",
+    "LICENSE": "b2002a9fd52ba8db3783a05fbdebfb09c34fd09513b90f6b390a2c0dfbc93ed0"
+  },
+  "counts": {
+    "moves": 901,
+    "abilities": 312,
+    "items": 569
+  }
+}

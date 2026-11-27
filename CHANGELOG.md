@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.47.2 — 27 novembre 2026
+
+- Infobulles du calculateur et de Battle Readiness : descriptions mécaniques exactes Smogon/Pokémon Showdown en anglais, noms français conservés.
+- Référence de génération 8 lorsque disponible ; détails Radical Red 4.1 conservés séparément, sans modification des calculs.
+- Source épinglée, provenance et licence MIT ; textes longs lisibles par défilement, liens de source accessibles.
+
 ## 0.47.1 — 27 novembre 2026
 
 - Calculateur : rebase des Pokémon sur chaque import et contrôle de leur identité OT/PID ; surcharges de build explicites, conflits visibles et retour aux données importées.
