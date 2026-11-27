@@ -1,4 +1,4 @@
-import {emptyState,type State} from './model';
+import {applyDeathBox,emptyState,type State} from './model';
 export const STORAGE_KEY='radical-link-v1';
 const sessionKey=(k:string)=>k==='rr-policy-observations-v1'||k.startsWith('rr-calculator-v1-')||k.startsWith('rr-battle-v2-');
 type Store=Pick<Storage,'length'|'key'|'getItem'|'setItem'|'removeItem'>;
@@ -19,7 +19,7 @@ export function validateState(value:unknown):State{
  for(const [k,d]of Object.entries(s.deaths)){if(!k||!d||!['A','B'].includes(d.player)||typeof d.name!=='string')throw new Error('Registre des morts invalide.');}
  for(const p of s.pairs)if(typeof p.a!=='string'||typeof p.b!=='string')throw new Error('Paire invalide.');
  if(s.localSessions){if(typeof s.localSessions!=='object'||Array.isArray(s.localSessions))throw new Error('Sessions invalides.');for(const[k,v]of Object.entries(s.localSessions)){if(!sessionKey(k)||typeof v!=='string')throw new Error('Session non reconnue.');JSON.parse(v);}}
- return s;
+ return applyDeathBox(s);
 }
 export function loadState():{state:State;error?:string}{try{const raw=localStorage.getItem(STORAGE_KEY);return {state:raw?validateState(JSON.parse(raw)):emptyState()};}catch{return {state:emptyState(),error:'Le suivi local est illisible. Exportez les données de récupération avant de remplacer le suivi.'};}}
 export function download(name:string,value:unknown){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}

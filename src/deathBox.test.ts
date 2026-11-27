@@ -1,0 +1,11 @@
+import {it,expect} from 'vitest';
+import {readSave} from './parser';
+import {fixture} from './testFixture';
+import {alive,applyDeathBox,declareDead,emptyState,inDeathBox,key,linkPair,mergeRoster} from './model';
+import {validateState} from './storage';
+it('lit le numéro réel de la boîte et classe son Pokémon dans les morts',()=>{const roster=readSave(fixture().buffer);const s=mergeRoster(emptyState(),'A',roster),boxed=roster.mons.find(m=>m.location.startsWith('Boîte 25'))!;expect(s.deaths[key('A',boxed.id)].reason).toContain('Boîte 25');expect(alive(s,'A').some(m=>m.id===boxed.id)).toBe(false);expect(s.rosters.A!.mons).toHaveLength(2);});
+it.each(['Boîte 24 · 30','Boîte 2 · 5','Boîte 250 · 1','Équipe · 1'])('ne déclare pas mort un Pokémon en %s',location=>{expect(inDeathBox({location})).toBe(false);});
+it('met à jour les anciens imports déjà présents dans le navigateur',()=>{const s={...emptyState(),rosters:{A:readSave(fixture().buffer)}};const updated=validateState(JSON.parse(JSON.stringify(s)));expect(Object.keys(updated.deaths)).toHaveLength(1);expect(applyDeathBox(updated)).toBe(updated);});
+it('conserve le décès même si le Pokémon quitte la boîte 25 et ne duplique pas le journal',()=>{const roster=readSave(fixture().buffer),s=mergeRoster(emptyState(),'A',roster);const moved={...roster,mons:roster.mons.map(m=>({...m,location:'Boîte 24 · 1'}))};const next=mergeRoster(s,'A',moved);expect(Object.keys(next.deaths)).toEqual(Object.keys(s.deaths));expect(alive(next,'A')).toHaveLength(1);expect(applyDeathBox(s)).toBe(s);});
+it('préserve les morts manuelles et leur motif',()=>{const r=readSave(fixture().buffer);const original=declareDead({...emptyState(),rosters:{A:r}},'A',r.mons[1].id,false);expect(mergeRoster(original,'A',r).deaths).toEqual(original.deaths);});
+it('propage la mort au partenaire Soul Link sans mélanger les identifiants des joueurs',()=>{const a=readSave(fixture().buffer),b={...a,mons:[{...a.mons[0],location:'Équipe · 1'}]};let s=mergeRoster(emptyState(),'B',b);s=mergeRoster(s,'A',a);s=linkPair(s,a.mons[1].id,b.mons[0].id);expect(s.deaths[key('B',b.mons[0].id)].reason).toContain('partenaire');expect(s.deaths[key('A',a.mons[0].id)]).toBeUndefined();expect(alive(s,'B')).toEqual([]);});

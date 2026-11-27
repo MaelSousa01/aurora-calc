@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.47.3 — 27 novembre 2026
+
+- Boîte 25 : décès détectés à l’import et pour les collections déjà enregistrées ; historique préservé, exclusion des Pokémon vivants et propagation Soul Link aux paires enregistrées.
+
 ## 0.47.2 — 27 novembre 2026
 
 - Infobulles du calculateur et de Battle Readiness : descriptions mécaniques exactes Smogon/Pokémon Showdown en anglais, noms français conservés.
