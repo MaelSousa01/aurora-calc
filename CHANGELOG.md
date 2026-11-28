@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.47.11 - 28 novembre 2026
+
+- Talent natif RR « Wandering Soul » reconnu sous le nom moteur « Wandering Spirit » (Âme Vagabonde) : Tutafeh de Galar et les autres porteurs restent calculables, y compris avec un ancien import.
+
 ## 0.47.10 - 28 novembre 2026
 
 - Calculateur : retrait du bandeau « Entrée et fin de tour » ; calcul des dégâts et alertes de risque inchangés.
