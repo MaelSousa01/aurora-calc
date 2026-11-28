@@ -20,4 +20,12 @@ export function readSaveProgression(bytes:Uint8Array,sections:Map<number,number>
  for(const rule of trainerRules.rules){const flag=0x500+rule.trainerId;if(bytes[section+0xee0+(flag>>>3)]&(1<<(flag&7)))victories.push({groupId:rule.groupId,trainer:rule.trainer,flag,reason:`Victoire confirmée dans la sauvegarde : ${rule.trainer} (dresseur ROM #${rule.trainerId}).`});}
  return {source:'rr41-victory-flags',victories};
 }
-export function completedCombats(manual:string[],progression?:SaveProgression):string[]{return [...new Set([...manual,...(progression?.victories??[]).map(v=>v.groupId)])];}
+/** RR 4.1 museum completion flag 0x920 gates the Pewter gym entrance.
+ * See PROGRESSION_SAVE.md: gate 0x1050E66, Falkner event 0x1050F04. */
+export function saveVictories(progression?:SaveProgression):SaveVictory[]{
+ const victories=progression?.victories??[];
+ const brock=victories.find(v=>v.groupId==='progress-5'&&v.flag===0x820);
+ if(!brock||victories.some(v=>v.groupId==='progress-4'))return victories;
+ return [...victories,{groupId:'progress-4',trainer:'Falkner - musée d’Argenta',flag:brock.flag,reason:'Déduit du badge de Pierre : la victoire contre Falkner débloque l’accès à son arène dans Radical Red 4.1.'}];
+}
+export function completedCombats(manual:string[],progression?:SaveProgression):string[]{return [...new Set([...manual,...saveVictories(progression).map(v=>v.groupId)])];}

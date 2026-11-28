@@ -690,6 +690,22 @@
       "trainerName": "COLE",
       "rewardScriptHex": "0x90543a2",
       "rewardItemId": 702
+    },
+    {
+      "groupId": "progress-1",
+      "trainer": "Brendan - Forêt de Jade",
+      "trainerId": 44,
+      "trainerName": "Brendan",
+      "battleType": 3,
+      "scriptHex": "0x0905AFBF"
+    },
+    {
+      "groupId": "progress-2",
+      "trainer": "Lass Anne - Forêt de Jade",
+      "trainerId": 4,
+      "trainerName": "Anne",
+      "battleType": 3,
+      "scriptHex": "0x0905B7B8"
     }
   ]
 }

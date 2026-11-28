@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.47.13 - 28 novembre 2026
+
+- Badge de Pierre : Falkner déduit du prérequis du musée vérifié dans la ROM ; les combats facultatifs ne sont pas validés en cascade.
+- Détection des victoires de Brendan et Lass Anne dans la Forêt de Jade par leurs marqueurs ROM propres.
+
 ## 0.47.12 - 28 novembre 2026
 
 - Réimport : nouvelles attaques de la sauvegarde prioritaires sur un ancien essai manuel, pour tous les membres de Battle Readiness, sélectionnés ou non. Réparation des anciens conflits persistés, sans effacer les autres réglages ni l’équipe de comparaison.

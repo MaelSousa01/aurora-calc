@@ -2,7 +2,7 @@
 
 ## Périmètre actif
 
-À chaque import, lecture indépendante des huit badges et des cinquante marqueurs de dresseurs documentés ci-dessous. La victoire initiale correspondante est masquée dans le calculateur et marquée « Confirmé dans la sauvegarde » dans la préparation. Les rematchs et les rencontres avec Giovanni ne sont pas déduits de ces badges. Un badge ultérieur ne valide pas artificiellement les badges précédents.
+À chaque import, lecture indépendante des huit badges et des cinquante-deux marqueurs de dresseurs documentés ci-dessous. La victoire initiale correspondante est masquée dans le calculateur et marquée « Confirmé dans la sauvegarde » dans la préparation. Les rematchs et les rencontres avec Giovanni ne sont pas déduits de ces badges. Un badge ultérieur ne valide pas artificiellement les badges précédents.
 
 Les détections restent dans le roster du joueur concerné, distinctes de `bossWins` (saisies manuelles). Chaque réimport remplace les détections : importer une sauvegarde plus ancienne ne conserve pas de fausses victoires automatiques. Les déclarations manuelles sont conservées. Les sauvegardes déjà importées doivent être réimportées une fois.
 
@@ -134,3 +134,14 @@ Tests reproductibles : node node_modules/vitest/vitest.mjs run src/progressionRo
 Les tests et rapports ne contiennent aucune ROM ni sauvegarde personnelle.
 
 Validation du 27 novembre : 131 tests ciblés réussis (7 fichiers), puis 752 tests réussis sur la suite complète (104 fichiers). Journaux : audits/progression-extension-58/.
+
+
+## 0.47.13 — avant Pierre : événements et prérequis vérifiés
+
+- Brendan (Forêt de Jade) : dresseur ROM 44, commande trainerbattle type 3 à 0x0905AFBF ; victoire flag 0x52C. L’événement de coordonnées de la carte 0x0834F214, entrée 0x0872C040, pointe vers 0x0905AF52 et mène à cette bataille. La table dresseur porte le nom Brendan et l’équipe Corphish niveau 7 / Treecko niveau 8. Les autres Brendan utilisent d’autres identifiants.
+- Lass Anne (Forêt de Jade) : dresseur ROM 4, commande trainerbattle type 3 à 0x0905B7B8 ; victoire flag 0x504. Objet de carte 0x0872BFD0, script d’entrée 0x0905B7AD, même carte 0x0834F214 (section 126).
+- Falkner depuis le badge de Pierre : l’objet à pointeur 0x08727CF4 mène au script 0x09050E66. Ce script contrôle le flag 0x920 et refuse l’accès à l’arène tant qu’il est absent (message : Gym fermé, visiter le musée). L’événement après la victoire de Falkner positionne ce flag à 0x09050F04. Le badge de Pierre prouve donc ce prérequis dans le parcours normal RR 4.1. Cette déduction est appliquée aux anciennes progressions déjà importées, sans persister une fausse victoire manuelle.
+
+Les deux victoires de la forêt sont lues via leurs marqueurs propres, pas inférées du badge. Le rival de la Route 22 et Ace Nelle restent indépendants : leur présence avant Pierre dans la liste ne prouve pas qu’ils ont été battus. Pas de cascade générique sur tous les combats précédents ou les autres badges. La raison de la déduction Falkner est affichée distinctement.
+
+Tests : scripts et empreinte de la ROM vérifiés par progressionRomAudit.test.ts ; marqueurs synthétiques isolés, négatifs des rencontres facultatives, absence de dérivation depuis les autres Brendan et retrait lors d’un import antérieur dans saveProgression.test.ts. Aucune modification de ROM ou de sauvegarde utilisateur. Les nouveaux marqueurs exigent une réimportation de la sauvegarde.
