@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.47.10 - 28 novembre 2026
+
+- Calculateur : retrait du bandeau « Entrée et fin de tour » ; calcul des dégâts et alertes de risque inchangés.
+
 ## 0.47.9 - 27 novembre 2026
 
 - Alertes de K.-O. : suppression de la mention critique redondante lorsqu’un K.-O. est déjà possible en dégâts normaux. L’alerte critique reste affichée lorsqu’elle révèle un risque supplémentaire.
