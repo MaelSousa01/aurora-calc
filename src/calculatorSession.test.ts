@@ -91,3 +91,13 @@ it('conserve l’équipe de comparaison par joueur et retire les Pokémon devenu
 });
 
 it('conserve l’équipe de comparaison en changeant de boss sans conserver son terrain',()=>{const c=ctx();let s=patchCalculatorSession(newCalculatorSession(c),{readinessIds:['b','a','','','',''],field:{weather:'Rain',attackerSide:{isSR:true},defenderSide:{}}});const next={...c,boss:{...c.boss,id:'another-boss',battleEffect:''}};expect(roundTrip(s,next).readinessIds).toEqual(['b','a','','','','']);expect(roundTrip(s,next).field.attackerSide).toEqual({});});
+
+it('actualise les attaques importées même si un ancien essai manuel existe, sur tous les membres Readiness',()=>{
+ const c=ctx();let s=newCalculatorSession(c);s=selectCalculatorAlly(s,c.mons[1]);let f=calculatorBoard(s).left!;s=patchCalculatorSession(s,{left:{...f,mon:{...f.mon,moves:['Scratch'],item:'Leftovers'}}});s=selectCalculatorAlly(s,c.mons[0]);f=calculatorBoard(s).left!;s=patchCalculatorSession(s,{left:{...f,mon:{...f.mon,moves:['Growl']}}});s=patchCalculatorSession(s,{readinessIds:['b','a','','','','']});
+ const next={...c,saveRevision:'second',mons:c.mons.map(m=>({...m,moves:['Vine Whip']}))};s=reconcileCalculatorSession(s,next);
+ for(const id of ['a','b']){expect(s.allies[id].value.mon.moves).toEqual(['Vine Whip']);expect(s.allies[id].overrides.moves).toBeUndefined();}expect(s.allies.b.overrides.item).toBe('Leftovers');expect(s.readinessIds).toEqual(['b','a','','','','']);expect(roundTrip(s,next).allies.b.value.mon.moves).toEqual(['Vine Whip']);
+});
+it('répare un ancien conflit d’attaques sauvegardé sans réimport et préserve les essais sans changement de save',()=>{
+ const c=ctx();let s=newCalculatorSession(c),f=calculatorBoard(s).left!;s=patchCalculatorSession(s,{left:{...f,mon:{...f.mon,moves:['Growl']}}});expect(reconcileCalculatorSession(s,{...c,saveRevision:'same-moves-new-import'}).allies.a.value.mon.moves).toEqual(['Growl']);
+ s.allies.a.conflicts=['moves'];s.allies.a.source.moves=['Vine Whip'];const next={...c,mons:[{...c.mons[0],moves:['Vine Whip']},c.mons[1]]};expect(reconcileCalculatorSession(s,next).allies.a.value.mon.moves).toEqual(['Vine Whip']);
+});

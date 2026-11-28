@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.47.12 - 28 novembre 2026
+
+- Réimport : nouvelles attaques de la sauvegarde prioritaires sur un ancien essai manuel, pour tous les membres de Battle Readiness, sélectionnés ou non. Réparation des anciens conflits persistés, sans effacer les autres réglages ni l’équipe de comparaison.
+
 ## 0.47.11 - 28 novembre 2026
 
 - Talent natif RR « Wandering Soul » reconnu sous le nom moteur « Wandering Spirit » (Âme Vagabonde) : Tutafeh de Galar et les autres porteurs restent calculables, y compris avec un ancien import.

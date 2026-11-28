@@ -47,9 +47,13 @@ export function newCalculatorSession(c:CalculatorContext):CalculatorSession {
  if(c.buildOverride){const base=c.mons.find(m=>m.id===c.buildOverride!.id),key=base?.id??'free:'+c.buildOverride.species;const entry=slot(base??c.buildOverride,base?'collection':'free');s.allies[key]=updateSlot(entry,fighter(c.buildOverride));s.leftKey=key;}
  return s;
 }
+function importedMovesChanged(s:CalculatorSlot,source:Mon){return s.origin==='collection'&&!!s.overrides.moves&&(!same(s.source.moves,source.moves)||s.conflicts.includes('moves'));}
 function rebase(s:CalculatorSlot,source:Mon,newImport:boolean):CalculatorSlot {
- if(same(s.source,source)&&!newImport)return s;
+ if(same(s.source,source)&&!newImport&&!importedMovesChanged(s,source))return s;
  const overrides={...s.overrides},conflicts=[...s.conflicts];
+ // A changed imported moveset supersedes a previous moveset experiment.
+ // Preserve other explicit build overrides and unchanged moveset experiments.
+ if(importedMovesChanged(s,source))delete overrides.moves;
  for(const k of overrideKeys)if(k in overrides){if(same(overrides[k],source[k])){delete overrides[k];}else if(!same(source[k],s.source[k])&&!conflicts.includes(k))conflicts.push(k);}
  const next={...s,source:clone(source),overrides,conflicts:conflicts.filter(k=>k in overrides)};
  // A new save is an authoritative out-of-battle snapshot. Keep explicit build
@@ -61,7 +65,7 @@ export function reconcileCalculatorSession(s:CalculatorSession,c:CalculatorConte
  if(s.player!==c.player)return newCalculatorSession(c);
  if(s.bossId!==c.boss.id){const fresh=newCalculatorSession(c);if(s.readinessIds)fresh.readinessIds=normalizeReadinessTeam(s.readinessIds,c.mons);return fresh;}
  let changed=false;const newImport=s.saveRevision!==c.saveRevision,allies={...s.allies},enemies={...s.enemies},messages=[...s.messages];let leftKey=s.leftKey;
- for(const [k,v]of Object.entries(allies)){if(v.origin!=='collection')continue;const source=c.mons.find(m=>m.id===v.source.id);if(!source){delete allies[k];changed=true;if(leftKey===k){leftKey=null;messages.push('Le Pokémon sélectionné a disparu ou a été déclaré mort. Sélection invalidée ; un autre Pokémon vivant est choisi s’il est disponible.');}}else{try{const next=rebase(v,source,newImport);if(next!==v){allies[k]=next;changed=true;}}catch(e){delete allies[k];changed=true;if(leftKey===k)leftKey=null;messages.push(`Pokémon indisponible : ${source.species} — ${e instanceof Error?e.message:String(e)}`);}}}
+ for(const [k,v]of Object.entries(allies)){if(v.origin!=='collection')continue;const source=c.mons.find(m=>m.id===v.source.id);if(!source){delete allies[k];changed=true;if(leftKey===k){leftKey=null;messages.push('Le Pokémon sélectionné a disparu ou a été déclaré mort. Sélection invalidée ; un autre Pokémon vivant est choisi s’il est disponible.');}}else{try{if(importedMovesChanged(v,source))messages.push(`Attaques actualisées depuis la sauvegarde pour ${source.nickname||source.species} : ancien essai d’attaques réinitialisé.`);const next=rebase(v,source,newImport);if(next!==v){allies[k]=next;changed=true;}}catch(e){delete allies[k];changed=true;if(leftKey===k)leftKey=null;messages.push(`Pokémon indisponible : ${source.species} — ${e instanceof Error?e.message:String(e)}`);}}}
  if(s.leftKey&&!leftKey){for(const m of c.mons){try{allies[m.id]??=slot(m,'collection');leftKey=m.id;break;}catch{/* The selected invalid build was reported above. */}}}
  for(const [k,v]of Object.entries(enemies)){const i=Number(k);if(!c.boss.pokemon[i]){delete enemies[k];changed=true;continue;}const next=rebase(v,enemyMon(c,i),false);if(next!==v){enemies[k]=next;changed=true;}}
  const readinessIds=s.readinessIds?normalizeReadinessTeam(s.readinessIds,c.mons):undefined;if(!same(readinessIds,s.readinessIds))changed=true;
