@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.47.14 - 28 novembre 2026
+
+- Le badge de Pierre valide aussi Brendan et Lass Anne, passages obligatoires de la forêt vérifiés dans la ROM ; correction effective sur les données déjà importées, sans réimport. Les rencontres facultatives restent indépendantes.
+
 ## 0.47.13 - 28 novembre 2026
 
 - Badge de Pierre : Falkner déduit du prérequis du musée vérifié dans la ROM ; les combats facultatifs ne sont pas validés en cascade.

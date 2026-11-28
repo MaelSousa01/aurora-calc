@@ -25,7 +25,14 @@ export function readSaveProgression(bytes:Uint8Array,sections:Map<number,number>
 export function saveVictories(progression?:SaveProgression):SaveVictory[]{
  const victories=progression?.victories??[];
  const brock=victories.find(v=>v.groupId==='progress-5'&&v.flag===0x820);
- if(!brock||victories.some(v=>v.groupId==='progress-4'))return victories;
- return [...victories,{groupId:'progress-4',trainer:'Falkner - musée d’Argenta',flag:brock.flag,reason:'Déduit du badge de Pierre : la victoire contre Falkner débloque l’accès à son arène dans Radical Red 4.1.'}];
+ if(!brock)return victories;
+ // The forest's scripted encounters cut every walkable entrance-to-exit path.
+ // Verified against RR 4.1 map events and collision data; not list ordering.
+ const prerequisites=[
+  {groupId:'progress-1',trainer:'Brendan - Forêt de Jade',proof:'passage obligatoire dans la Forêt de Jade'},
+  {groupId:'progress-2',trainer:'Lass Anne - Forêt de Jade',proof:'passage obligatoire à la sortie de la Forêt de Jade'},
+  {groupId:'progress-4',trainer:'Falkner - musée d’Argenta',proof:'victoire requise pour débloquer l’accès à l’arène de Pierre'},
+ ];
+ return [...victories,...prerequisites.filter(r=>!victories.some(v=>v.groupId===r.groupId)).map(r=>({groupId:r.groupId,trainer:r.trainer,flag:brock.flag,reason:`Déduit du badge de Pierre : ${r.proof} dans le parcours normal de Radical Red 4.1.`}))];
 }
 export function completedCombats(manual:string[],progression?:SaveProgression):string[]{return [...new Set([...manual,...saveVictories(progression).map(v=>v.groupId)])];}

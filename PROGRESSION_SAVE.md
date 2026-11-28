@@ -145,3 +145,12 @@ Validation du 27 novembre : 131 tests ciblés réussis (7 fichiers), puis 752 te
 Les deux victoires de la forêt sont lues via leurs marqueurs propres, pas inférées du badge. Le rival de la Route 22 et Ace Nelle restent indépendants : leur présence avant Pierre dans la liste ne prouve pas qu’ils ont été battus. Pas de cascade générique sur tous les combats précédents ou les autres badges. La raison de la déduction Falkner est affichée distinctement.
 
 Tests : scripts et empreinte de la ROM vérifiés par progressionRomAudit.test.ts ; marqueurs synthétiques isolés, négatifs des rencontres facultatives, absence de dérivation depuis les autres Brendan et retrait lors d’un import antérieur dans saveProgression.test.ts. Aucune modification de ROM ou de sauvegarde utilisateur. Les nouveaux marqueurs exigent une réimportation de la sauvegarde.
+
+
+## 0.47.14 — déduction des passages obligatoires de la forêt
+
+Cette règle remplace la limitation de 0.47.13 pour Brendan et Anne : leurs marqueurs directs ne sont plus indispensables lorsqu’un badge de Pierre est déjà présent dans une progression importée. Les détections directes restent prioritaires et ne sont pas dupliquées. Les victoires manuelles ne sont pas modifiées.
+
+Preuve ROM additionnelle : carte 0x0834F214, layout 54×69. Les trois entrées du sud sont (28,62), (29,62), (30,62), les trois sorties du nord (4,9), (5,9), (6,9). Les événements de Brendan couvrent les cases (39,52), (40,52), (41,52), ceux d’Anne (4,12), (5,12). Une recherche sur les cases de collision 0 atteint la sortie avec les événements ouverts ; elle n’atteint plus aucune sortie si les seules cases de Brendan, ou les seules cases d’Anne, sont exclues. Le graphe ne restreint pas les différences d’élévation : il donne même plus de possibilités qu’un déplacement normal. Ces deux barrières de coordonnées sont donc des passages obligatoires, et non une supposition fondée sur l’ordre de la liste. Le test progressionRomAudit.test.ts recalcule ce résultat depuis les octets de la ROM et vérifie son empreinte. Aucun parcours de graphe n’est exécuté dans l’application.
+
+Dans le parcours normal de Radical Red 4.1, le badge de Pierre valide donc Brendan (forêt), Lass Anne et Falkner. Le rival Route 22 et Ace Nelle restent indépendants. La déduction s’applique également aux anciennes données déjà stockées, sans nouvel import et sans écrire de marqueur artificiel dans le registre manuel. Un fichier avec des marqueurs édités ou un parcours obtenu par triche ne constitue pas une preuve historique de chaque combat.
