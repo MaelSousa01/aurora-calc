@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.47.15 - 28 novembre 2026
+
+- Chaque réimport reprend la composition et l’ordre de l’équipe réelle pour Battle Readiness.
+- Les Pokémon importés sont reconstruits depuis le nouveau fichier : anciens essais de builds et conditions individuelles réinitialisés avec message explicite. Les essais restent disponibles entre imports ; le terrain du même combat, les builds adverses et les Pokémon hors collection sont préservés.
+
 ## 0.47.14 - 28 novembre 2026
 
 - Le badge de Pierre valide aussi Brendan et Lass Anne, passages obligatoires de la forêt vérifiés dans la ROM ; correction effective sur les données déjà importées, sans réimport. Les rencontres facultatives restent indépendantes.

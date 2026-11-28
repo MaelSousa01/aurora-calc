@@ -1,4 +1,4 @@
-import {normalizeReadinessTeam} from './readinessTeam';
+import {initialReadinessTeam,normalizeReadinessTeam} from './readinessTeam';
 import type {Mon,Player} from './model';
 import {asBoss,buildPokemon,fieldFor,type Boss} from './engine';
 import {fighter,initialAbilityOn,types,type Fighter,type DuelField,type Side} from './duel';
@@ -49,6 +49,7 @@ export function newCalculatorSession(c:CalculatorContext):CalculatorSession {
 }
 function importedMovesChanged(s:CalculatorSlot,source:Mon){return s.origin==='collection'&&!!s.overrides.moves&&(!same(s.source.moves,source.moves)||s.conflicts.includes('moves'));}
 function rebase(s:CalculatorSlot,source:Mon,newImport:boolean):CalculatorSlot {
+ if(newImport&&s.origin==='collection')return slot(source,'collection');
  if(same(s.source,source)&&!newImport&&!importedMovesChanged(s,source))return s;
  const overrides={...s.overrides},conflicts=[...s.conflicts];
  // A changed imported moveset supersedes a previous moveset experiment.
@@ -56,19 +57,20 @@ function rebase(s:CalculatorSlot,source:Mon,newImport:boolean):CalculatorSlot {
  if(importedMovesChanged(s,source))delete overrides.moves;
  for(const k of overrideKeys)if(k in overrides){if(same(overrides[k],source[k])){delete overrides[k];}else if(!same(source[k],s.source[k])&&!conflicts.includes(k))conflicts.push(k);}
  const next={...s,source:clone(source),overrides,conflicts:conflicts.filter(k=>k in overrides)};
- // A new save is an authoritative out-of-battle snapshot. Keep explicit build
- // overrides, but discard old HP, status, boosts and consumed-item conditions.
+ // Within an import, preserve explicit experiments; a new import above
+ // restores collection slots completely from the authoritative save.
  const value=newImport?fighter(effective(next)):normalizeValue(s.value,effective(next));
  return {...next,value,...(newImport?{conditions:{}}:{})};
 }
 export function reconcileCalculatorSession(s:CalculatorSession,c:CalculatorContext):CalculatorSession {
  if(s.player!==c.player)return newCalculatorSession(c);
- if(s.bossId!==c.boss.id){const fresh=newCalculatorSession(c);if(s.readinessIds)fresh.readinessIds=normalizeReadinessTeam(s.readinessIds,c.mons);return fresh;}
+ if(s.bossId!==c.boss.id){const fresh=newCalculatorSession(c);if(s.readinessIds&&s.saveRevision===c.saveRevision)fresh.readinessIds=normalizeReadinessTeam(s.readinessIds,c.mons);return fresh;}
  let changed=false;const newImport=s.saveRevision!==c.saveRevision,allies={...s.allies},enemies={...s.enemies},messages=[...s.messages];let leftKey=s.leftKey;
  for(const [k,v]of Object.entries(allies)){if(v.origin!=='collection')continue;const source=c.mons.find(m=>m.id===v.source.id);if(!source){delete allies[k];changed=true;if(leftKey===k){leftKey=null;messages.push('Le Pokémon sélectionné a disparu ou a été déclaré mort. Sélection invalidée ; un autre Pokémon vivant est choisi s’il est disponible.');}}else{try{if(importedMovesChanged(v,source))messages.push(`Attaques actualisées depuis la sauvegarde pour ${source.nickname||source.species} : ancien essai d’attaques réinitialisé.`);const next=rebase(v,source,newImport);if(next!==v){allies[k]=next;changed=true;}}catch(e){delete allies[k];changed=true;if(leftKey===k)leftKey=null;messages.push(`Pokémon indisponible : ${source.species} — ${e instanceof Error?e.message:String(e)}`);}}}
  if(s.leftKey&&!leftKey){for(const m of c.mons){try{allies[m.id]??=slot(m,'collection');leftKey=m.id;break;}catch{/* The selected invalid build was reported above. */}}}
  for(const [k,v]of Object.entries(enemies)){const i=Number(k);if(!c.boss.pokemon[i]){delete enemies[k];changed=true;continue;}const next=rebase(v,enemyMon(c,i),false);if(next!==v){enemies[k]=next;changed=true;}}
- const readinessIds=s.readinessIds?normalizeReadinessTeam(s.readinessIds,c.mons):undefined;if(!same(readinessIds,s.readinessIds))changed=true;
+ const readinessIds=newImport?initialReadinessTeam(c.mons):s.readinessIds?normalizeReadinessTeam(s.readinessIds,c.mons):undefined;
+ if(newImport){messages.push('Nouvelle sauvegarde : équipe Battle Readiness actualisée ; essais manuels et conditions temporaires des Pokémon importés réinitialisés.');if(leftKey&&allies[leftKey]?.origin==='collection'&&!readinessIds?.includes(leftKey)){leftKey=null;for(const id of readinessIds??[]){if(!id)continue;try{allies[id]??=slot(c.mons.find(m=>m.id===id)!,'collection');leftKey=id;break;}catch(e){messages.push(`Pokémon indisponible : ${e instanceof Error?e.message:String(e)}`);}}}}if(!same(readinessIds,s.readinessIds))changed=true;
  const next=!changed&&!newImport?s:{...s,saveRevision:c.saveRevision,readinessIds,leftKey,allies,enemies,messages:[...new Set(messages)]};
  return applySelectionRequest(next,c);
 }
@@ -109,7 +111,7 @@ function validateField(f:DuelField){
 export function restoreCalculatorSession(raw:unknown,c:CalculatorContext):CalculatorSession {
  if(!raw||typeof raw!=='object')return newCalculatorSession(c);const r=raw as CalculatorSession & {left?:Fighter|null;right?:Fighter};
  if(r.player&&r.player!==c.player)return newCalculatorSession(c);
- if(r.bossId!==c.boss.id){const fresh=newCalculatorSession(c);if(r.player===c.player&&Array.isArray(r.readinessIds)&&r.readinessIds.every(id=>typeof id==='string'))fresh.readinessIds=normalizeReadinessTeam(r.readinessIds,c.mons);return fresh;}
+ if(r.bossId!==c.boss.id){const fresh=newCalculatorSession(c);if(r.player===c.player&&r.saveRevision===c.saveRevision&&Array.isArray(r.readinessIds)&&r.readinessIds.every(id=>typeof id==='string'))fresh.readinessIds=normalizeReadinessTeam(r.readinessIds,c.mons);return fresh;}
  const version=(raw as {version?:unknown}).version;if(version!==undefined&&version!==1&&version!==2)throw new Error('Version de brouillon non prise en charge.');
  validateField(r.field);
  if(r.version===2){if(typeof r.saveRevision!=='string'||!Array.isArray(r.messages)||r.messages.some(m=>typeof m!=='string')||!Number.isInteger(r.index)||!c.boss.pokemon[r.index])throw new Error('Métadonnées de session invalides.');if(!r.allies||!r.enemies||!r.enemies[r.index]||r.leftKey!==null&&!r.allies[r.leftKey])throw new Error('Sélection sauvegardée invalide.');

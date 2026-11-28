@@ -29,11 +29,11 @@ it.each(['suppression','mort'])('remplace une sélection après %s sans changer 
 it('ne ressuscite pas un Pokémon absent et laisse une sélection effacée vide',()=>{
  const c=ctx(),s=newCalculatorSession(c);expect(reconcileCalculatorSession(s,{...c,mons:[]}).leftKey).toBeNull();expect(reconcileCalculatorSession(patchCalculatorSession(s,{left:null}),c).leftKey).toBeNull();
 });
-it('conserve les surcharges explicites, signale les conflits et rétablit le nouvel import',()=>{
+it('réinitialise les essais manuels et les conditions depuis le nouvel import',()=>{
  const c=ctx();let s=newCalculatorSession(c),f=calculatorBoard(s).left!;s=patchCalculatorSession(s,{left:{...f,mon:{...f.mon,item:'Choice Band'},hp:10,status:'brn',boosts:{atk:3},itemUsed:true}});
  const next={...c,saveRevision:'second',mons:[{...c.mons[0],item:'Leftovers',moves:['Vine Whip'],currentHP:28},c.mons[1]]};s=reconcileCalculatorSession(s,next);
- expect(s.allies.a.source.item).toBe('Leftovers');expect(s.allies.a.overrides.item).toBe('Choice Band');expect(s.allies.a.conflicts).toContain('item');expect(calculatorBoard(s).left).toMatchObject({hp:28,status:'',boosts:{},itemUsed:false,mon:{item:'Choice Band',moves:['Vine Whip']}});
- s=roundTrip(s,next);expect(s.allies.a.conflicts).toContain('item');s=resetCalculatorSlot(s,'left');expect(calculatorBoard(s).left!.mon.item).toBe('Leftovers');expect(s.allies.a.overrides).toEqual({});
+ expect(s.allies.a.source.item).toBe('Leftovers');expect(s.allies.a.overrides).toEqual({});expect(s.allies.a.conflicts).toEqual([]);expect(calculatorBoard(s).left).toMatchObject({hp:28,status:'',boosts:{},itemUsed:false,mon:{item:'Leftovers',moves:['Vine Whip']}});
+ s=roundTrip(s,next);expect(s.allies.a.conflicts).toEqual([]);s=resetCalculatorSlot(s,'left');expect(calculatorBoard(s).left!.mon.item).toBe('Leftovers');expect(s.allies.a.overrides).toEqual({});
 });
 it('une surcharge devenue égale au nouvel import cesse d’être une surcharge',()=>{
  const c=ctx();let s=newCalculatorSession(c),f=calculatorBoard(s).left!;s=patchCalculatorSession(s,{left:{...f,mon:{...f.mon,level:20}}});s=reconcileCalculatorSession(s,{...c,mons:[{...c.mons[0],level:20},c.mons[1]]});expect(s.allies.a.overrides).toEqual({});
@@ -95,9 +95,14 @@ it('conserve l’équipe de comparaison en changeant de boss sans conserver son 
 it('actualise les attaques importées même si un ancien essai manuel existe, sur tous les membres Readiness',()=>{
  const c=ctx();let s=newCalculatorSession(c);s=selectCalculatorAlly(s,c.mons[1]);let f=calculatorBoard(s).left!;s=patchCalculatorSession(s,{left:{...f,mon:{...f.mon,moves:['Scratch'],item:'Leftovers'}}});s=selectCalculatorAlly(s,c.mons[0]);f=calculatorBoard(s).left!;s=patchCalculatorSession(s,{left:{...f,mon:{...f.mon,moves:['Growl']}}});s=patchCalculatorSession(s,{readinessIds:['b','a','','','','']});
  const next={...c,saveRevision:'second',mons:c.mons.map(m=>({...m,moves:['Vine Whip']}))};s=reconcileCalculatorSession(s,next);
- for(const id of ['a','b']){expect(s.allies[id].value.mon.moves).toEqual(['Vine Whip']);expect(s.allies[id].overrides.moves).toBeUndefined();}expect(s.allies.b.overrides.item).toBe('Leftovers');expect(s.readinessIds).toEqual(['b','a','','','','']);expect(roundTrip(s,next).allies.b.value.mon.moves).toEqual(['Vine Whip']);
+ for(const id of ['a','b']){expect(s.allies[id].value.mon.moves).toEqual(['Vine Whip']);expect(s.allies[id].overrides.moves).toBeUndefined();}expect(s.allies.b.overrides.item).toBeUndefined();expect(s.readinessIds).toEqual(['a','b','','','','']);expect(roundTrip(s,next).allies.b.value.mon.moves).toEqual(['Vine Whip']);
 });
 it('répare un ancien conflit d’attaques sauvegardé sans réimport et préserve les essais sans changement de save',()=>{
- const c=ctx();let s=newCalculatorSession(c),f=calculatorBoard(s).left!;s=patchCalculatorSession(s,{left:{...f,mon:{...f.mon,moves:['Growl']}}});expect(reconcileCalculatorSession(s,{...c,saveRevision:'same-moves-new-import'}).allies.a.value.mon.moves).toEqual(['Growl']);
+ const c=ctx();let s=newCalculatorSession(c),f=calculatorBoard(s).left!;s=patchCalculatorSession(s,{left:{...f,mon:{...f.mon,moves:['Growl']}}});expect(reconcileCalculatorSession(s,c).allies.a.value.mon.moves).toEqual(['Growl']);
  s.allies.a.conflicts=['moves'];s.allies.a.source.moves=['Vine Whip'];const next={...c,mons:[{...c.mons[0],moves:['Vine Whip']},c.mons[1]]};expect(reconcileCalculatorSession(s,next).allies.a.value.mon.moves).toEqual(['Vine Whip']);
 });
+
+it('reconstruit la composition et l’ordre réels après import, même après des swaps PC',()=>{const pc={...mon('pc','Charmander'),location:'Boîte 1 · 1'};const c=ctx({mons:[mon(),mon('b','Charmander'),pc]});let s=patchCalculatorSession(newCalculatorSession(c),{readinessIds:['pc','a','b','','','']});const next={...c,saveRevision:'updated',mons:[{...c.mons[1],location:'Équipe · 1'},{...c.mons[0],location:'Boîte 1 · 2'},{...pc,location:'Équipe · 2',moves:['Ember'],level:22}]};s=reconcileCalculatorSession(s,next);expect(s.readinessIds).toEqual(['b','pc','','','','']);expect(roundTrip(s,next).readinessIds).toEqual(['b','pc','','','','']);expect(s.field).toEqual(newCalculatorSession(c).field);});
+it('utilise les nouvelles données complètes au réimport sans conserver un build manuel',()=>{const c=ctx();let s=newCalculatorSession(c),f=calculatorBoard(s).left!;s=patchCalculatorSession(s,{left:{...f,mon:{...f.mon,level:40,nature:'Adamant',ability:'Chlorophyll',item:'Leftovers',moves:['Growl']}}});const fresh={...c.mons[0],level:22,nature:'Modest',ability:'Overgrow',item:'Oran Berry',moves:['Vine Whip']};const next={...c,mons:[fresh,c.mons[1]],saveRevision:'second'};s=reconcileCalculatorSession(s,next);expect(calculatorBoard(s).left!.mon).toEqual(fresh);expect(s.allies.a.overrides).toEqual({});expect(s.messages.join(' ')).toContain('réinitialis');});
+
+it('ne réutilise pas une ancienne équipe personnalisée si l’import et le boss changent ensemble',()=>{const c=ctx(),s=patchCalculatorSession(newCalculatorSession(c),{readinessIds:['b','a','','','','']});const next={...c,saveRevision:'second',boss:{...c.boss,id:'new-boss'}};expect(roundTrip(s,next).readinessIds).toBeUndefined();});
