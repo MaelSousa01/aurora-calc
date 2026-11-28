@@ -1,0 +1,21 @@
+{
+  "romSha256": "679d112cdfe699c2793d82c7e7999ac9dfca9e222ad5a85d4f8f1e457cd0283f",
+  "rules": [
+    {
+      "groupId": "progress-29",
+      "trainer": "Giovanni - Repaire Rocket",
+      "flag": 95,
+      "trainerId": 348,
+      "battleScriptHex": "0x09046995",
+      "completionScriptHex": "0x090469B6"
+    },
+    {
+      "groupId": "progress-36",
+      "trainer": "Giovanni - Sylphe SARL",
+      "flag": 62,
+      "trainerId": 349,
+      "battleScriptHex": "0x09057AE8",
+      "completionScriptHex": "0x09057AF2"
+    }
+  ]
+}

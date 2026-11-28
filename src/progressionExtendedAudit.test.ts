@@ -15,7 +15,7 @@ it.skipIf(!existsSync(romPath)).each(registry.rules)('contrôle le nom et la car
  expect(script).toBe(Number(m.resolvedHex)-0x8000000);expect(b.subarray(script,offset).toString('hex')).toBe(m.prefixHex);
  expect(offset-script).toBe(m.prefixHex.length/2);expect(offset-script).toBeLessThanOrEqual(18);
  const group=fightGroups.find(g=>g.id===rule.groupId)!;
- const expectedLocation:Record<number,string>={96:'CINNABAR ISLAND GYM',109:'ROUTE 9',112:'ROUTE 12',113:'ROUTE 13',116:'ROUTE 16',118:'ROUTE 18',124:'NUGGET BRIDGE',132:'VICTORY ROAD',135:'POKEMON MANSION 4F'};
+ const expectedLocation:Record<number,string>={96:'CINNABAR ISLAND GYM',109:'ROUTE 9',112:'ROUTE 12',113:'ROUTE 13',116:'ROUTE 16',118:'ROUTE 18',126:'VIRIDIAN FOREST',124:'NUGGET BRIDGE',132:'VICTORY ROAD',135:'POKEMON MANSION 4F'};
  expect(group.location).toBe(expectedLocation[m.sectionId]);
  }
 });

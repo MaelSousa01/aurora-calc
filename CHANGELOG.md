@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.47.16 - 28 novembre 2026
+
+- Cinq détections supplémentaires : Ace Nelle, Tamer Ramiro, rematch du Major Bob, Giovanni au Repaire Rocket et à la Sylphe.
+- Lecture des marqueurs d’événement après victoire pour les deux Giovanni ; séparation des badges, rematchs et autres rencontres homonymes.
+
 ## 0.47.15 - 28 novembre 2026
 
 - Chaque réimport reprend la composition et l’ordre de l’équipe réelle pour Battle Readiness.

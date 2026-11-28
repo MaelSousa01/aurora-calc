@@ -706,6 +706,48 @@
       "trainerName": "Anne",
       "battleType": 3,
       "scriptHex": "0x0905B7B8"
+    },
+    {
+      "groupId": "progress-3",
+      "trainer": "Ace Nelle - Forêt de Jade",
+      "trainerId": 21,
+      "trainerName": "Nelle",
+      "battleType": 0,
+      "scriptHex": "0x0905B82E",
+      "mapEvidence": {
+        "sectionId": 126,
+        "mapHeaderHex": "0x0873450C",
+        "objectEventHex": "0x087362B4",
+        "entryHex": "0x0905B82E",
+        "resolvedHex": "0x0905B82E",
+        "prefixHex": ""
+      }
+    },
+    {
+      "groupId": "progress-59",
+      "trainer": "Tamer Ramiro - Route 18",
+      "trainerId": 308,
+      "trainerName": "Ramiro",
+      "battleType": 0,
+      "scriptHex": "0x09053540",
+      "mapEvidence": {
+        "sectionId": 118,
+        "mapHeaderHex": "0x08350A08",
+        "objectEventHex": "0x08721D8C",
+        "entryHex": "0x09053540",
+        "resolvedHex": "0x09053540",
+        "prefixHex": ""
+      }
+    },
+    {
+      "groupId": "progress-64",
+      "trainer": "Lt. Surge - rematch",
+      "trainerId": 51,
+      "trainerName": "Lt Surge",
+      "battleType": 1,
+      "scriptHex": "0x0905A48C",
+      "rewardScriptHex": "0x0905A4BC",
+      "rewardItemId": 562
     }
   ]
 }

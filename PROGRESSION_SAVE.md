@@ -2,7 +2,7 @@
 
 ## Périmètre actif
 
-À chaque import, lecture indépendante des huit badges et des cinquante-deux marqueurs de dresseurs documentés ci-dessous. La victoire initiale correspondante est masquée dans le calculateur et marquée « Confirmé dans la sauvegarde » dans la préparation. Les rematchs et les rencontres avec Giovanni ne sont pas déduits de ces badges. Un badge ultérieur ne valide pas artificiellement les badges précédents.
+À chaque import, lecture indépendante des huit badges et des cinquante-cinq marqueurs de dresseurs documentés ci-dessous. La victoire initiale correspondante est masquée dans le calculateur et marquée « Confirmé dans la sauvegarde » dans la préparation. Les rematchs et les rencontres avec Giovanni ne sont pas déduits de ces badges. Un badge ultérieur ne valide pas artificiellement les badges précédents.
 
 Les détections restent dans le roster du joueur concerné, distinctes de `bossWins` (saisies manuelles). Chaque réimport remplace les détections : importer une sauvegarde plus ancienne ne conserve pas de fausses victoires automatiques. Les déclarations manuelles sont conservées. Les sauvegardes déjà importées doivent être réimportées une fois.
 
@@ -154,3 +154,20 @@ Cette règle remplace la limitation de 0.47.13 pour Brendan et Anne : leurs marq
 Preuve ROM additionnelle : carte 0x0834F214, layout 54×69. Les trois entrées du sud sont (28,62), (29,62), (30,62), les trois sorties du nord (4,9), (5,9), (6,9). Les événements de Brendan couvrent les cases (39,52), (40,52), (41,52), ceux d’Anne (4,12), (5,12). Une recherche sur les cases de collision 0 atteint la sortie avec les événements ouverts ; elle n’atteint plus aucune sortie si les seules cases de Brendan, ou les seules cases d’Anne, sont exclues. Le graphe ne restreint pas les différences d’élévation : il donne même plus de possibilités qu’un déplacement normal. Ces deux barrières de coordonnées sont donc des passages obligatoires, et non une supposition fondée sur l’ordre de la liste. Le test progressionRomAudit.test.ts recalcule ce résultat depuis les octets de la ROM et vérifie son empreinte. Aucun parcours de graphe n’est exécuté dans l’application.
 
 Dans le parcours normal de Radical Red 4.1, le badge de Pierre valide donc Brendan (forêt), Lass Anne et Falkner. Le rival Route 22 et Ace Nelle restent indépendants. La déduction s’applique également aux anciennes données déjà stockées, sans nouvel import et sans écrire de marqueur artificiel dans le registre manuel. Un fichier avec des marqueurs édités ou un parcours obtenu par triche ne constitue pas une preuve historique de chaque combat.
+
+
+## 0.47.16 — cinq combats supplémentaires
+
+| Combat | Preuve lue | Script actif et contrôles ROM |
+| --- | --- | --- |
+| Ace Nelle — Forêt de Jade | Victoire dresseur 21, flag 0x515 | trainerbattle type 0 à 0x0905B82E ; objet 0x087362B4 de la carte 0x0873450C, section 126 |
+| Tamer Ramiro — Route 18 | Victoire dresseur 308, flag 0x634 | trainerbattle type 0 à 0x09053540 ; objet 0x08721D8C de la carte 0x08350A08, section 118 |
+| Major Bob — rematch | Victoire dresseur 51, flag 0x533 | trainerbattle type 1 à 0x0905A48C ; Manectite (objet 562) donnée par la commande à 0x0905A4BC ; ne partage pas le badge de la première victoire |
+| Giovanni — Repaire Rocket | Événement de fin, flag 0x05F | Bataille type 3 dresseur 348 à 0x09046995 ; setflag 0x05F après victoire à 0x090469B6 |
+| Giovanni — Sylphe SARL | Événement de fin, flag 0x03E | Bataille type 3 dresseur 349 à 0x09057AE8 ; setflag 0x03E après victoire à 0x09057AF2 |
+
+Les nouveaux marqueurs de Giovanni figurent séparément dans progression-events.json : ils ne sont pas supposés équivalents à un flag de dresseur standard. Seuls les marqueurs propres à chaque événement sont lus, jamais les badges pour valider les Giovanni. Aucune validation de leurs variantes à la Caverne Azurée ou d’autres rencontres homonymes. Les trois nouvelles règles de dresseur sont ajoutées à progression-trainers.json.
+
+Couverture : 65 groupes distincts disposant d’une détection directe (8 badges, 55 marqueurs de dresseurs et 2 événements). Les prérequis du badge de Pierre complètent les données anciennes, mais ne gonflent pas ce total car leurs groupes ont aussi leur règle propre. Le reste de la liste ne devient pas automatiquement terminé.
+
+Validation : empreinte et commandes contrôlées dans la ROM locale de référence, cartes et noms contrôlés pour Nelle et Ramiro, récompense contrôlée pour le rematch. Les deux nouveaux événements sont négatifs dans la capture réelle précoce portant les badges de Pierre et Ondine, lue sans modification. Les cas positifs de cette extension sont testés sur des fichiers synthétiques ; aucune nouvelle campagne de cinq victoires enregistrées avant/après dans mGBA n’est revendiquée. Réimport nécessaire pour lire ces nouveaux marqueurs depuis le .sav ; retour à une sauvegarde antérieure retire les détections sans perdre les validations manuelles.

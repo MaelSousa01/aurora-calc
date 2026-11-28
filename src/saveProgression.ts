@@ -1,4 +1,5 @@
 import trainerRules from './data/progression-trainers.json';
+import eventRules from './data/progression-events.json';
 export interface SaveVictory{groupId:string;trainer:string;flag:number;reason:string;}
 export interface SaveProgression{source:'rr41-badge-flags'|'rr41-victory-flags';victories:SaveVictory[];}
 // Verified RR 4.1 badge-setting event scripts; see PROGRESSION_SAVE.md.
@@ -18,6 +19,7 @@ export function readSaveProgression(bytes:Uint8Array,sections:Map<number,number>
  const section=sections.get(1);if(section===undefined||section+0xfe4>=bytes.length)return;
  const victories:SaveVictory[]=badgeVictories.filter(rule=>!!(bytes[section+0xee0+(rule.flag>>>3)]&(1<<(rule.flag&7)))).map(rule=>({...rule,reason:`Badge ${rule.flag-0x820+1} présent dans la sauvegarde : victoire contre ${rule.trainer}.`}));
  for(const rule of trainerRules.rules){const flag=0x500+rule.trainerId;if(bytes[section+0xee0+(flag>>>3)]&(1<<(flag&7)))victories.push({groupId:rule.groupId,trainer:rule.trainer,flag,reason:`Victoire confirmée dans la sauvegarde : ${rule.trainer} (dresseur ROM #${rule.trainerId}).`});}
+ for(const rule of eventRules.rules){if(bytes[section+0xee0+(rule.flag>>>3)]&(1<<(rule.flag&7)))victories.push({groupId:rule.groupId,trainer:rule.trainer,flag:rule.flag,reason:`Victoire confirmée par l’événement de fin de combat : ${rule.trainer} (marqueur 0x${rule.flag.toString(16)}).`});}
  return {source:'rr41-victory-flags',victories};
 }
 /** RR 4.1 museum completion flag 0x920 gates the Pewter gym entrance.
