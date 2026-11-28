@@ -17,3 +17,6 @@ export function speedAdvantage(ally:Fighter|null|undefined,enemy:Fighter|null|un
   return {winner,label:(winner==='tie'?'Égalité de vitesse':winner==='ally'?'Votre Pokémon a l’avantage de vitesse':'L’adversaire a l’avantage de vitesse')+` (${a} / ${e}${field.trickRoom?', Distorsion':''}) — à priorité égale`};
  }catch{return null;}
 }
+
+/** Speed comparison only: priority and move choice still determine turn order. */
+export function speedComparison(ally:number,enemy:number,trickRoom=false){const winner=ally===enemy?'tie':(trickRoom?ally<enemy:ally>enemy)?'ally':'enemy';return {winner,label:winner==='tie'?'Égalité de vitesse':trickRoom?(winner==='ally'?"Vous avez l’avantage sous Distorsion":"L’adversaire a l’avantage sous Distorsion"):(winner==='ally'?'Vous êtes plus rapide':"L’adversaire est plus rapide")};}

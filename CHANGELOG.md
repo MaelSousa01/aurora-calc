@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.47.17 - 28 novembre 2026
+
+- Bandeau de vitesse : comparaison explicite des vitesses, formulation spécifique sous Distorsion et couleur d’avantage cohérente ; aucune promesse d’ordre des actions.
+- Victoires : Miguel au Mont Sélénite et garde du Casino détectés via leurs marqueurs propres ; choix du fossile comme preuve d’événement complémentaire, sans inférence depuis les objets du sac.
+- Classement des attaques par dégâts décroissants conservé.
+
 ## 0.47.16 - 28 novembre 2026
 
 - Cinq détections supplémentaires : Ace Nelle, Tamer Ramiro, rematch du Major Bob, Giovanni au Repaire Rocket et à la Sylphe.

@@ -748,6 +748,22 @@
       "scriptHex": "0x0905A48C",
       "rewardScriptHex": "0x0905A4BC",
       "rewardItemId": 562
+    },
+    {
+      "groupId": "progress-26",
+      "trainer": "Garde Rocket - Casino",
+      "trainerId": 357,
+      "trainerName": "Grunt",
+      "battleType": 2,
+      "scriptHex": "0x0816CAF5"
+    },
+    {
+      "groupId": "progress-6",
+      "trainer": "Super Nerd Miguel - Mont Sélénite",
+      "trainerId": 170,
+      "trainerName": "Miguel",
+      "battleType": 3,
+      "scriptHex": "0x081606EF"
     }
   ]
 }

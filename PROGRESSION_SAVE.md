@@ -171,3 +171,11 @@ Les nouveaux marqueurs de Giovanni figurent séparément dans progression-events
 Couverture : 65 groupes distincts disposant d’une détection directe (8 badges, 55 marqueurs de dresseurs et 2 événements). Les prérequis du badge de Pierre complètent les données anciennes, mais ne gonflent pas ce total car leurs groupes ont aussi leur règle propre. Le reste de la liste ne devient pas automatiquement terminé.
 
 Validation : empreinte et commandes contrôlées dans la ROM locale de référence, cartes et noms contrôlés pour Nelle et Ramiro, récompense contrôlée pour le rematch. Les deux nouveaux événements sont négatifs dans la capture réelle précoce portant les badges de Pierre et Ondine, lue sans modification. Les cas positifs de cette extension sont testés sur des fichiers synthétiques ; aucune nouvelle campagne de cinq victoires enregistrées avant/après dans mGBA n’est revendiquée. Réimport nécessaire pour lire ces nouveaux marqueurs depuis le .sav ; retour à une sauvegarde antérieure retire les détections sans perdre les validations manuelles.
+
+
+## 0.47.17 — Miguel et garde du Casino
+
+- Miguel, Mont Sélénite : trainerbattle type 3 du dresseur 170 à 0x081606EF. Son marqueur propre 0x5AA est reconnu. En complément, le flag 0x232 est positionné après le choix du fossile, par les deux branches de récompense situées à 0x08160775 et 0x081607D9. Ces branches suivent la victoire (setvar 0x408B=1 après trainerbattle), la remise du fossile et la disparition du scientifique. Il s’agit d’un événement du scénario et non de la simple présence d’un fossile dans le sac. La détection d’événement est dédupliquée si le marqueur du dresseur est aussi présent.
+- Garde du Casino : trainerbattle type 2 du dresseur 357 à 0x0816CAF5 ; texte de garde du poster à 0x08196E69 ; objet de carte 0x083BB990, pointeur de script 0x083BB9A0, carte intérieure 0x08351370 (section 94, Céladopole). Le marqueur de victoire est 0x665.
+
+Cette extension couvre 67 groupes distincts. Les marqueurs ne sont pas déduits d’un badge ultérieur. Archer au Mont Sélénite et les autres événements encore ambigus restent manuels : le flag 0x201 n’a pas été ajouté comme preuve autonome, car une autre scène de la ROM le positionne également. Les nouveaux cas positifs sont des fichiers synthétiques vérifiés avec le parseur, pas des captures authentiques de nouvelles victoires en jeu.

@@ -16,6 +16,16 @@
       "trainerId": 349,
       "battleScriptHex": "0x09057AE8",
       "completionScriptHex": "0x09057AF2"
+    },
+    {
+      "groupId": "progress-6",
+      "trainer": "Super Nerd Miguel - Mont Sélénite",
+      "flag": 562,
+      "trainerId": 170,
+      "battleScriptHex": "0x081606EF",
+      "completionScriptHex": "0x08160775",
+      "alternateCompletionScriptHex": "0x081607D9",
+      "maxContinuationBytes": 256
     }
   ]
 }

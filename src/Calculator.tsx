@@ -16,7 +16,7 @@ import {calculatorLabel,calculatorCanonical} from './calculatorLabels';
 import {calculatorEntryBoosts,calculatorBoostChoices} from './calculatorEntryBoosts';
 import {BattleReadiness} from './BattleReadiness';
 import {CalculatorTypeChart} from './CalculatorTypeChart';
-import {hpGauge,currentHpPercent} from './damageDisplay';
+import {hpGauge,currentHpPercent,speedComparison} from './damageDisplay';
 import {calculatorBoard,calculatorInitialField,newCalculatorSession,restoreCalculatorSession,reconcileCalculatorSession,selectCalculatorAlly,selectCalculatorEnemy,patchCalculatorSession,resetCalculatorSlot,type CalculatorSession,type CalculatorContext} from './calculatorSession';
 const statLabels:Record<string,string>={hp:'PV',atk:'Attaque',def:'Défense',spa:'Atq. Spé.',spd:'Déf. Spé.',spe:'Vitesse'};
 const statKeys=['hp','atk','def','spa','spd','spe'] as const;
@@ -38,10 +38,11 @@ export function Calculator({mons,boss,index,highest,player,allyId,buildOverride,
  const result=useMemo(()=>{if(!left||draft.opponentCleared)return null;try{return {left:calculateLines(left,right,field),right:calculateLines(right,left,field,true)};}catch(e){return {error:e instanceof Error?e.message:String(e)};}},[left,right,field,draft.opponentCleared]);
  const [caughtOnly,setCaughtOnly]=useState(()=>!draft.leftKey?.startsWith('free:'));
  const valid=result&&!('error' in result)?result:null;
- const first=valid?(valid.left.speed===valid.right.speed?'Égalité de Vitesse':(field.trickRoom?valid.left.speed<valid.right.speed:valid.left.speed>valid.right.speed)?'Vous jouez en premier':'L’adversaire joue en premier'):'Choisissez les deux Pokémon';
+ const speed=valid?speedComparison(valid.left.speed,valid.right.speed,!!field.trickRoom):null;
+ const first=speed?.label??'Choisissez les deux Pokémon';
  return <div className="calculator calc-compat">
   <BattleReadiness teamIds={draft.readinessIds} onTeamChange={readinessIds=>patch({readinessIds})} mons={mons} boss={boss} highest={highest} left={left} right={draft.opponentCleared?null:right} index={draft.index} field={draft.field} allyConditions={Object.fromEntries(Object.values(draft.allies).filter(s=>s.origin==='collection').map(s=>[s.source.id,s.conditions]))} enemyConditions={Object.fromEntries(Object.entries(draft.enemies).map(([i,s])=>[i,s.conditions]))} allyValues={Object.fromEntries(Object.values(draft.allies).filter(s=>s.origin==='collection').map(s=>[s.source.id,s.value]))} enemyValues={Object.fromEntries(Object.entries(draft.enemies).map(([i,s])=>[i,s.value]))} onPair={(ally,_enemy,index)=>{act(d=>selectCalculatorEnemy(selectCalculatorAlly(d,ally.mon),context,index));document.querySelector('.compat-speed')?.scrollIntoView({behavior:'smooth',block:'start'});}}/>
-  <div className={`compat-speed ${valid&&valid.left.speed<valid.right.speed&&!field.trickRoom?'opponent-first':''}`}><strong>{first}</strong>{valid&&<span>{valid.left.speed} vs {valid.right.speed} Vitesse{field.trickRoom?' · Distorsion':''}</span>}<small>À priorité égale</small></div>
+  <div className={`compat-speed ${speed?.winner==='enemy'?'opponent-first':''}`}><strong>{first}</strong>{valid&&<span>{valid.left.speed} vs {valid.right.speed} Vitesse{field.trickRoom?' · Distorsion':''}</span>}<small>À priorité égale</small></div>
   {draft.messages.map((m,i)=><p role="status" className="fineprint" key={i}>{m}</p>)}{saveError&&<p className="error-text">{saveError}</p>}{result&&'error'in result&&<div className="alert error">{result.error}</div>}
   <div className="compat-damage-columns"><CompactResults title="VOS ATTAQUES CONTRE L’ADVERSAIRE" lines={valid?.left.lines??[]} currentHp={currentHpPercent(right)}/><CompactResults title={`${frenchSpecies(right.mon.species).toLocaleUpperCase('fr-FR')} : ATTAQUES CONTRE VOUS`} lines={valid?.right.lines??[]} currentHp={currentHpPercent(left)}/></div>
   <datalist id="rr-items">{calcItems.map(x=><option key={x} value={calculatorLabel('items',x)} label={x}/>)}</datalist><datalist id="rr-abilities">{calcAbilities.map(x=><option key={x} value={calculatorLabel('abilities',x)} label={x}/>)}</datalist><datalist id="rr-moves">{calcMoves.map(x=><option key={x} value={calculatorLabel('moves',x)} label={x}/>)}</datalist>
