@@ -1,3 +1,7 @@
+## 0.47.21 — 30 novembre 2026
+
+- Sélecteur Solo / Banc pour Froussardine et sa variante Sevii dans le calculateur, avec les statistiques et sprites de chaque forme.
+
 ## 0.47.20 — 30 novembre 2026
 
 - Déductions de progression : HM01 dans le sac valide les combats du S.S. Anne ; les victoires du Pont Pépite valident Miguel et Archer du Mont Sélénite. Le Rocket du pont valide ses cinq prédécesseurs.

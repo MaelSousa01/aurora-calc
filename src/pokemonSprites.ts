@@ -1,5 +1,5 @@
 import dex from './data/types.json';
-const aliases:Record<string,string>={'Squawkabilly':'Squawkabilly-G','Squawkabilly-White':'Squawkabilly-W','Centiskorch-Sevii-Mega':'Centiskorch-MegaS','Wishiwashi-Sevii-School':'Wishiwashi-S-Sch'};
+const aliases:Record<string,string>={'Wishiwashi-School':'Wishiwashi-Sch','Squawkabilly':'Squawkabilly-G','Squawkabilly-White':'Squawkabilly-W','Centiskorch-Sevii-Mega':'Centiskorch-MegaS','Wishiwashi-Sevii-School':'Wishiwashi-S-Sch'};
 export function portraitSources(species:string){
  const ids=dex.spriteIds as Record<string,number>;
  const id=ids[species]??ids[aliases[species]]??ids[species.replace(/-S$/,'-Sevii')];
