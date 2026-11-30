@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.47.19 - 30 novembre 2026
+
+- Bouton « Actualiser la sauvegarde » en haut du calculateur avec date du dernier import ; réutilisation du parcours d’import existant, sans quitter le calculateur ni effacer la progression.
+
 ## 0.47.18 - 30 novembre 2026
 
 - Collection : bouton « Remettre vivant » pour annuler explicitement une déclaration de mort, avec trace dans le journal et conservation des données du Pokémon.
