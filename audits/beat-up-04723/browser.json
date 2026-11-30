@@ -1,0 +1,31 @@
+{
+  "checks": [
+    {
+      "name": "beat-up-control-visible",
+      "passed": true
+    },
+    {
+      "name": "correct-rr-mechanics-explained",
+      "passed": true
+    },
+    {
+      "name": "chosen-hits-change-damage",
+      "passed": true,
+      "detail": {
+        "two": "340.5–405.4 %",
+        "five": "851.4–1013.5 %"
+      }
+    },
+    {
+      "name": "hit-choice-persists",
+      "passed": true
+    },
+    {
+      "name": "no-runtime-exceptions",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "syntheticOnly": true,
+  "exceptions": []
+}

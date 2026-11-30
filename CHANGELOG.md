@@ -1,3 +1,7 @@
+## 0.47.23 — 30 novembre 2026
+
+- Réglage visible du nombre de coups de Baston (2 à 5), avec rappel de sa mécanique Radical Red 4.1. Le nombre d’alliés vivants ne modifie pas cette attaque dans RR.
+
 ## 0.47.22 — 30 novembre 2026
 
 - Battle Readiness utilise toujours Froussardine Banc (normal et Sevii), pour les sprites, statistiques et dégâts, indépendamment du choix Solo/Banc du duel.
