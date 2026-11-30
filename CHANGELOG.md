@@ -1,3 +1,8 @@
+## 0.47.20 — 30 novembre 2026
+
+- Déductions de progression : HM01 dans le sac valide les combats du S.S. Anne ; les victoires du Pont Pépite valident Miguel et Archer du Mont Sélénite. Le Rocket du pont valide ses cinq prédécesseurs.
+- Les déductions sont recalculées depuis le sac et la progression du joueur actif, sans figer des victoires à partir d’un ancien import.
+
 # Changelog
 
 ## 0.47.19 - 30 novembre 2026

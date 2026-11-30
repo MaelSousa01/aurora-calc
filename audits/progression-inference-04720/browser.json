@@ -1,0 +1,36 @@
+{
+  "checks": [
+    {
+      "name": "cut-hides-ss-anne-fights",
+      "passed": true
+    },
+    {
+      "name": "old-import-reload-preserves-cut-inference",
+      "passed": true
+    },
+    {
+      "name": "older-import-restores-ss-anne-fights",
+      "passed": true
+    },
+    {
+      "name": "bridge-hides-archer-mt-moon",
+      "passed": true
+    },
+    {
+      "name": "bridge-keeps-optional-bugsy",
+      "passed": true
+    },
+    {
+      "name": "bridge-hides-its-five-trainers",
+      "passed": true
+    },
+    {
+      "name": "no-runtime-exceptions",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "syntheticOnly": true,
+  "consoleIssues": [],
+  "exceptions": []
+}

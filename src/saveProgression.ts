@@ -1,3 +1,4 @@
+import type {Inventory} from './model';
 import trainerRules from './data/progression-trainers.json';
 import eventRules from './data/progression-events.json';
 export interface SaveVictory{groupId:string;trainer:string;flag:number;reason:string;}
@@ -24,17 +25,17 @@ export function readSaveProgression(bytes:Uint8Array,sections:Map<number,number>
 }
 /** RR 4.1 museum completion flag 0x920 gates the Pewter gym entrance.
  * See PROGRESSION_SAVE.md: gate 0x1050E66, Falkner event 0x1050F04. */
-export function saveVictories(progression?:SaveProgression):SaveVictory[]{
- const victories=progression?.victories??[];
+export function saveVictories(progression?:SaveProgression,inventory?:Inventory):SaveVictory[]{
+ const victories=[...(progression?.victories??[])];
+ const add=(ids:readonly [string,string][],evidence:SaveVictory,proof:string)=>{for(const [groupId,trainer] of ids)if(!victories.some(v=>v.groupId===groupId))victories.push({groupId,trainer,flag:evidence.flag,reason:`Déduit de ${evidence.trainer} : ${proof} (parcours normal de Radical Red 4.1).`});};
  const brock=victories.find(v=>v.groupId==='progress-5'&&v.flag===0x820);
- if(!brock)return victories;
- // The forest's scripted encounters cut every walkable entrance-to-exit path.
- // Verified against RR 4.1 map events and collision data; not list ordering.
- const prerequisites=[
-  {groupId:'progress-1',trainer:'Brendan - Forêt de Jade',proof:'passage obligatoire dans la Forêt de Jade'},
-  {groupId:'progress-2',trainer:'Lass Anne - Forêt de Jade',proof:'passage obligatoire à la sortie de la Forêt de Jade'},
-  {groupId:'progress-4',trainer:'Falkner - musée d’Argenta',proof:'victoire requise pour débloquer l’accès à l’arène de Pierre'},
- ];
- return [...victories,...prerequisites.filter(r=>!victories.some(v=>v.groupId===r.groupId)).map(r=>({groupId:r.groupId,trainer:r.trainer,flag:brock.flag,reason:`Déduit du badge de Pierre : ${r.proof} dans le parcours normal de Radical Red 4.1.`}))];
+ if(brock)add([['progress-1','Brendan — Forêt de Jade'],['progress-2','Lass Anne — Forêt de Jade'],['progress-4','Falkner — musée d’Argenta']],brock,'passages obligatoires avant le badge de Pierre');
+ if(inventory?.items.some(i=>i.id===339&&i.pocket==='tm'&&i.quantity>0))add([['progress-18','Ann et Brooks — S.S. Anne'],['progress-19','Edmond et Trevor — S.S. Anne'],['progress-20','Brendan — S.S. Anne']],{groupId:'hm01',trainer:'Coupe (HM01) présente dans le sac',flag:0x237,reason:''},'combats du parcours du S.S. Anne avant la remise de Coupe');
+ const bridge=victories.find(v=>['progress-9','progress-10','progress-11','progress-12','progress-13','progress-14'].includes(v.groupId));
+ if(bridge)add([['progress-6','Miguel — Mont Sélénite'],['progress-7','Archer — Mont Sélénite']],bridge,'passage par le Mont Sélénite nécessaire pour atteindre le Pont Pépite');
+ const rocket=victories.find(v=>v.groupId==='progress-14');
+ if(rocket)add([['progress-9','Pont Pépite — combat 1'],['progress-10','Pont Pépite — combat 2'],['progress-11','Pont Pépite — combat 3'],['progress-12','Pont Pépite — combat 4'],['progress-13','Pont Pépite — combat 5']],rocket,'les cinq combats du pont précèdent son Rocket');
+
+ return victories;
 }
-export function completedCombats(manual:string[],progression?:SaveProgression):string[]{return [...new Set([...manual,...saveVictories(progression).map(v=>v.groupId)])];}
+export function completedCombats(manual:string[],progression?:SaveProgression,inventory?:Inventory):string[]{return [...new Set([...manual,...saveVictories(progression,inventory).map(v=>v.groupId)])];}

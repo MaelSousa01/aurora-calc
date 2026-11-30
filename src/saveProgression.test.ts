@@ -28,7 +28,7 @@ it('sépare les flags du musée, du postgame et des rematchs',()=>{const bytes=f
 
 it('sépare le Rocket du pont et le rematch de Misty des premières victoires',()=>{
  const bytes=fixture(),offset=15*4096;for(const id of [356,48]){const flag=0x500+id;bytes[offset+0xee0+(flag>>>3)]|=1<<(flag&7);}new DataView(bytes.buffer).setUint16(offset+4086,checksum(bytes,offset,4080),true);
- const done=completedCombats([],readSave(bytes.buffer).progression);expect(done).toEqual(['progress-14','progress-63']);expect(done).not.toContain('progress-17');expect(done).not.toContain('progress-16');
+ const done=completedCombats([],readSave(bytes.buffer).progression);expect(done).toEqual(expect.arrayContaining(['progress-14','progress-63','progress-6','progress-7','progress-9','progress-10','progress-11','progress-12','progress-13']));expect(done).not.toContain('progress-17');expect(done).not.toContain('progress-16');
 });
 it('retire les nouvelles détections lors d’un réimport antérieur sans perdre les saisies manuelles',()=>{
  const bytes=fixture(),offset=15*4096,flag=0x500+406;bytes[offset+0xee0+(flag>>>3)]|=1<<(flag&7);new DataView(bytes.buffer).setUint16(offset+4086,checksum(bytes,offset,4080),true);
@@ -45,3 +45,23 @@ it('déduit Falkner du badge de Pierre sans valider le rival facultatif ni Ace N
 it('détecte Brendan et Anne via leurs propres victoires et ne confond pas les autres Brendan',()=>{for(const [id,group] of [[44,'progress-1'],[4,'progress-2']] as const){const bytes=fixture(),offset=15*4096,flag=0x500+id;bytes[offset+0xee0+(flag>>>3)]|=1<<(flag&7);new DataView(bytes.buffer).setUint16(offset+4086,checksum(bytes,offset,4080),true);expect(completedCombats([],readSave(bytes.buffer).progression)).toEqual([group]);}const bytes=fixture(),offset=15*4096,flag=0x500+26;bytes[offset+0xee0+(flag>>>3)]|=1<<(flag&7);new DataView(bytes.buffer).setUint16(offset+4086,checksum(bytes,offset,4080),true);expect(completedCombats([],readSave(bytes.buffer).progression)).not.toContain('progress-1');});
 
 it('complète un ancien import avec Pierre et Falkner déjà détectés sans doublonner',()=>{const p={source:'rr41-badge-flags' as const,victories:[{...badgeVictories[0],reason:'ancien import'},{groupId:'progress-4',trainer:'Falkner',flag:0x52d,reason:'victoire directe'}]};const done=completedCombats([],p);for(const id of ['progress-1','progress-2','progress-4','progress-5'])expect(done.filter(v=>v===id)).toHaveLength(1);expect(done).not.toContain('progress-0');expect(done).not.toContain('progress-3');expect(completedCombats([],undefined)).toEqual([]);});
+
+it('déduit le S.S. Anne de HM01, jamais du nom ou d’une attaque',()=>{
+ const bag=(id:number,pocket='tm',quantity=1)=>({items:[{id,name:'HM01',pocket,quantity}],warnings:[]});
+ expect(completedCombats([],undefined,bag(339))).toEqual(['progress-18','progress-19','progress-20']);
+ for(const inv of [bag(338),bag(339,'main'),bag(339,'tm',0)])expect(completedCombats([],undefined,inv)).toEqual([]);
+ expect(completedCombats([],undefined)).toEqual([]);
+});
+it.each(['progress-9','progress-10','progress-11','progress-12','progress-13','progress-14'])('déduit Archer et Miguel du passage au Pont Pépite : %s',groupId=>{
+ const done=completedCombats([],{source:'rr41-victory-flags',victories:[{groupId,trainer:'Pont Pépite',flag:0x600,reason:'test'}]});
+ expect(done).toContain('progress-7');expect(done).toContain('progress-6');
+ for(const optional of ['progress-0','progress-3','progress-15','progress-21'])expect(done).not.toContain(optional);
+});
+it('isole les joueurs et retire les déductions avec un ancien sac réimporté',()=>{
+ const inventory={items:[{id:339,name:'HM01',pocket:'tm',quantity:1}],warnings:[]};
+ expect(completedCombats([],undefined,inventory)).toContain('progress-20');
+ expect(completedCombats(['progress-15'],undefined,{items:[],warnings:[]})).toEqual(['progress-15']);
+ expect(completedCombats([],undefined,inventory).filter(id=>id==='progress-20')).toHaveLength(1);
+});
+
+it('lit réellement HM01 dans le sac d’une sauvegarde sans dépendre du nom traduit',()=>{const bytes=fixture(),v=new DataView(bytes.buffer);v.setUint16(30*4096+996,339,true);v.setUint16(30*4096+998,1,true);const roster=readSave(bytes.buffer);expect(roster.inventory?.items.some(i=>i.id===339)).toBe(true);expect(completedCombats([],roster.progression,roster.inventory)).toContain('progress-20');});
