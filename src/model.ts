@@ -43,3 +43,12 @@ export function applyDeathBox(state:State):State {
  for(const player of ['A','B'] as const)for(const mon of state.rosters[player]?.mons??[])if(inDeathBox(mon))next=declareDead(next,player,mon.id,true,'Boîte 25 : mort détectée dans la sauvegarde');
  return next;
 }
+
+/** Explicit correction of one death; never revives a linked partner implicitly. */
+export function reviveMon(state:State,player:Player,id:string):State {
+ const mon=state.rosters[player]?.mons.find(m=>m.id===id);if(!mon)throw new Error('Pokémon absent de la collection.');
+ if(inDeathBox(mon))throw new Error('Sortez ce Pokémon de la boîte 25 dans le jeu, puis réimportez la sauvegarde avant de le remettre vivant.');
+ if(!state.deaths[key(player,id)])return state;
+ const deaths={...state.deaths};delete deaths[key(player,id)];
+ return {...state,deaths,journal:[{at:new Date().toISOString(),text:`Joueur ${player} : ${mon.nickname||mon.species} remis vivant manuellement.`},...state.journal]};
+}

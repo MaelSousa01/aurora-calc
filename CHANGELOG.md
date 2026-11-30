@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.47.18 - 30 novembre 2026
+
+- Collection : bouton « Remettre vivant » pour annuler explicitement une déclaration de mort, avec trace dans le journal et conservation des données du Pokémon.
+- Réintégration dans une place libre de Battle Readiness sans remplacer les autres membres ; disponibilité via le PC si l’équipe est complète.
+- Boîte 25 : réactivation bloquée tant que le Pokémon s’y trouve ; déplacer dans le jeu et réimporter avant réactivation.
+
 ## 0.47.17 - 28 novembre 2026
 
 - Bandeau de vitesse : comparaison explicite des vitesses, formulation spécifique sous Distorsion et couleur d’avantage cohérente ; aucune promesse d’ordre des actions.
