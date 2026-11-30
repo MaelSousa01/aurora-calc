@@ -10,3 +10,8 @@ export function changeCalculatorForm(f:Fighter,species:string):Fighter{
  const mon={...f.mon,species,speciesId:ids[species]};
  return {...f,mon,hp:Math.min(f.hp,buildPokemon(mon).maxHP()),types:[]};
 }
+/** Readiness always compares the School form, independently of the duel's form. */
+export function readinessForm(f:Fighter):Fighter{
+ const school=calculatorFormOptions(f.mon.species)[1];
+ return school?changeCalculatorForm(f,school):f;
+}

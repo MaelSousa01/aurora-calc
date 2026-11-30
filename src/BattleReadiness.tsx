@@ -1,3 +1,4 @@
+import {readinessForm} from './calculatorForms';
 import {ReadinessTeamEditor} from './ReadinessTeamEditor';
 import {initialReadinessTeam,normalizeReadinessTeam,moveReadinessSlot} from './readinessTeam';
 import {KoRiskSummary} from './KoRiskSummary';
@@ -17,7 +18,7 @@ import './battle-readiness.css';
 
 interface Participant{mon:Mon;value:Fighter|null;error?:string;}
 function participant(mon:Mon,override?:Fighter):Participant{
- try{if(override)pokemon(override);return {mon,value:override??fighter(mon)};}catch(error){return {mon,value:null,error:error instanceof Error?error.message:String(error)};}
+ try{const value=readinessForm(override??fighter(mon));pokemon(value);return {mon:value.mon,value};}catch(error){return {mon,value:null,error:error instanceof Error?error.message:String(error)};}
 }
 export function BattleReadiness({mons,boss,highest,left,right,index,field,onPair,allyValues={},enemyValues={},allyConditions={},enemyConditions={},teamIds,onTeamChange}:{mons:Mon[];boss:Boss;highest:number;left:Fighter|null;right:Fighter|null;index:number;field:DuelField;teamIds?:string[];onTeamChange?:(ids:string[])=>void;allyValues?:Record<string,Fighter>;enemyValues?:Record<string,Fighter>;allyConditions?:Record<string,Partial<Side>>;enemyConditions?:Record<string,Partial<Side>>;onPair:(ally:Fighter,enemy:Fighter,index:number)=>void}){
  const [open,setOpen]=useState(false),[incoming,setIncoming]=useState(false),[allySlot,setAllySlot]=useState(0),[enemySlot,setEnemySlot]=useState(0);

@@ -1,0 +1,39 @@
+{
+  "checks": [
+    {
+      "name": "readiness-school-while-duel-solo",
+      "passed": true
+    },
+    {
+      "name": "school-form-available",
+      "passed": true
+    },
+    {
+      "name": "school-stats-applied",
+      "passed": true
+    },
+    {
+      "name": "imported-save-unchanged",
+      "passed": true
+    },
+    {
+      "name": "calculator-form-persists",
+      "passed": true
+    },
+    {
+      "name": "return-to-solo",
+      "passed": true
+    },
+    {
+      "name": "readiness-stays-school-after-duel-return-to-solo",
+      "passed": true
+    },
+    {
+      "name": "no-runtime-exceptions",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "syntheticOnly": true,
+  "exceptions": []
+}

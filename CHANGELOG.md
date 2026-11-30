@@ -1,3 +1,7 @@
+## 0.47.22 — 30 novembre 2026
+
+- Battle Readiness utilise toujours Froussardine Banc (normal et Sevii), pour les sprites, statistiques et dégâts, indépendamment du choix Solo/Banc du duel.
+
 ## 0.47.21 — 30 novembre 2026
 
 - Sélecteur Solo / Banc pour Froussardine et sa variante Sevii dans le calculateur, avec les statistiques et sprites de chaque forme.
