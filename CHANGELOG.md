@@ -1,3 +1,7 @@
+## 0.47.38 - 1er décembre 2026
+
+- Lignes d’attaques du duel à hauteur commune, alignées entre les deux colonnes même avec des alertes de K.-O. asymétriques. Ordre des attaques et calculs conservés.
+
 ## 0.47.37 - 1er décembre 2026
 
 - Carte des types compactée en lignes, avec badges d’origine à taille native et multiplicateur affiché une seule fois par catégorie.
