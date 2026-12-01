@@ -1,0 +1,216 @@
+{
+  "error": "Error: TypeError: Cannot read properties of undefined (reading 'getBoundingClientRect')\n    at <anonymous>:1:181\n    at js (file:///C:/Users/Mael/Documents/ChatGPT/Radical%20red/source/audits/types-04734/browser-test.mjs:13:145)\n    at async file:///C:/Users/Mael/Documents/ChatGPT/Radical%20red/source/audits/types-04734/browser-test.mjs:40:276",
+  "checks": [
+    {
+      "name": "1440-weather-centered",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "1440-labels-centered",
+      "passed": true,
+      "detail": [
+        0.0078125,
+        0
+      ]
+    },
+    {
+      "name": "1440-hazards-side-by-side",
+      "passed": true,
+      "detail": [
+        {
+          "x": 51,
+          "y": 939.78125,
+          "w": 656,
+          "h": 222,
+          "c": 379
+        },
+        {
+          "x": 727,
+          "y": 939.78125,
+          "w": 656,
+          "h": 222,
+          "c": 1055
+        }
+      ]
+    },
+    {
+      "name": "1440-other-effects-side-by-side",
+      "passed": true
+    },
+    {
+      "name": "1440-no-horizontal-overflow",
+      "passed": true
+    },
+    {
+      "name": "1920-weather-centered",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "1920-labels-centered",
+      "passed": true,
+      "detail": [
+        0.0078125,
+        0
+      ]
+    },
+    {
+      "name": "1920-hazards-side-by-side",
+      "passed": true,
+      "detail": [
+        {
+          "x": 51,
+          "y": 945.78125,
+          "w": 896,
+          "h": 222,
+          "c": 499
+        },
+        {
+          "x": 967,
+          "y": 945.78125,
+          "w": 896,
+          "h": 222,
+          "c": 1415
+        }
+      ]
+    },
+    {
+      "name": "1920-other-effects-side-by-side",
+      "passed": true
+    },
+    {
+      "name": "1920-no-horizontal-overflow",
+      "passed": true
+    },
+    {
+      "name": "3200-weather-centered",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "3200-labels-centered",
+      "passed": true,
+      "detail": [
+        0.0078125,
+        0
+      ]
+    },
+    {
+      "name": "3200-hazards-side-by-side",
+      "passed": true,
+      "detail": [
+        {
+          "x": 51,
+          "y": 269.78125,
+          "w": 1536,
+          "h": 222,
+          "c": 819
+        },
+        {
+          "x": 1607,
+          "y": 269.78125,
+          "w": 1536,
+          "h": 222,
+          "c": 2375
+        }
+      ]
+    },
+    {
+      "name": "3200-other-effects-side-by-side",
+      "passed": true
+    },
+    {
+      "name": "3200-no-horizontal-overflow",
+      "passed": true
+    },
+    {
+      "name": "camp-settings-preserved-when-changing-enemy",
+      "passed": true
+    },
+    {
+      "name": "web-only-on-your-side",
+      "passed": true
+    },
+    {
+      "name": "weather-and-terrain-retained",
+      "passed": true
+    },
+    {
+      "name": "active-toggle-visually-distinct",
+      "passed": true,
+      "detail": {
+        "on": "rgb(61, 73, 87)",
+        "off": "rgb(42, 50, 60)"
+      }
+    },
+    {
+      "name": "1440-readiness-two-teams",
+      "passed": true,
+      "detail": {
+        "strips": [
+          {
+            "x": 51,
+            "y": -496.421875,
+            "w": 654
+          },
+          {
+            "x": 729,
+            "y": -496.421875,
+            "w": 654
+          }
+        ],
+        "count": 12,
+        "overflow": false
+      }
+    },
+    {
+      "name": "1440-readiness-no-page-overflow",
+      "passed": true
+    },
+    {
+      "name": "1920-readiness-two-teams",
+      "passed": true,
+      "detail": {
+        "strips": [
+          {
+            "x": 51,
+            "y": -496.421875,
+            "w": 894
+          },
+          {
+            "x": 969,
+            "y": -496.421875,
+            "w": 894
+          }
+        ],
+        "count": 12,
+        "overflow": false
+      }
+    },
+    {
+      "name": "1920-readiness-no-page-overflow",
+      "passed": true
+    },
+    {
+      "name": "pc-panel-opens",
+      "passed": true
+    },
+    {
+      "name": "steel-theme",
+      "passed": true,
+      "detail": {
+        "bg": "rgb(24, 29, 36)",
+        "panel": "rgb(36, 45, 56)"
+      }
+    },
+    {
+      "name": "repeated-instructions-hidden",
+      "passed": true
+    },
+    {
+      "name": "advanced-sections-collapsed",
+      "passed": true
+    }
+  ]
+}

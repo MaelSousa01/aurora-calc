@@ -1,3 +1,8 @@
+## 0.47.34 - 1er décembre 2026
+
+- Types du calculateur : badges colorés avec icônes et carte des résistances, fortes résistances, vulnérabilités et immunités.
+- Lignes vides retirées ; blocages contextuels et avertissements de calcul conservés séparément. Table RR et calcul des dégâts inchangés.
+
 ## 0.47.33 - 1er décembre 2026
 
 - Application du thème Gris acier approuvé : fond gris sombre, panneaux neutres, accents bleu clair.

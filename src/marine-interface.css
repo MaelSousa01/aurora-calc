@@ -222,3 +222,22 @@ body,#root .shell{background:#181d24}
 #root .shell .combat-picker-pages button[aria-disabled=true]{background:#242d38;border-color:#465362}
 #root .shell .combat-trainer-head{background:#344353}
 #root .shell .combat-picker button:focus-visible{outline-color:#96c8ed}
+/* Type badges and effectiveness card inspired by the supplied reference. */
+#root .shell .calculator-type-profile{margin-top:14px;max-width:680px}
+#root .shell .calculator-own-types{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+#root .shell .calculator-own-types>span:first-child{color:#c3d1df;font-size:13px;font-weight:600;margin-right:3px}
+#root .shell .calculator-type-pill{display:inline-flex!important;align-items:center;gap:6px;min-height:28px;padding:4px 10px;border-radius:20px;background:var(--type-color);color:var(--type-ink);font-size:12px;font-weight:700;line-height:1.2;white-space:nowrap;box-shadow:inset 0 0 0 1px #ffffff18;vertical-align:middle}
+#root .shell .calculator-type-pill svg{flex-shrink:0;width:15px;height:15px}
+#root .shell .calculator-type-pill>span{font-size:12px;color:inherit;text-transform:uppercase;letter-spacing:.02em}
+#root .shell .calculator-type-pill>b{font-size:11px;color:inherit;font-weight:650;opacity:.9;border-left:1px solid currentColor;padding-left:6px;margin-left:1px}
+#root .shell .calculator-type-matchups{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px;padding:17px 16px;background:#1d2631;border:1px solid #465362;border-radius:11px;min-width:0}
+#root .shell .calculator-type-matchups:before{content:'';position:absolute;top:-6px;left:48px;width:10px;height:10px;transform:rotate(45deg);background:#1d2631;border-left:1px solid #465362;border-top:1px solid #465362}
+#root .shell .calculator-type-scope{position:absolute;right:9px;top:8px;display:inline-flex;color:#a5bacb;cursor:help;border-radius:50%}
+#root .shell .calculator-type-group{min-width:0}
+#root .shell .calculator-type-group>strong{display:block;color:#dce7f1;font-size:13px;font-weight:600;margin:0 0 9px;line-height:1.3}
+#root .shell .calculator-type-group>div{display:flex;flex-wrap:wrap;gap:6px}
+#root .shell .calculator-contextual-blocks{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;font-size:12px}
+#root .shell .calculator-contextual-blocks>span:first-child{color:#adc3d6;margin-right:3px}
+#root .shell .calculator-contextual-blocks .calculator-blocked-move{background:#304555;color:#d3edf4;border:1px solid #506d7d;border-radius:7px;padding:5px 8px}
+#root .shell .calculator-contextual-blocks>small{font-size:12px;color:#edcf97;flex-basis:100%}
+@media(max-width:1300px){#root .shell .calculator-type-matchups{grid-template-columns:1fr}#root .shell .calculator-type-group>div{gap:5px}}
