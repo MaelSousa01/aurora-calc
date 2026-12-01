@@ -1,3 +1,8 @@
+## 0.47.41 - 1er décembre 2026
+
+- Bandeau du combat remanié : portrait plus grand, dresseur et lieu hiérarchisés, variante du rival en badge, import secondaire.
+- Date du dernier import retirée de l’affichage. Recherche, pagination, sélection des combats et import conservés.
+
 ## 0.47.40 - 1er décembre 2026
 
 - Types en français dans les sélecteurs, valeurs canoniques du moteur conservées.

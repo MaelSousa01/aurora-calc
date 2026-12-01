@@ -341,3 +341,28 @@ body,#root .shell{background:#181d24}
 #root .shell .pc-matchup-risk-panel.priority-only :is(strong,small){color:#e9cf9d}
 #root .shell .readiness-pc-candidate.has-ko-risk .pc-candidate-identity>strong:after{content:"Risque K.-O.";display:block;width:fit-content;margin-top:6px;padding:3px 6px;border:1px solid #a36976;border-radius:5px;background:#572b365e;color:#ffc9d3;font-size:11px;font-weight:600;line-height:1.25}
 #root .shell .readiness-pc-candidate>.pc-candidate-header{min-height:100px}
+/* Compact trainer banner: portrait and fight identity lead, import stays secondary. */
+#root .shell .calculator-combat-picker{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 22px;padding:14px 18px;background:#202831;border-color:#3a4653;border-radius:14px}
+#root .shell .calculator-combat-picker>.combat-picker{grid-column:1;grid-row:1;min-width:0;max-width:none;width:100%}
+#root .shell .calculator-combat-picker>.calculator-save-refresh{grid-column:2;grid-row:1;margin:0;display:flex;align-items:center;justify-content:flex-end;min-width:0}
+#root .shell .calculator-save-refresh button{min-height:42px;padding:10px 14px;background:#2c3743;border-color:#4b5c6e;color:#d9e7f2;font-size:13px;font-weight:550;box-shadow:none}
+#root .shell .calculator-save-refresh button:hover:not(:disabled){background:#35485a;border-color:#8bb5d6}
+#root .shell .combat-picker-trigger{height:auto;min-height:90px;padding:12px 16px;gap:16px;background:#283440;border:1px solid #495d70;border-radius:11px}
+#root .shell .combat-picker-trigger:hover{background:#304152;border-color:#96c8ed}
+#root .shell .combat-picker-trigger[aria-expanded=true]{background:#304152;border-color:#96c8ed;box-shadow:0 0 0 3px #96c8ed12}
+#root .shell .combat-picker-trigger>.combat-trainer-head{width:64px;height:64px;border-radius:12px;background:#1c2936;border:1px solid #536a7d}
+#root .shell .combat-picker-trigger>.combat-trainer-head img{width:60px;height:60px;object-fit:contain;image-rendering:pixelated}
+#root .shell .combat-picker-copy{display:grid;gap:5px;flex:1;min-width:0;text-align:left}
+#root .shell .combat-picker-copy>strong{display:block;color:#edf5fc;font-size:16px;font-weight:650;line-height:1.25;overflow-wrap:anywhere}
+#root .shell .combat-picker-trigger .combat-picker-copy>strong{font-size:21px;letter-spacing:.015em}
+#root .shell .combat-picker-eyebrow{display:block;color:#a6bbce;font-size:11px;font-weight:500;line-height:1.3;letter-spacing:.09em;text-transform:uppercase}
+#root .shell .combat-picker-description{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;color:#b1c3d3;font-size:13px;font-weight:400;line-height:1.4}
+#root .shell .combat-picker-variant{display:inline-flex;align-items:center;padding:3px 8px;border:1px solid #58748b;border-radius:6px;background:#344b5e;color:#daedfb;font-size:12px;font-weight:500;line-height:1.3}
+#root .shell .combat-picker-trigger>svg:last-child{margin-left:8px;width:19px;height:19px;color:#a6c7df}
+#root .shell .combat-picker-popover{margin-top:9px;padding:10px;border-color:#657f97}
+#root .shell .combat-picker-popover [role=option]{gap:14px;padding:10px 12px;min-height:72px}
+#root .shell .combat-picker-popover .combat-trainer-head{width:48px;height:48px;background:#20313f;border:1px solid #3c5267}
+#root .shell .combat-picker-popover .combat-picker-description{font-size:12px}
+#root .shell .calculator-combat-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;grid-column:1;grid-row:2;margin-left:81px;margin-top:1px}
+#root .shell .calculator-combat-meta>:is(.calc-starter-note,.calc-double-badge){display:inline-flex;flex-basis:auto;padding:3px 8px;border:1px solid #43586b;border-radius:6px;background:#263543;color:#afc8dc;font-size:12px;line-height:1.4}
+@media(max-width:850px){#root .shell .calculator-combat-picker{grid-template-columns:1fr}#root .shell .calculator-combat-picker>.calculator-save-refresh{grid-column:1;grid-row:3;justify-content:flex-start}#root .shell .calculator-combat-meta{margin-left:0}#root .shell .combat-picker-trigger .combat-picker-copy>strong{font-size:18px}}
