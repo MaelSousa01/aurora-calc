@@ -1,3 +1,7 @@
+## 0.47.28 — 1er décembre 2026
+
+- Fond général presque noir pour renforcer le contraste avec les panneaux bleu marine.
+
 ## 0.47.27 — 1er décembre 2026
 
 - Palette Marine & glacier approuvée ; calculateur en largeur fluide, deux fiches larges et terrain horizontal. Face-à-face supprimé, avantage de vitesse conservé sur une ligne.
