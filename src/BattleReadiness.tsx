@@ -12,7 +12,7 @@ import {CalculatorHint} from './CalculatorHint';
 import {Portrait} from './BossHub';
 import {readinessRows} from './readinessMatrix';
 import {ItemSprite} from './ItemSprite';
-import {Zap,Equal,ArrowLeftRight,GripVertical} from 'lucide-react';
+import {Zap,Equal,ArrowLeftRight,GripVertical,LayoutGrid,ChevronDown} from 'lucide-react';
 import {hpGauge,currentHpPercent,speedAdvantage} from './damageDisplay';
 import './battle-readiness.css';
 
@@ -35,7 +35,7 @@ export function BattleReadiness({mons,boss,highest,left,right,index,field,onPair
  const activeSlot=sources[sourceSlot]?.value?sourceSlot:sources.findIndex(p=>p?.value);
  const active=sources[activeSlot];
  return <details className="readiness-panel" onToggle={e=>setOpen(e.currentTarget.open)}>
-  <summary><strong>Battle Readiness</strong><span>Une attaque · six Pokémon sur la même ligne</span></summary>
+  <summary><span className="readiness-heading-icon"><LayoutGrid size={18}/></span><strong>Battle Readiness</strong><span>Une attaque · six Pokémon sur la même ligne</span><b className="readiness-summary-badge">6 × 6</b><ChevronDown className="readiness-chevron" size={18}/></summary>
   {open&&<div className="readiness-body">
    <p>Réglages du duel appliqués, y compris les PV et les modifications du Pokémon sélectionné. Les autres utilisent leur build importé ou documenté. Cliquez sur une case pour ouvrir ce duel.</p>
    {!team.some(m=>m?.value)&&<p role="status">Importez votre équipe ou ajoutez des Pokémon avec « Modifier l’équipe ».</p>}

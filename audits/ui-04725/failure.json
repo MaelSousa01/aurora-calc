@@ -1,0 +1,13 @@
+{
+  "error": "Error: Timeout: !!document.querySelector(\".readiness-team-editor\")\n    at wait (file:///C:/Users/Mael/Documents/ChatGPT/Radical%20red/source/audits/ui-04725/browser-test.mjs:14:122)\n    at async file:///C:/Users/Mael/Documents/ChatGPT/Radical%20red/source/audits/ui-04725/browser-test.mjs:30:77",
+  "checks": [
+    {
+      "name": "six-ally-and-six-enemy-slots",
+      "passed": true
+    },
+    {
+      "name": "no-page-horizontal-overflow",
+      "passed": true
+    }
+  ]
+}

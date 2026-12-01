@@ -1,0 +1,23 @@
+{
+  "checks": [
+    {
+      "name": "six-ally-and-six-enemy-slots",
+      "passed": true
+    },
+    {
+      "name": "no-page-horizontal-overflow",
+      "passed": true
+    },
+    {
+      "name": "team-editor-opens",
+      "passed": true
+    },
+    {
+      "name": "no-runtime-exceptions",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "syntheticOnly": true,
+  "exceptions": []
+}

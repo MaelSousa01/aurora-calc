@@ -1,0 +1,42 @@
+{
+  "checks": [
+    {
+      "name": "duel-overview-shows-both-pokemon",
+      "passed": true
+    },
+    {
+      "name": "six-ally-and-six-enemy-slots",
+      "passed": true
+    },
+    {
+      "name": "no-page-horizontal-overflow",
+      "passed": true
+    },
+    {
+      "name": "team-editor-opens",
+      "passed": true
+    },
+    {
+      "name": "pc-swap-works",
+      "passed": true
+    },
+    {
+      "name": "drag-reorder-works",
+      "passed": true
+    },
+    {
+      "name": "no-runtime-exceptions",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "syntheticOnly": true,
+  "exceptions": [],
+  "resourceIssues": [
+    {
+      "level": "error",
+      "url": "http://127.0.0.1:5188/favicon.ico",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+  ]
+}

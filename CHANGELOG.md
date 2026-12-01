@@ -1,3 +1,10 @@
+## 0.47.25 — 1er décembre 2026
+
+- Refonte visuelle des trois onglets, inspirée de King’s Shield : surfaces anthracite, navigation compacte, accents violets et dorés, cartes et contrôles harmonisés.
+- Vue du duel avec sprites, PV et avantage de Vitesse directement au-dessus des attaques.
+- Battle Readiness : grandes cartes de sélection et six cibles par ligne ; éditeur PC et préparation des boss modernisés.
+- Accès à l’import .sav dans l’en-tête ; données et moteurs de calcul inchangés.
+
 ## 0.47.24 — 1er décembre 2026
 
 - Compteurs d’utilisations à gauche des attaques de placement : Danse Lames, Danse Draco, Cognobidon, Machination, Plénitude, Gonflette, Papillodanse, Hâte, Mur de Fer, Rengorgement et Enroulement. Appliquent les boosts aux dégâts, statistiques et Vitesse ; Cognobidon maximise l’Attaque.
