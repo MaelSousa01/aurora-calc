@@ -322,3 +322,16 @@ body,#root .shell{background:#181d24}
 }
 
 @media(min-width:701px){#root .shell .compat-damage-columns>.compat-damage:after{content:"";grid-row:6;height:0}}
+/* Explicit build edits with a local restore action, without obscuring temporary battle state. */
+#root .shell .compat-editable-field{display:block;min-width:0;width:100%}
+#root .shell .compat-editable-control{display:block;min-width:0;width:100%}
+#root .shell .compat-editable-control>:is(input,select,.calculator-hint){display:block;width:100%;min-width:0}
+#root .shell .compat-editable-control .calculator-hint>input{width:100%}
+#root .shell .compat-editable-field.is-modified .compat-editable-control :is(input,select){border-color:#b8a370;box-shadow:inset 3px 0 #c6b078}
+#root .shell .compat-field-reset{display:inline-flex;align-items:center;gap:5px;margin:6px 0 0;padding:3px 7px;border:1px solid #736849;border-radius:6px;background:#4b43262e;color:#ead69e;font-size:11px;line-height:1.35;min-height:23px;cursor:pointer}
+#root .shell .compat-field-reset:hover{background:#61502c66;border-color:#c6b078;color:#fff0c4}
+#root .shell .compat-moves>div{min-width:0}
+#root .shell .compat-iv-inputs .compat-field-reset{padding:3px 4px;gap:3px;font-size:10px}
+#root .shell .readiness-target-card.is-current-duel:enabled{border:2px solid #a6d6f5;background:#2c4357;padding:11px 8px;box-shadow:inset 0 0 0 1px #a6d6f530}
+#root .shell .readiness-target-card.is-current-duel:enabled:hover{background:#34516a;border-color:#d0edff}
+#root .shell .readiness-current-duel{display:block;width:fit-content;padding:3px 5px;border-radius:5px;background:#425f78;color:#e4f4ff;font-size:10px;font-weight:600;line-height:1.3}

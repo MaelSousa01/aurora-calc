@@ -1,5 +1,5 @@
 import {calculatorFighter} from './calculatorHealth';
-import {validateSetup} from './calculatorSetup';
+import {validateSetup,refreshSetup} from './calculatorSetup';
 import {initialReadinessTeam,normalizeReadinessTeam} from './readinessTeam';
 import type {Mon,Player} from './model';
 import {asBoss,buildPokemon,fieldFor,type Boss} from './engine';
@@ -7,7 +7,7 @@ import {initialAbilityOn,types,type Fighter,type DuelField,type Side} from './du
 import {natures} from './parser';
 
 export const overrideKeys=['species','speciesId','level','nature','ability','item','moves','ivs','evs'] as const;
-type OverrideKey=typeof overrideKeys[number];
+export type OverrideKey=typeof overrideKeys[number];
 export type BuildOverrides=Partial<Pick<Mon,OverrideKey>>;
 const individualSideKeys=['isSeeded','isProtected','isHelpingHand'] as const;
 type IndividualConditions=Partial<Pick<Side,typeof individualSideKeys[number]>>;
@@ -98,6 +98,19 @@ export function patchCalculatorSession(s:CalculatorSession,p:Partial<{left:Fight
   if(key!==null&&next[entriesKey][key]&&Object.keys(conditions).length){const current=next[entriesKey][key];next={...next,[entriesKey]:{...next[entriesKey],[key]:{...current,conditions:{...current.conditions,...conditions}}}};}
  }next.field=field;}
 if(p.opponentCleared!==undefined)next.opponentCleared=p.opponentCleared;return next;
+}
+export type BuildFieldPart=number|typeof statKeys[number];
+/** Restore just one explicit build override; keep other edits and battle conditions. */
+export function resetCalculatorBuildField(s:CalculatorSession,side:'left'|'right',field:OverrideKey,part?:BuildFieldPart):CalculatorSession{
+ const key=side==='left'?s.leftKey:String(s.index);if(key===null)return s;
+ const entries=side==='left'?s.allies:s.enemies,current=entries[key];if(!current)return s;
+ let mon=clone(current.value.mon);
+ if(field==='moves'&&part!==undefined){if(typeof part!=='number'||!Number.isInteger(part)||part<0||part>3)throw new Error('Emplacement d’attaque invalide.');const moves=Array.from({length:Math.max(mon.moves.length,part+1)},(_,i)=>mon.moves[i]??'');moves[part]=current.source.moves[part]??'';mon.moves=Array.from({length:4},(_,i)=>moves[i]??'').every((m,i)=>m===(current.source.moves[i]??''))?clone(current.source.moves):moves;while(mon.moves.length>current.source.moves.length&&!mon.moves.at(-1))mon.moves.pop();}
+ else if(field==='ivs'&&part!==undefined){if(typeof part!=='string'||!statKeys.includes(part))throw new Error('Statistique invalide.');mon.ivs={...mon.ivs,[part]:current.source.ivs[part]};}
+ else if(field==='species'||field==='speciesId'){mon.species=current.source.species;mon.speciesId=current.source.speciesId;}
+ else mon={...mon,[field]:clone(current.source[field])};
+ const value=refreshSetup({...current.value,mon,...(field==='ability'?{abilityOn:initialAbilityOn(mon.ability)}:{}),...(field==='item'?{itemUsed:false}:{})});
+ return {...s,[side==='left'?'allies':'enemies']:{...entries,[key]:updateSlot(current,value)}};
 }
 export function resetCalculatorSlot(s:CalculatorSession,side:'left'|'right',entryOnly=false):CalculatorSession{
  const key=side==='left'?s.leftKey:String(s.index);if(key===null)return s;const entries=side==='left'?s.allies:s.enemies,current=entries[key];if(!current)return s;

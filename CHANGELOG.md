@@ -1,3 +1,8 @@
+## 0.47.39 - 1er décembre 2026
+
+- Indicateurs de modifications manuelles par champ avec retour sélectif à la valeur importée, au build du boss ou à la valeur initiale. Les autres essais et conditions du duel sont conservés.
+- Repère Duel affiché dans Battle Readiness, lié à l’individu allié et à l’emplacement adverse réellement ouverts dans le calculateur.
+
 ## 0.47.38 - 1er décembre 2026
 
 - Lignes d’attaques du duel à hauteur commune, alignées entre les deux colonnes même avec des alertes de K.-O. asymétriques. Ordre des attaques et calculs conservés.

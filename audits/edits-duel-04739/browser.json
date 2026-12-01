@@ -1,0 +1,55 @@
+{
+  "checks": [
+    {
+      "name": "field-markers",
+      "passed": true
+    },
+    {
+      "name": "only-item-restored",
+      "passed": true
+    },
+    {
+      "name": "conditions-retained",
+      "passed": true
+    },
+    {
+      "name": "markers-after-reload",
+      "passed": true
+    },
+    {
+      "name": "outgoing-current-duel-highlighted",
+      "passed": true
+    },
+    {
+      "name": "browse-different-matchup-not-marked-current",
+      "passed": true
+    },
+    {
+      "name": "incoming-current-duel-follows-selection",
+      "passed": true
+    },
+    {
+      "name": "enemy-dropdown-keeps-current-ally",
+      "passed": true
+    },
+    {
+      "name": "ally-preview-not-mistaken-for-open-duel",
+      "passed": true
+    },
+    {
+      "name": "outgoing-duel-follows-selection",
+      "passed": true
+    },
+    {
+      "name": "no-horizontal-overflow",
+      "passed": true
+    },
+    {
+      "name": "no-runtime-exceptions",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "exceptions": [],
+  "syntheticOnly": true
+}
