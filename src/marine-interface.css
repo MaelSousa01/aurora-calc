@@ -187,3 +187,20 @@ body>.calculator-tooltip a{color:#8edfea}
 #root .shell .compat-footnote,#root .shell .readiness-legend{font-size:12px;line-height:1.65;color:#90aabe}
 @media(max-width:1250px){#root .shell .compat-identity-row{grid-template-columns:minmax(0,1fr) 75px minmax(0,1fr)}#root .shell .readiness-team-strip{padding:10px}#root .shell .readiness-team-selectors{gap:14px}}
 @media(prefers-reduced-motion:reduce){#root .shell :is(button,summary,input,select){transition:none}}
+/* Keep technical explanations and reset commands available without crowding the duel. */
+#root .shell .compat-slot-controls{margin:0}
+#root .shell .compat-slot-options{margin:0 0 10px;width:100%;font-size:13px}
+#root .shell .compat-slot-options>summary{cursor:pointer;width:fit-content;padding:6px 0;color:#9ebccd;font-size:13px}
+#root .shell .compat-slot-options>summary:hover,#root .shell .calculator-help>summary:hover{color:#d8f6ff}
+#root .shell .compat-slot-options[open]{padding:10px 12px;border:1px solid #304b63;border-radius:8px;background:#0e2032}
+#root .shell .compat-slot-options p{font-size:12px;color:#9cb3c9;margin:6px 0 10px}
+#root .shell .compat-slot-options>div{display:flex;flex-wrap:wrap;gap:8px}
+#root .shell .compat-slot-options button{min-height:32px;padding:7px 10px;border:1px solid #35516b;border-radius:7px;background:#152d42;color:#c4dfeb;font-size:12px}
+#root .shell .compat-slot-options button:hover{border-color:#65bbc9;background:#173448;color:#ecfaff}
+#root .shell .compat-ivs{margin:14px 0}
+#root .shell .compat-ivs>summary{padding:9px 12px;border-radius:8px;background:#102338;border:1px solid #304b63;font-size:13px;color:#bcd3e2;width:fit-content;cursor:pointer}
+#root .shell .compat-ivs[open]>summary{margin-bottom:14px}
+#root .shell .calculator-help{margin:14px 0 0;font-size:12px}
+#root .shell .calculator-help>summary{cursor:pointer;width:fit-content;padding:5px 0;color:#90aabe;font-size:12px}
+#root .shell .calculator-help p{margin:9px 0 0;max-width:140ch;line-height:1.6}
+#root .shell .readiness-team-tools{margin:16px 0}

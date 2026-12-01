@@ -1,3 +1,8 @@
+## 0.47.32 - 1er décembre 2026
+
+- Calculateur et Battle Readiness épurés : textes répétitifs retirés, explications et limites disponibles à la demande.
+- Options de restauration et détails des statistiques regroupés dans des sections repliées ; alertes de surcharge et conflits toujours visibles.
+
 ## 0.47.31 - 1er décembre 2026
 
 - Menu des combats : palette marine et glacier, y compris les lignes sélectionnées et la pagination.
