@@ -1,3 +1,8 @@
+## 0.47.30 - 1er décembre 2026
+
+- Calculateur et Battle Readiness : boutons hiérarchisés, états activés contrastés, sprites et contrôles plus lisibles, panneaux et espacements harmonisés en Marine & glacier.
+- Commandes de restauration et de réinitialisation visuellement distinctes ; aucun changement du calcul des dégâts ni des règles de combat.
+
 ## 0.47.29 — 1er décembre 2026
 
 - Météo et Terrain centrés dans le bandeau partagé, avec libellés centrés au-dessus des listes.
