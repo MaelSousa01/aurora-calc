@@ -1,3 +1,8 @@
+## 0.47.35 - 1er décembre 2026
+
+- Utilisation des badges Pokémon français exacts du site de référence, stockés localement. Suppression des pictogrammes génériques.
+- Suppression du bouton d’information et de la pointe du cadre des types.
+
 ## 0.47.34 - 1er décembre 2026
 
 - Types du calculateur : badges colorés avec icônes et carte des résistances, fortes résistances, vulnérabilités et immunités.
