@@ -1,0 +1,7 @@
+import {expect,it} from 'vitest';
+import {calculatorActiveEffects} from './calculatorActiveEffects';
+const empty=()=>({attackerSide:{},defenderSide:{}});
+it('ne compte pas les effets absents ou désactivés',()=>{expect(calculatorActiveEffects(empty()).hazards.count).toBe(0);expect(calculatorActiveEffects({attackerSide:{spikes:0,isSR:false},defenderSide:{}}).hazards.count).toBe(0);});
+it('compte chaque effet par camp, sans additionner ses couches',()=>{const result=calculatorActiveEffects({attackerSide:{spikes:3,toxicSpikes:2,isSR:true},defenderSide:{spikes:1,isSR:true}});expect(result.hazards.count).toBe(5);expect(result.extra.count).toBe(0);expect(result.hazards.title).toContain('Picots (3 couches)');expect(result.hazards.title).toContain('Votre côté');expect(result.hazards.title).toContain('Côté adverse');});
+it('range écrans, Vent Arrière et Vampigraine dans leur panneau',()=>{const result=calculatorActiveEffects({attackerSide:{isReflect:true,isLightScreen:true,isAuroraVeil:true,isTailwind:true,isSeeded:true,isStickyWeb:true},defenderSide:{}});expect(result.hazards.count).toBe(6);expect(result.extra.count).toBe(0);});
+it('sépare effets avancés, Gravité et contrôles visibles du bandeau',()=>{const result=calculatorActiveEffects({...empty(),isGravity:true,trickRoom:true,weather:'Rain',terrain:'Electric',attackerSide:{isProtected:true,isHelpingHand:true},defenderSide:{isFriendGuard:true}});expect(result.extra.count).toBe(4);expect(result.extra.title).toContain('Gravité');expect(result.hazards.count).toBe(0);});

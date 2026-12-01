@@ -1,3 +1,9 @@
+## 0.47.36 - 1er décembre 2026
+
+- Fiches Pokémon alignées par lignes partagées sur PC, y compris les statistiques et les PV malgré des cartes de types de hauteurs différentes.
+- Libellés Talent, Objet et Statut ajoutés au-dessus des contrôles.
+- Compteurs d’effets actifs sur les panneaux Pièges et écrans et Autres effets, avec détail par camp au survol. Aucun changement de calcul.
+
 ## 0.47.35 - 1er décembre 2026
 
 - Utilisation des badges Pokémon français exacts du site de référence, stockés localement. Suppression des pictogrammes génériques.
