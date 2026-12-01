@@ -1,3 +1,9 @@
+## 0.47.40 - 1er décembre 2026
+
+- Types en français dans les sélecteurs, valeurs canoniques du moteur conservées.
+- Avantage vitesse/dégâts et risques de K.-O. présentés séparément dans le PC. Priorités adverses distinctes des risques mortels.
+- Retrait du repère Duel affiché et de son encadrement dans Battle Readiness ; indicateurs de modifications manuelles conservés.
+
 ## 0.47.39 - 1er décembre 2026
 
 - Indicateurs de modifications manuelles par champ avec retour sélectif à la valeur importée, au build du boss ou à la valeur initiale. Les autres essais et conditions du duel sont conservés.

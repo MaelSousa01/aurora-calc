@@ -1,0 +1,104 @@
+{
+  "checks": [
+    {
+      "name": "face-off-removed",
+      "passed": true
+    },
+    {
+      "name": "fluid-width",
+      "passed": true
+    },
+    {
+      "name": "terrain-spans-both-editors",
+      "passed": true
+    },
+    {
+      "name": "hp-full-independent-of-save",
+      "passed": true
+    },
+    {
+      "name": "stronger-faster-pc-highlighted",
+      "passed": true
+    },
+    {
+      "name": "electric-immunity-not-highlighted",
+      "passed": true
+    },
+    {
+      "name": "status-only-not-highlighted",
+      "passed": true
+    },
+    {
+      "name": "favorable-candidates-first",
+      "passed": true
+    },
+    {
+      "name": "duel-frame-removed",
+      "passed": true
+    },
+    {
+      "name": "type-labels-french",
+      "passed": true
+    },
+    {
+      "name": "type-value-remains-canonical",
+      "passed": true
+    },
+    {
+      "name": "advantage-and-death-risk-coexist",
+      "passed": true
+    },
+    {
+      "name": "pc-damage-tiles-aligned",
+      "passed": true,
+      "detail": [
+        535.34375,
+        535.34375,
+        535.34375
+      ]
+    },
+    {
+      "name": "pc-damage-tiles-visible",
+      "passed": true
+    },
+    {
+      "name": "pc-move-labels",
+      "passed": true
+    },
+    {
+      "name": "pc-identity-before-metrics-before-metadata",
+      "passed": true
+    },
+    {
+      "name": "opponent-selection-recalculates",
+      "passed": true
+    },
+    {
+      "name": "search-updates-advantage-count",
+      "passed": true
+    },
+    {
+      "name": "advantages-only-filter",
+      "passed": true
+    },
+    {
+      "name": "trick-room-recalculates",
+      "passed": true
+    },
+    {
+      "name": "swap-still-works",
+      "passed": true
+    },
+    {
+      "name": "desktop-1440-no-overflow",
+      "passed": true
+    },
+    {
+      "name": "no-runtime-exceptions",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "exceptions": [],
+  "syntheticOnly": true
+}

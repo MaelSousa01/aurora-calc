@@ -1,0 +1,11 @@
+import {expect,it} from 'vitest';
+import {createElement} from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {PcMatchupDetails} from './ReadinessTeamEditor';
+import {Calculator} from './Calculator';
+import {asBoss,bosses} from './engine';
+import type {PcMatchup} from './pcMatchup';
+const base:PcMatchup={known:true,favorable:true,faster:true,normalKo:false,criticalKo:false,priorityThreat:false,dealtMin:85,dealtMax:95,receivedMin:50,receivedMax:60};
+it('sépare avantage comparatif et risque mortel sans masquer leur coexistence',()=>{const html=renderToStaticMarkup(createElement(PcMatchupDetails,{value:{...base,normalKo:true,priorityThreat:true}}));expect(html).toContain('Avantage · vitesse + dégâts');expect(html).toContain('Risque de K.-O.');expect(html).toContain('Scénario normal');expect(html).toContain('Priorité adverse à vérifier');expect(html).not.toContain('Critique mortel possible');});
+it('distingue critique, priorité seule et résultat indisponible',()=>{const render=(p:Partial<PcMatchup>)=>renderToStaticMarkup(createElement(PcMatchupDetails,{value:{...base,...p}}));expect(render({criticalKo:true})).toContain('Critique mortel possible');expect(render({priorityThreat:true})).not.toContain('Risque de K.-O.');expect(render({})).not.toContain('pc-matchup-risk-panel');expect(render({known:false})).not.toContain('Avantage ·');});
+it('traduit les sélecteurs de types en gardant les identifiants canoniques',()=>{const mon=asBoss({species:'Venusaur',nature:'Hardy',ability:'Overgrow',item:'',moves:['Tackle'],level:'50'},50);const html=renderToStaticMarkup(createElement(Calculator,{mons:[mon],boss:bosses[0],index:0,highest:50,player:'A',back:()=>{}}));const select=html.match(/<select aria-label="Type principal left"[\s\S]*?<\/select>/)![0];expect(select).toContain('value="Grass" selected="">Plante</option>');expect(select).toContain('value="Water">Eau</option>');expect(select).toContain('value="Flying">Vol</option>');expect(select).not.toContain('>Grass</option>');});

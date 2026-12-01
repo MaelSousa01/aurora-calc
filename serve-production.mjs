@@ -26,7 +26,7 @@ export async function start(){
  const server=createServer(createHandler());
  server.on('error',error=>{console.error(error.code==='EADDRINUSE'?'Le port 5173 est occupe. Fermez votre ancien serveur Radical Link et relancez.':`Demarrage impossible : ${error.message}`);process.exitCode=1;});
  server.listen(5173,'127.0.0.1',()=>{
-  console.log(`Radical Link 0.47.39 - ${url}\nGardez cette fenetre ouverte.`);
+  console.log(`Radical Link 0.47.40 - ${url}\nGardez cette fenetre ouverte.`);
   if(process.platform==='win32'&&process.argv.includes('--open')){const browser=spawn('explorer.exe',[url],{windowsHide:true,stdio:'ignore'});browser.on('error',()=>console.log('Ouvrez '+url+' dans votre navigateur.'));browser.unref();}
  });
  return server;
