@@ -33,7 +33,6 @@ body>.calculator-tooltip a{color:hsl(213 36% 74% / 1)}
 #root .shell .pc-matchup-summary label{display:flex;align-items:center;gap:7px;margin-left:auto;font-size:13px}
 #root .shell .readiness-pc-grid{grid-template-columns:repeat(auto-fill,minmax(285px,1fr))}
 #root .shell .readiness-pc-candidate{align-items:flex-start;gap:12px;min-width:0;padding:15px}
-#root .shell .readiness-pc-candidate>span:not(.portrait){min-width:0;flex:1}
 #root .shell .readiness-pc-candidate :is(strong,small){color:hsl(213 36% 81% / 1)}
 #root .shell .readiness-pc-candidate strong{font-size:15px;color:#e9f4fc}
 #root .shell .readiness-pc-candidate .portrait,#root .shell .readiness-pc-candidate .portrait img{width:58px;height:58px}
@@ -273,3 +272,41 @@ body,#root .shell{background:#181d24}
 #root .shell .compat-build-control .compat-item-input{width:100%}
 #root .shell .compat-form-row{display:flex;align-items:center;gap:10px;font-size:13px;color:#a5bacb;margin:0 0 10px}
 #root .shell .compat-active-count{display:inline-flex;align-items:center;justify-content:center;margin-left:10px;padding:3px 8px;min-height:22px;border-radius:20px;background:#354c61;color:#dbedfa;border:1px solid #7698b6;font-size:12px;font-weight:650;line-height:1.2;font-variant-numeric:tabular-nums}
+/* Compact type rows: native-size badges and one multiplier per category. */
+#root .shell .calculator-type-profile{margin-top:11px}
+#root .shell .calculator-own-types{margin-bottom:10px}
+#root .shell .calculator-type-pill{min-height:20px;gap:0}
+#root .shell .calculator-type-pill>.calculator-type-art{width:100px;height:20px;background-size:500px 100px}
+#root .shell .calculator-type-matchups{display:flex;flex-direction:column;gap:9px;padding:12px}
+#root .shell .calculator-type-group{display:grid;grid-template-columns:125px minmax(0,1fr);align-items:start;gap:10px}
+#root .shell .calculator-type-group>strong{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;font-size:12px;line-height:20px;margin:0;font-weight:550}
+#root .shell .calculator-type-group>strong>small{display:inline;margin:0;font-size:12px;color:#a5bacb;font-weight:500;line-height:20px}
+#root .shell .calculator-type-group>div{gap:5px}
+#root .shell .calculator-type-matchups .calculator-type-pill>b{display:none}
+/* PC comparison cards: identity, speed and damage first; provenance last. */
+#root .shell .readiness-pc-grid{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;max-height:520px;align-items:stretch}
+#root .shell .readiness-pc-candidate{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:16px;border:1px solid #465362;border-radius:12px;background:#242d38}
+#root .shell .readiness-pc-candidate.is-favorable{padding:15px;border:2px solid #96c8ed;background:#293b4b;box-shadow:inset 0 3px #96c8ed}
+#root .shell .readiness-pc-candidate>.pc-candidate-header{display:flex;align-items:center;gap:12px;flex:none;width:100%}
+#root .shell .pc-candidate-header>.portrait,#root .shell .pc-candidate-header>.portrait img{width:70px;height:70px;flex-shrink:0}
+#root .shell .pc-candidate-identity{display:grid;gap:7px;min-width:0;flex:1}
+#root .shell .pc-candidate-identity>strong{font-size:18px;font-weight:650;line-height:1.25;color:#eff6fc}
+#root .shell .readiness-pc-candidate .pc-matchup-speed{display:inline-flex;align-items:center;gap:5px;font-size:12px;margin:0;color:#a8bccf;line-height:1.4}
+#root .shell .readiness-pc-candidate .pc-matchup-speed.has-speed{color:#b5d9f3}
+#root .shell .readiness-pc-candidate .pc-matchup-badge{align-self:flex-start;display:inline-flex;gap:5px;background:#3a566e;border:1px solid #7192ad;color:#e5f4ff;padding:4px 8px;font-size:12px;border-radius:6px;margin:0}
+#root .shell .readiness-pc-candidate>.pc-matchup-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;flex:none;width:100%;margin-top:0}
+#root .shell .pc-matchup-metric{display:flex;flex-direction:column;gap:6px;min-width:0;padding:12px 10px;background:#1c2631;border:1px solid #3c4d5e;border-radius:9px}
+#root .shell .pc-matchup-metric>small:first-child{color:#bacbda;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+#root .shell .pc-matchup-metric>b{color:#e5eff8;font-size:20px;font-weight:650;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.03em}
+#root .shell .pc-matchup-metric.dealt>b{color:#b4dfd1}
+#root .shell .pc-matchup-metric.received>b{color:#edc4b1}
+#root .shell .pc-matchup-metric>b>em{font-style:normal;font-size:13px;font-weight:500}
+#root .shell .pc-matchup-metric>small:last-child{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;color:#9eb3c5;line-height:1.4}
+#root .shell .readiness-pc-candidate>.pc-candidate-meta{display:grid;gap:3px;flex:none;margin-top:auto;padding-top:10px;border-top:1px solid #44576a}
+#root .shell .pc-candidate-meta>small{font-size:12px;color:#9dafc1;line-height:1.4}
+#root .shell .readiness-pc-candidate .pc-matchup-risk{display:block;padding:7px 9px;border-radius:7px;background:#6c333e35;border:1px solid #9c6570;color:#ffc3cc;margin:0;font-size:12px;line-height:1.4}
+#root .shell .readiness-pc-candidate .pc-matchup-protection,#root .shell .readiness-pc-candidate .pc-matchup-uncertain{margin:0;font-size:12px;line-height:1.5}
+@media(max-width:1300px){#root .shell .calculator-type-group{grid-template-columns:105px minmax(0,1fr)}#root .shell .calculator-type-group>strong{font-size:12px}}
+@media(max-width:700px){#root .shell .readiness-pc-grid{grid-template-columns:1fr}#root .shell .calculator-type-group{grid-template-columns:105px minmax(0,1fr)}}
+#root .shell .readiness-pc-candidate>.pc-matchup-badge-placeholder{display:block;flex:none;min-height:28px;height:28px}
+#root .shell .readiness-pc-candidate>.pc-matchup-badge{min-height:28px;box-sizing:border-box}

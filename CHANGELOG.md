@@ -1,3 +1,8 @@
+## 0.47.37 - 1er décembre 2026
+
+- Carte des types compactée en lignes, avec badges d’origine à taille native et multiplicateur affiché une seule fois par catégorie.
+- Cartes du PC : sprite, vitesse et dégâts infligés/reçus mis en avant ; niveau et provenance secondaires. Tri, critères et alertes de risque conservés.
+
 ## 0.47.36 - 1er décembre 2026
 
 - Fiches Pokémon alignées par lignes partagées sur PC, y compris les statistiques et les PV malgré des cartes de types de hauteurs différentes.
