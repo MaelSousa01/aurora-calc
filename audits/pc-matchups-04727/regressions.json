@@ -1,0 +1,210 @@
+{
+  "version": "0.47.27",
+  "unitTests": 909,
+  "browserChecks": 43,
+  "runs": [
+    {
+      "file": "audits/pc-matchups-04727/browser.json",
+      "checks": [
+        {
+          "name": "face-off-removed",
+          "passed": true
+        },
+        {
+          "name": "fluid-width",
+          "passed": true
+        },
+        {
+          "name": "terrain-spans-both-editors",
+          "passed": true
+        },
+        {
+          "name": "hp-full-independent-of-save",
+          "passed": true
+        },
+        {
+          "name": "stronger-faster-pc-highlighted",
+          "passed": true
+        },
+        {
+          "name": "electric-immunity-not-highlighted",
+          "passed": true
+        },
+        {
+          "name": "status-only-not-highlighted",
+          "passed": true
+        },
+        {
+          "name": "favorable-candidates-first",
+          "passed": true
+        },
+        {
+          "name": "opponent-selection-recalculates",
+          "passed": true
+        },
+        {
+          "name": "search-updates-advantage-count",
+          "passed": true
+        },
+        {
+          "name": "advantages-only-filter",
+          "passed": true
+        },
+        {
+          "name": "trick-room-recalculates",
+          "passed": true
+        },
+        {
+          "name": "swap-still-works",
+          "passed": true
+        },
+        {
+          "name": "desktop-1440-no-overflow",
+          "passed": true
+        },
+        {
+          "name": "no-runtime-exceptions",
+          "passed": true,
+          "detail": []
+        }
+      ],
+      "exceptions": [],
+      "syntheticOnly": true
+    },
+    {
+      "file": "audits/calculator-import-04719/browser.json",
+      "checks": [
+        {
+          "name": "refresh-control-at-top",
+          "passed": true
+        },
+        {
+          "name": "button-opens-existing-save-input",
+          "passed": true
+        },
+        {
+          "name": "remains-in-calculator-after-import",
+          "passed": true
+        },
+        {
+          "name": "duel-and-readiness-update-without-navigation",
+          "passed": true
+        },
+        {
+          "name": "readiness-updated-species",
+          "passed": true
+        },
+        {
+          "name": "progression-preserved",
+          "passed": true
+        },
+        {
+          "name": "same-file-can-be-imported-again",
+          "passed": true
+        },
+        {
+          "name": "invalid-file-keeps-current-data",
+          "passed": true
+        },
+        {
+          "name": "no-runtime-exceptions",
+          "passed": true,
+          "detail": []
+        }
+      ],
+      "syntheticOnly": true
+    },
+    {
+      "file": "audits/setup-04724/browser.json",
+      "checks": [
+        {
+          "name": "swords-dance-attack-plus-two",
+          "passed": true
+        },
+        {
+          "name": "displayed-attack-stat-doubled",
+          "passed": true
+        },
+        {
+          "name": "damage-updated",
+          "passed": true
+        },
+        {
+          "name": "dragon-dance-adds-attack-and-speed",
+          "passed": true
+        },
+        {
+          "name": "counter-decrease-removes-own-boost",
+          "passed": true
+        },
+        {
+          "name": "belly-drum-maximizes-attack",
+          "passed": true
+        },
+        {
+          "name": "current-hp-preserved",
+          "passed": true
+        },
+        {
+          "name": "belly-drum-zero-restores-other-placements",
+          "passed": true
+        },
+        {
+          "name": "counters-and-stats-survive-reload",
+          "passed": true
+        },
+        {
+          "name": "original-import-unchanged",
+          "passed": true
+        },
+        {
+          "name": "no-runtime-exceptions",
+          "passed": true,
+          "detail": []
+        }
+      ],
+      "syntheticOnly": true,
+      "exceptions": []
+    },
+    {
+      "file": "audits/wishiwashi-readiness-04722/browser.json",
+      "checks": [
+        {
+          "name": "readiness-school-while-duel-solo",
+          "passed": true
+        },
+        {
+          "name": "school-form-available",
+          "passed": true
+        },
+        {
+          "name": "school-stats-applied",
+          "passed": true
+        },
+        {
+          "name": "imported-save-unchanged",
+          "passed": true
+        },
+        {
+          "name": "calculator-form-persists",
+          "passed": true
+        },
+        {
+          "name": "return-to-solo",
+          "passed": true
+        },
+        {
+          "name": "readiness-stays-school-after-duel-return-to-solo",
+          "passed": true
+        },
+        {
+          "name": "no-runtime-exceptions",
+          "passed": true,
+          "detail": []
+        }
+      ],
+      "syntheticOnly": true,
+      "exceptions": []
+    }
+  ]
+}

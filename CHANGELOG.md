@@ -1,3 +1,9 @@
+## 0.47.27 — 1er décembre 2026
+
+- Palette Marine & glacier approuvée ; calculateur en largeur fluide, deux fiches larges et terrain horizontal. Face-à-face supprimé, avantage de vitesse conservé sur une ligne.
+- PC Battle Readiness : mise en avant des Pokémon ayant l’avantage de vitesse et un minimum de dégâts infligés supérieur au maximum reçu, en pourcentage des PV, sur les jets normaux et à priorité égale.
+- Comparaison contre l’adversaire sélectionné, filtre des avantages, alertes K.-O./critique/priorité et prise en compte des PP connus, immunités et protections à 1 PV. Aucun score heuristique ni probabilité ajoutés.
+
 ## 0.47.26 — 1er décembre 2026
 
 - Calculateur et Battle Readiness : initialisation systématique à 100 % de PV, indépendamment des PV de la sauvegarde. Réimport et nouveaux matchups utilisent les PV maximaux ; ajustements manuels possibles et identifiés séparément.
