@@ -57,3 +57,30 @@ body>.calculator-tooltip a{color:#8edfea}
 
 #root .shell .readiness-pc-heading>button{color:#8edfea}
 #root .shell .readiness-pc-candidate .pc-matchup-speed{font-size:12px;color:#9cb3c9;margin-top:8px}
+
+/* Shared toolbar and explicit camp containers: do not grid the native details box. */
+#root .shell .compat-field{display:block}
+#root .shell .compat-field-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:20px}
+#root .shell .compat-field-caption{display:flex;align-items:center;justify-self:start;gap:15px;min-width:0}
+#root .shell .compat-field-caption h2{margin:0;font-size:14px;white-space:nowrap}
+#root .shell .compat-field-caption button{margin:0;padding:8px 11px;background:#163b50;border:1px solid #2b415a;border-radius:8px;color:#c4dfeb;font-size:12px;white-space:nowrap}
+#root .shell .compat-field-toolbar .compat-weather{display:flex;align-items:center;justify-content:center;justify-self:center;gap:18px;margin:0;flex-wrap:nowrap}
+#root .shell .compat-field-toolbar .compat-weather label{display:grid;justify-items:center;align-items:center;gap:6px;margin:0;text-align:center;font-size:13px}
+#root .shell .compat-field-toolbar .compat-weather select{width:160px;min-width:160px;max-width:160px;flex:none;margin:0}
+#root .shell .compat-field-toolbar>.compat-field-toggles{display:flex;justify-content:flex-end;justify-self:end;align-items:center;gap:8px;margin:0;flex-wrap:wrap}
+#root .shell .compat-field-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+#root .shell .compat-field-details>details{margin:0;min-width:0}
+#root .shell .compat-field-details>details[open]{display:block;grid-column:1/-1;grid-row:auto}
+#root .shell .compat-field-details>details>summary{margin:0 auto;width:fit-content}
+#root .shell .compat-camp-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:20px;margin-top:16px;width:100%;min-width:0}
+#root .shell .compat-camp-columns>.compat-side{width:100%;min-width:0;margin:0;padding:16px;border:1px solid #2b415a;border-radius:12px}
+#root .shell .compat-camp-columns .compat-side h3{text-align:left;font-size:13px;margin:0 0 14px}
+#root .shell .compat-camp-columns .compat-side>div{max-width:none;width:100%;margin-left:0;margin-right:0}
+#root .shell .compat-camp-columns .compat-side>div>.compat-toggle,#root .shell .compat-camp-columns .compat-side>div>label{grid-column:auto;min-width:0}
+#root .shell .compat-hazards .compat-camp-columns .compat-side>div:not(.compat-entry-hazards){display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#root .shell .compat-hazards .compat-camp-columns .compat-entry-hazards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px!important;align-items:end;max-width:none;padding:12px!important}
+#root .shell .compat-camp-columns .compat-entry-hazards>.compat-toggle{height:36px;align-self:end}
+#root .shell .compat-extra .compat-camp-columns .compat-side>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#root .shell .compat-global-effects{display:flex;justify-content:center;gap:10px;margin-top:14px}
+@media(max-width:1050px){#root .shell .compat-field-toolbar{grid-template-columns:1fr auto;gap:16px}#root .shell .compat-field-toolbar .compat-weather{grid-column:1/-1;grid-row:2}#root .shell .compat-field-toolbar>.compat-field-toggles{grid-column:2;grid-row:1}#root .shell .compat-hazards .compat-camp-columns .compat-entry-hazards{grid-template-columns:repeat(2,minmax(0,1fr))}#root .shell .compat-hazards .compat-camp-columns .compat-side>div:not(.compat-entry-hazards){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){#root .shell .compat-camp-columns{grid-template-columns:1fr}#root .shell .compat-field-caption{flex-wrap:wrap}#root .shell .compat-field-toolbar .compat-weather select{width:130px;min-width:130px;max-width:130px}}

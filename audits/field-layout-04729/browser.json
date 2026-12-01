@@ -1,0 +1,146 @@
+{
+  "checks": [
+    {
+      "name": "1440-weather-centered",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "1440-labels-centered",
+      "passed": true,
+      "detail": [
+        0.0078125,
+        0
+      ]
+    },
+    {
+      "name": "1440-hazards-side-by-side",
+      "passed": true,
+      "detail": [
+        {
+          "x": 49,
+          "y": 971.890625,
+          "w": 658,
+          "h": 194.5,
+          "c": 378
+        },
+        {
+          "x": 727,
+          "y": 971.890625,
+          "w": 658,
+          "h": 194.5,
+          "c": 1056
+        }
+      ]
+    },
+    {
+      "name": "1440-other-effects-side-by-side",
+      "passed": true
+    },
+    {
+      "name": "1440-no-horizontal-overflow",
+      "passed": true
+    },
+    {
+      "name": "1920-weather-centered",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "1920-labels-centered",
+      "passed": true,
+      "detail": [
+        0.0078125,
+        0
+      ]
+    },
+    {
+      "name": "1920-hazards-side-by-side",
+      "passed": true,
+      "detail": [
+        {
+          "x": 49,
+          "y": 977.890625,
+          "w": 898,
+          "h": 194.5,
+          "c": 498
+        },
+        {
+          "x": 967,
+          "y": 977.890625,
+          "w": 898,
+          "h": 194.5,
+          "c": 1416
+        }
+      ]
+    },
+    {
+      "name": "1920-other-effects-side-by-side",
+      "passed": true
+    },
+    {
+      "name": "1920-no-horizontal-overflow",
+      "passed": true
+    },
+    {
+      "name": "3200-weather-centered",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "3200-labels-centered",
+      "passed": true,
+      "detail": [
+        0.0078125,
+        0
+      ]
+    },
+    {
+      "name": "3200-hazards-side-by-side",
+      "passed": true,
+      "detail": [
+        {
+          "x": 49,
+          "y": 259.890625,
+          "w": 1538,
+          "h": 194.5,
+          "c": 818
+        },
+        {
+          "x": 1607,
+          "y": 259.890625,
+          "w": 1538,
+          "h": 194.5,
+          "c": 2376
+        }
+      ]
+    },
+    {
+      "name": "3200-other-effects-side-by-side",
+      "passed": true
+    },
+    {
+      "name": "3200-no-horizontal-overflow",
+      "passed": true
+    },
+    {
+      "name": "camp-settings-preserved-when-changing-enemy",
+      "passed": true
+    },
+    {
+      "name": "web-only-on-your-side",
+      "passed": true
+    },
+    {
+      "name": "weather-and-terrain-retained",
+      "passed": true
+    },
+    {
+      "name": "no-runtime-exceptions",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "exceptions": [],
+  "syntheticOnly": true
+}

@@ -1,3 +1,8 @@
+## 0.47.29 — 1er décembre 2026
+
+- Météo et Terrain centrés dans le bandeau partagé, avec libellés centrés au-dessus des listes.
+- Pièges, écrans et autres effets : conteneurs explicites côte à côte, votre camp à gauche et le camp adverse à droite. Correction de la disposition native des blocs details.
+
 ## 0.47.28 — 1er décembre 2026
 
 - Fond général presque noir pour renforcer le contraste avec les panneaux bleu marine.
