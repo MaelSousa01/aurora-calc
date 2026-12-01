@@ -1,0 +1,51 @@
+{
+  "checks": [
+    {
+      "name": "swords-dance-attack-plus-two",
+      "passed": true
+    },
+    {
+      "name": "displayed-attack-stat-doubled",
+      "passed": true
+    },
+    {
+      "name": "damage-updated",
+      "passed": true
+    },
+    {
+      "name": "dragon-dance-adds-attack-and-speed",
+      "passed": true
+    },
+    {
+      "name": "counter-decrease-removes-own-boost",
+      "passed": true
+    },
+    {
+      "name": "belly-drum-maximizes-attack",
+      "passed": true
+    },
+    {
+      "name": "current-hp-preserved",
+      "passed": true
+    },
+    {
+      "name": "belly-drum-zero-restores-other-placements",
+      "passed": true
+    },
+    {
+      "name": "counters-and-stats-survive-reload",
+      "passed": true
+    },
+    {
+      "name": "original-import-unchanged",
+      "passed": true
+    },
+    {
+      "name": "no-runtime-exceptions",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "syntheticOnly": true,
+  "exceptions": []
+}

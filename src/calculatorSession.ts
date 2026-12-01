@@ -1,3 +1,4 @@
+import {validateSetup} from './calculatorSetup';
 import {initialReadinessTeam,normalizeReadinessTeam} from './readinessTeam';
 import type {Mon,Player} from './model';
 import {asBoss,buildPokemon,fieldFor,type Boss} from './engine';
@@ -29,7 +30,7 @@ export function calculatorInitialField(boss:Boss,enemy:Mon):DuelField {
 function slot(source:Mon,origin:CalculatorSlot['origin']):CalculatorSlot {validateCalculatorMon(source);return {conditions:{},origin,source:clone(source),overrides:{},value:fighter(source),conflicts:[]};}
 function effective(s:CalculatorSlot){return {...clone(s.source),...clone(s.overrides)};}
 function normalizeValue(value:Fighter,mon:Mon):Fighter {
- validateCalculatorMon(mon);if(!value||!Number.isFinite(value.hp)||!['','brn','par','psn','tox','slp','frz'].includes(value.status)||!value.boosts||typeof value.boosts!=='object'||Object.entries(value.boosts).some(([k,v])=>!['atk','def','spa','spd','spe','accuracy','evasion'].includes(k)||!Number.isInteger(v)||v< -6||v>6)||!Array.isArray(value.types)||value.types.length>2||value.types.some(t=>!types.includes(t))||!Number.isInteger(value.hits)||value.hits<0||value.hits>10||typeof value.crit!=='boolean')throw new Error('Conditions individuelles du calculateur invalides.');
+ validateSetup(value);validateCalculatorMon(mon);if(!value||!Number.isFinite(value.hp)||!['','brn','par','psn','tox','slp','frz'].includes(value.status)||!value.boosts||typeof value.boosts!=='object'||Object.entries(value.boosts).some(([k,v])=>!['atk','def','spa','spd','spe','accuracy','evasion'].includes(k)||!Number.isInteger(v)||v< -6||v>6)||!Array.isArray(value.types)||value.types.length>2||value.types.some(t=>!types.includes(t))||!Number.isInteger(value.hits)||value.hits<0||value.hits>10||typeof value.crit!=='boolean')throw new Error('Conditions individuelles du calculateur invalides.');
  for(const k of ['abilityOn','itemUsed','entryApplied'] as const)if(value[k]!==undefined&&typeof value[k]!=='boolean')throw new Error('Activation individuelle invalide.');
  if(value.toxicTurns!==undefined&&(!Number.isInteger(value.toxicTurns)||value.toxicTurns<1||value.toxicTurns>15))throw new Error('Compteur de poison invalide.');
  return {...clone(value),mon,hp:Math.max(0,Math.min(value.hp,buildPokemon(mon).maxHP()))};
@@ -97,7 +98,7 @@ if(p.opponentCleared!==undefined)next.opponentCleared=p.opponentCleared;return n
 }
 export function resetCalculatorSlot(s:CalculatorSession,side:'left'|'right',entryOnly=false):CalculatorSession{
  const key=side==='left'?s.leftKey:String(s.index);if(key===null)return s;const entries=side==='left'?s.allies:s.enemies,current=entries[key];if(!current)return s;
- const next=entryOnly?{...current,conditions:{},value:{...current.value,boosts:{},types:[],abilityOn:initialAbilityOn(current.value.mon.ability),entryApplied:false}}:slot(current.source,current.origin);
+ const next=entryOnly?{...current,conditions:{},value:{...current.value,boosts:{},setup:undefined,types:[],abilityOn:initialAbilityOn(current.value.mon.ability),entryApplied:false}}:slot(current.source,current.origin);
  return {...s,[side==='left'?'allies':'enemies']:{...entries,[key]:next}};
 }
 function validateField(f:DuelField){

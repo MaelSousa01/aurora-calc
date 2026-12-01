@@ -1,3 +1,8 @@
+## 0.47.24 — 1er décembre 2026
+
+- Compteurs d’utilisations à gauche des attaques de placement : Danse Lames, Danse Draco, Cognobidon, Machination, Plénitude, Gonflette, Papillodanse, Hâte, Mur de Fer, Rengorgement et Enroulement. Appliquent les boosts aux dégâts, statistiques et Vitesse ; Cognobidon maximise l’Attaque.
+- Compteurs propres à chaque Pokémon, conservés à la navigation et remis à zéro à la réinitialisation. Les PV restent ceux renseignés par le joueur : ces compteurs décrivent les placements déjà réalisés, sans simuler les tours ni les soins.
+
 ## 0.47.23 — 30 novembre 2026
 
 - Réglage visible du nombre de coups de Baston (2 à 5), avec rappel de sa mécanique Radical Red 4.1. Le nombre d’alliés vivants ne modifie pas cette attaque dans RR.

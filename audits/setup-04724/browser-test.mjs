@@ -1,0 +1,36 @@
+import fs from 'node:fs';import {resolve} from 'node:path';import {spawn} from 'node:child_process';import {createServer} from 'node:http';import {createHandler} from '../../serve-production.mjs';
+const mode=process.argv.includes('--baseline')?'before':'after',dir=resolve('.test-temp/calculator-state-browser'),reportDir=resolve('audits/setup-04724');fs.mkdirSync(dir,{recursive:true});fs.mkdirSync(reportDir,{recursive:true});
+const chrome=process.env.RR_BROWSER??['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe','C:/Program Files/Google/Chrome/Application/chrome.exe'].find(p=>fs.existsSync(p));if(!chrome)throw Error('Chrome/Edge absent. Set RR_BROWSER to an installed Chromium executable.');
+const server=createServer(createHandler(resolve(process.env.RR_BROWSER_DIST??'dist')));await new Promise(r=>server.listen(5188,'127.0.0.1',r));
+const browser=spawn(chrome,['--headless=new','--no-first-run','--no-default-browser-check','--disable-background-networking','--disable-sync','--remote-debugging-port=9337','--user-data-dir='+resolve(dir,'profile-'+mode),'about:blank'],{windowsHide:true,stdio:['ignore','ignore','pipe']});
+let browserStderr='';browser.stderr.on('data',b=>{browserStderr+=b.toString();});browser.on('error',e=>{browserStderr+=e.message;});
+let ws;const checks=[],consoleIssues=[],exceptions=[],resourceIssues=[];const delay=n=>new Promise(r=>setTimeout(r,n));const check=(name,ok,detail)=>{checks.push({name,passed:!!ok,...(detail===undefined?{}:{detail})});console.log((ok?'PASS ':'FAIL ')+name);};
+try{
+ let endpoint;for(let i=0;i<60;i++){try{endpoint=await(await fetch('http://127.0.0.1:9337/json/version')).json();break;}catch{await delay(200);}}if(!endpoint)throw Error('Browser CDP unavailable.');
+ ws=new WebSocket(endpoint.webSocketDebuggerUrl);await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j;});let seq=0;const pending=new Map;ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id){const p=pending.get(m.id);if(p){pending.delete(m.id);m.error?p.reject(Error(m.error.message)):p.resolve(m.result);}}else if(m.method==='Log.entryAdded'&&['warning','error'].includes(m.params.entry.level)){const e=m.params.entry;if(e.source==='network')resourceIssues.push({level:e.level,url:e.url,text:e.text});else consoleIssues.push({type:e.level,text:e.text,source:e.source});}else if(m.method==='Runtime.exceptionThrown')exceptions.push(m.params.exceptionDetails.text+' '+(m.params.exceptionDetails.exception?.description??''));else if(m.method==='Runtime.consoleAPICalled'&&['warning','error'].includes(m.params.type))consoleIssues.push({type:m.params.type,text:m.params.args.map(a=>a.value??a.description).join(' ')});};
+ const send=(method,params={},sessionId)=>new Promise((resolve,reject)=>{const id=++seq;pending.set(id,{resolve,reject});ws.send(JSON.stringify({id,method,params,...(sessionId?{sessionId}:{})}));});
+ const {targetId}=await send('Target.createTarget',{url:'http://127.0.0.1:5188'});const {sessionId}=await send('Target.attachToTarget',{targetId,flatten:true});const c=(method,params={})=>send(method,params,sessionId);await c('Runtime.enable');await c('Page.enable');await c('Log.enable');
+ const js=async(expression)=>{const r=await c('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description??r.exceptionDetails.text);return r.result.value;};
+ const wait=async(expression)=>{for(let i=0;i<80;i++){try{if(await js(expression))return;}catch{}await delay(150);}throw Error('Timeout: '+expression);};
+
+
+
+
+
+
+
+
+
+
+ const roster=JSON.parse(fs.readFileSync(dir+'/rosters.json','utf8')).before;roster.mons[0]={...roster.mons[0],species:'Charizard',speciesId:JSON.parse(fs.readFileSync('src/data/types.json','utf8')).spriteIds.Charizard,ability:'Blaze',level:50,moves:['Swords Dance','Dragon Dance','Belly Drum','Tackle'],moveIds:[14,349,187,33],movePP:[20,20,10,35],movePPMax:[20,20,10,35]};
+ await wait('!!document.querySelector(".sidebar")');await js('localStorage.clear();localStorage.setItem("radical-link-v1",'+JSON.stringify(JSON.stringify({version:1,rosters:{A:roster},deaths:{},pairs:[],journal:[]}))+')');await c('Page.reload');await wait('!!document.querySelector(".sidebar")');await js('Array.from(document.querySelectorAll("nav button")).find(b=>b.textContent.trim()==="Calculateur").click()');await wait('document.querySelectorAll(".calculator-setup-count").length>=3');
+ const choose=async(name,n)=>{await js('(()=>{const e=Array.from(document.querySelectorAll("select")).find(s=>s.getAttribute("aria-label")==='+JSON.stringify('Utilisations de '+name+' left')+');e.value='+JSON.stringify(String(n))+';e.dispatchEvent(new Event("change",{bubbles:true}));})()');await delay(200);};
+ const attack=()=>js('Array.from(document.querySelectorAll("select")).find(s=>s.getAttribute("aria-label")==="Boost atk left").value');
+ const speed=()=>js('Array.from(document.querySelectorAll("select")).find(s=>s.getAttribute("aria-label")==="Boost spe left").value');
+ const damage=()=>js('document.querySelector(".compat-damage-row small").textContent');const before=await damage();const baseAttack=await js('Number(Array.from(document.querySelectorAll(".compat-stat-tiles"))[0].children[1].querySelector("strong").textContent)');
+ await choose('Danse Lames',1);check('swords-dance-attack-plus-two',(await attack())==='2');check('displayed-attack-stat-doubled',await js('Number(Array.from(document.querySelectorAll(".compat-stat-tiles"))[0].children[1].querySelector("strong").textContent)')===baseAttack*2);check('damage-updated',(await damage())!==before);
+ await choose('Danse Draco',2);check('dragon-dance-adds-attack-and-speed',(await attack())==='4'&&(await speed())==='2');await choose('Danse Lames',0);check('counter-decrease-removes-own-boost',(await attack())==='2');
+ const hp=await js('Array.from(document.querySelectorAll("input")).find(e=>e.getAttribute("aria-label")==="PV left").value');await choose('Cognobidon',1);check('belly-drum-maximizes-attack',(await attack())==='6');check('current-hp-preserved',await js('Array.from(document.querySelectorAll("input")).find(e=>e.getAttribute("aria-label")==="PV left").value')===hp);await choose('Cognobidon',0);check('belly-drum-zero-restores-other-placements',(await attack())==='2');
+ await c('Page.reload');await wait('!!document.querySelector(".sidebar")');await js('Array.from(document.querySelectorAll("nav button")).find(b=>b.textContent.trim()==="Calculateur").click()');await wait('document.querySelectorAll(".calculator-setup-count").length>=3');check('counters-and-stats-survive-reload',(await attack())==='2'&&(await speed())==='2');
+ check('original-import-unchanged',await js('JSON.parse(localStorage.getItem("radical-link-v1")).rosters.A.mons[0].moves[0]==="Swords Dance"'));check('no-runtime-exceptions',exceptions.length===0,exceptions);fs.writeFileSync(reportDir+'/browser.json',JSON.stringify({checks,syntheticOnly:true,exceptions},null,2));if(checks.some(c=>!c.passed))process.exitCode=1;await send('Browser.close');
+}catch(e){fs.writeFileSync(reportDir+'/failure.json',JSON.stringify({error:e.stack,checks},null,2));throw e;}finally{ws?.close();browser.kill();await new Promise(r=>server.close(r));}
