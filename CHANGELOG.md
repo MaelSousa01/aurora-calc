@@ -1,3 +1,7 @@
+## 0.47.42 - 1er décembre 2026
+
+- Icônes d’objets : priorité aux sprites transparents pour les objets standards, à la place des images avec fond de palette opaque. Repli Radical Red conservé pour les objets spécifiques.
+
 ## 0.47.41 - 1er décembre 2026
 
 - Bandeau du combat remanié : portrait plus grand, dresseur et lieu hiérarchisés, variante du rival en badge, import secondaire.

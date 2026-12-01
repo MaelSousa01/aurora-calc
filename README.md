@@ -1,6 +1,6 @@
 # Radical Link — Radical Red 4.1
 
-Application web locale en français, React / TypeScript / Vite. Version **0.47.41**. Configuration : Radical Red 4.1, Default, Minimal Grinding, rencontres aléatoires Scaled ; talents et attaques non randomisés.
+Application web locale en français, React / TypeScript / Vite. Version **0.47.42**. Configuration : Radical Red 4.1, Default, Minimal Grinding, rencontres aléatoires Scaled ; talents et attaques non randomisés.
 
 Le [cahier des charges](CAHIER_DES_CHARGES.md) est l’unique référence pour les exigences, leur statut et le travail restant. Ce guide explique comment utiliser l’application. Les [anciennes notes](HISTORIQUE_AVANT_NETTOYAGE_0_30.md) sont archivées et ne décrivent pas l’état actuel.
 

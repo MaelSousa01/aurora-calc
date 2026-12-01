@@ -366,3 +366,4 @@ body,#root .shell{background:#181d24}
 #root .shell .calculator-combat-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;grid-column:1;grid-row:2;margin-left:81px;margin-top:1px}
 #root .shell .calculator-combat-meta>:is(.calc-starter-note,.calc-double-badge){display:inline-flex;flex-basis:auto;padding:3px 8px;border:1px solid #43586b;border-radius:6px;background:#263543;color:#afc8dc;font-size:12px;line-height:1.4}
 @media(max-width:850px){#root .shell .calculator-combat-picker{grid-template-columns:1fr}#root .shell .calculator-combat-picker>.calculator-save-refresh{grid-column:1;grid-row:3;justify-content:flex-start}#root .shell .calculator-combat-meta{margin-left:0}#root .shell .combat-picker-trigger .combat-picker-copy>strong{font-size:18px}}
+#root .shell .item-sprite,#root .shell .item-sprite img{background:transparent;border:0;box-shadow:none}

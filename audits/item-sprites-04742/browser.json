@@ -1,0 +1,45 @@
+{
+  "checks": [
+    {
+      "name": "sitrus-berry-uses-transparent-source",
+      "passed": true
+    },
+    {
+      "name": "sitrus-berry-background-is-transparent",
+      "passed": true,
+      "detail": {
+        "transparent": 633,
+        "corners": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "muscle-band-uses-transparent-source",
+      "passed": true
+    },
+    {
+      "name": "muscle-band-background-is-transparent",
+      "passed": true,
+      "detail": {
+        "transparent": 590,
+        "corners": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "no-runtime-exceptions",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "exceptions": [],
+  "syntheticOnly": true
+}
