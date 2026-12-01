@@ -1,69 +1,69 @@
-/* Approved Marine & glacier palette and wide calculator layout. */
-:root{--ui-bg:#05090f;--ui-surface:#13253b;--ui-raised:#1a304a;--ui-text:#e9f4fc;--ui-muted:#9cb3c9;--ui-accent:#66d0e3;--ui-gold:#88d9e8;color-scheme:dark}body,#root .shell{background:#05090f;color:#e9f4fc}#root .shell .sidebar{background:#13253b;border-color:#2b415a;box-shadow:none}#root .shell .brand>span:not(.brand-mark),#root .shell .brand .brand-light{color:#e9f4fc}#root .shell .brand small,#root .shell .sidebar-bottom .config{color:#9cb3c9}#root .shell .brand-mark{background:#163b50;color:#66d0e3;border-color:#2b415a}#root .shell .sidebar nav{background:#0e1e32;border-color:#2b415a}#root .shell .sidebar nav button{color:#9cb3c9}#root .shell .sidebar nav button.active{background:#163b50;color:#e9f4fc}#root .shell .sidebar nav button.active:after{background:#66d0e3}#root .shell :is(.header-import,.calculator-save-refresh button,.secondary,.readiness-team-tools button,.compat-field>button,.compat-toggle,.calculator-setup-count){background-color:#163b50;border-color:#2b415a;color:#e9f4fc}#root .shell :is(.calculator-combat-picker,.readiness-panel,.compat-damage,.compat-panel,.readiness-attacker-card,.readiness-pc-panel){background:#13253b;border-color:#2b415a}#root .shell :is(.combat-picker-trigger,.readiness-team-slot>button,.compat-damage-row,.compat-stat-tiles>div,.readiness-attack-row){background:#1a304a;border-color:#2b415a}#root .shell :is(input:not([type=checkbox]):not([type=range]),select,textarea){background-color:#0e1e32;color:#e9f4fc;border-color:#2b415a}#root .shell .readiness-panel>summary{border-color:#2b415a}#root .shell .readiness-heading-icon,#root .shell .readiness-summary-badge{background:#163b50;color:#66d0e3!important}#root .shell :is(h1,h2,h3,.breadcrumb b,.readiness-panel>summary>strong,.compat-damage-row .calculator-hint,.compat-panel h2,.compat-creature-info>strong,.compat-stat-tiles strong,.readiness-team-slot>button,.readiness-attacker-card h3,.readiness-target-info>strong,.compat-moves input){color:#e9f4fc}#root .shell :is(.breadcrumb,.local-status,.calculator-save-refresh small,.compat-source,.compat-sevii-hint,.compat-base,.compat-modifiers,.readiness-body p,.compat-creature-info>small,.compat-type-chart>small,.compat-type-chart-row>span,.compat-type-chart-row small,.compat-stat-tiles span,.compat-hp,.compat-damage-row small,.compat-weather label,.readiness-panel>summary>span,.compat-panel-title>button,.caught-toggle,.compat-ivs summary){color:#9cb3c9}#root .shell .compat-panel-title,#root .shell .compat-hp{border-color:#2b415a}#root .shell .compat-damage h2,#root .shell .compat-side h3,#root .shell .readiness-team-strip>strong{color:#66d0e3}#root .shell .compat-damage-bar{background:#08121c}#root .shell .compat-speed strong{color:#7ad6bb}#root .shell .compat-speed span,#root .shell .compat-speed small{color:#9cb3c9}#root .shell .compat-speed.opponent-first strong{color:#f18b81}#root .shell .compat-type-row select{background-color:#0e1e32}#root .shell .compat-nature{color:#9cb3c9}#root .shell .compat-hp input[type=range]{accent-color:#66d0e3}#root .shell .compat-type-chart{font-size:13px}#root .shell .compat-type-chart-row small{background:transparent}#root .shell .compat-toggle{font-size:13px}#root .shell .compat-panel-title>button,#root .shell .compat-hazards>summary,#root .shell .compat-extra>summary{background:#163b50;color:#e9f4fc;border:1px solid #2b415a;border-radius:8px}#root .shell .brand small{color:#9cb3c9}#root .shell .sidebar-bottom .config{background:transparent;color:#9cb3c9}#root .shell .compat-extra summary{color:#e9f4fc}#root .shell .compat-type-chart-row small{color:#9cb3c9}
+/* Approved Gris acier palette and wide calculator layout. */
+:root{--ui-bg:hsl(213 18% 10% / 1);--ui-surface:hsl(213 18% 15% / 1);--ui-raised:hsl(213 18% 20% / 1);--ui-text:#e9f4fc;--ui-muted:hsl(213 36% 70% / 1);--ui-accent:hsl(213 36% 65% / 1);--ui-gold:hsl(213 36% 72% / 1);color-scheme:dark}body,#root .shell{background:hsl(213 18% 10% / 1);color:#e9f4fc}#root .shell .sidebar{background:hsl(213 18% 15% / 1);border-color:hsl(213 18% 26% / 1);box-shadow:none}#root .shell .brand>span:not(.brand-mark),#root .shell .brand .brand-light{color:#e9f4fc}#root .shell .brand small,#root .shell .sidebar-bottom .config{color:hsl(213 36% 70% / 1)}#root .shell .brand-mark{background:hsl(213 18% 20% / 1);color:hsl(213 36% 65% / 1);border-color:hsl(213 18% 26% / 1)}#root .shell .sidebar nav{background:hsl(213 18% 13% / 1);border-color:hsl(213 18% 26% / 1)}#root .shell .sidebar nav button{color:hsl(213 36% 70% / 1)}#root .shell .sidebar nav button.active{background:hsl(213 18% 20% / 1);color:#e9f4fc}#root .shell .sidebar nav button.active:after{background:hsl(213 36% 65% / 1)}#root .shell :is(.header-import,.calculator-save-refresh button,.secondary,.readiness-team-tools button,.compat-field>button,.compat-toggle,.calculator-setup-count){background-color:hsl(213 18% 20% / 1);border-color:hsl(213 18% 26% / 1);color:#e9f4fc}#root .shell :is(.calculator-combat-picker,.readiness-panel,.compat-damage,.compat-panel,.readiness-attacker-card,.readiness-pc-panel){background:hsl(213 18% 15% / 1);border-color:hsl(213 18% 26% / 1)}#root .shell :is(.combat-picker-trigger,.readiness-team-slot>button,.compat-damage-row,.compat-stat-tiles>div,.readiness-attack-row){background:hsl(213 18% 20% / 1);border-color:hsl(213 18% 26% / 1)}#root .shell :is(input:not([type=checkbox]):not([type=range]),select,textarea){background-color:hsl(213 18% 13% / 1);color:#e9f4fc;border-color:hsl(213 18% 26% / 1)}#root .shell .readiness-panel>summary{border-color:hsl(213 18% 26% / 1)}#root .shell .readiness-heading-icon,#root .shell .readiness-summary-badge{background:hsl(213 18% 20% / 1);color:hsl(213 36% 65% / 1)!important}#root .shell :is(h1,h2,h3,.breadcrumb b,.readiness-panel>summary>strong,.compat-damage-row .calculator-hint,.compat-panel h2,.compat-creature-info>strong,.compat-stat-tiles strong,.readiness-team-slot>button,.readiness-attacker-card h3,.readiness-target-info>strong,.compat-moves input){color:#e9f4fc}#root .shell :is(.breadcrumb,.local-status,.calculator-save-refresh small,.compat-source,.compat-sevii-hint,.compat-base,.compat-modifiers,.readiness-body p,.compat-creature-info>small,.compat-type-chart>small,.compat-type-chart-row>span,.compat-type-chart-row small,.compat-stat-tiles span,.compat-hp,.compat-damage-row small,.compat-weather label,.readiness-panel>summary>span,.compat-panel-title>button,.caught-toggle,.compat-ivs summary){color:hsl(213 36% 70% / 1)}#root .shell .compat-panel-title,#root .shell .compat-hp{border-color:hsl(213 18% 26% / 1)}#root .shell .compat-damage h2,#root .shell .compat-side h3,#root .shell .readiness-team-strip>strong{color:hsl(213 36% 65% / 1)}#root .shell .compat-damage-bar{background:hsl(213 18% 14% / 1)}#root .shell .compat-speed strong{color:#7ad6bb}#root .shell .compat-speed span,#root .shell .compat-speed small{color:hsl(213 36% 70% / 1)}#root .shell .compat-speed.opponent-first strong{color:#f18b81}#root .shell .compat-type-row select{background-color:hsl(213 18% 13% / 1)}#root .shell .compat-nature{color:hsl(213 36% 70% / 1)}#root .shell .compat-hp input[type=range]{accent-color:hsl(213 36% 65% / 1)}#root .shell .compat-type-chart{font-size:13px}#root .shell .compat-type-chart-row small{background:transparent}#root .shell .compat-toggle{font-size:13px}#root .shell .compat-panel-title>button,#root .shell .compat-hazards>summary,#root .shell .compat-extra>summary{background:hsl(213 18% 20% / 1);color:#e9f4fc;border:1px solid hsl(213 18% 26% / 1);border-radius:8px}#root .shell .brand small{color:hsl(213 36% 70% / 1)}#root .shell .sidebar-bottom .config{background:transparent;color:hsl(213 36% 70% / 1)}#root .shell .compat-extra summary{color:#e9f4fc}#root .shell .compat-type-chart-row small{color:hsl(213 36% 70% / 1)}
 #root .shell.calc-active main,#root .shell .topbar{max-width:none;width:100%;padding-left:28px;padding-right:28px}#root .shell .duel-speed-line{display:block;background:transparent;border:0;padding:0;margin:0 0 15px}#root .shell .duel-speed-line .duel-identity{display:none!important}#root .shell .duel-speed-line .compat-speed{flex-direction:row;justify-content:center;min-height:36px;border:0;background:transparent;gap:15px;padding:3px}#root .shell .compat-panels{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;scroll-margin-top:96px}#root .shell .compat-field{grid-column:1/-1;grid-row:1;display:grid;grid-template-columns:auto minmax(340px,1fr) auto auto auto;align-items:center;gap:20px;padding:14px 20px}#root .shell .compat-field>h2{grid-column:1;grid-row:1}#root .shell .compat-field>.compat-weather{grid-column:2;grid-row:1;display:flex;align-items:center;gap:18px}#root .shell .compat-weather label{display:flex;align-items:center;gap:8px;min-width:0}#root .shell .compat-weather select{min-width:125px}#root .shell .compat-field>.compat-field-toggles{grid-column:3;grid-row:1;display:flex;flex-wrap:nowrap;gap:8px}#root .shell .compat-field>.compat-hazards{grid-column:4;grid-row:1;margin:0}#root .shell .compat-field>.compat-extra{grid-column:5;grid-row:1;margin:0}#root .shell .compat-field>button{grid-column:6;grid-row:1;margin:0;font-size:12px}#root .shell .compat-field details>summary{white-space:nowrap;cursor:pointer;font-size:13px}#root .shell .compat-field .compat-hazards[open],#root .shell .compat-field .compat-extra[open]{grid-column:1/-1;grid-row:auto}#root .shell .compat-panel:not(.compat-field){grid-row:2;min-width:0}#root .shell .compat-panel:first-child{grid-column:1}#root .shell .compat-panel:last-child{grid-column:2}#root .shell .compat-creature{justify-content:flex-start;gap:24px}#root .shell .compat-creature-info{flex:1;max-width:none}#root .shell .compat-type-chart-row{display:flex;align-items:baseline;gap:12px}#root .shell .compat-type-chart-row>span{width:125px;flex-shrink:0}#root .shell .compat-creature>.portrait,#root .shell .compat-creature>.portrait img{width:145px;height:145px}#root .shell .compat-panel:not(.compat-field){padding:20px 24px}#root .shell .compat-type-badge{font-size:12px}#root .shell .compat-stat-tiles strong{font-size:25px}#root .shell .compat-panels input,#root .shell .compat-panels select{font-size:15px}#root .shell .compat-damage-columns{gap:20px}#root .shell .compat-damage-row{grid-template-columns:minmax(210px,.7fr) 1fr}#root .shell .compat-source,#root .shell .compat-sevii-hint{margin:5px 0;font-size:12px!important}#root .shell .compat-creature{padding:10px 0} 
 #root .shell .duel-speed-line .compat-speed{display:flex;flex-direction:row;align-items:center;justify-content:center;min-height:36px;margin:0;padding:4px 12px;border:0;background:transparent;gap:14px}
 #root .shell .duel-speed-line .compat-speed strong{font-size:14px;color:#7ad6bb}
 #root .shell .duel-speed-line .compat-speed.opponent-first strong{color:#f18b81}
-#root .shell .duel-speed-line .compat-speed :is(span,small){font-size:12px;color:#9cb3c9;margin:0}
-#root .shell :is(.mon-card,.import-banner,.stat-card,.fight-row,.boss-detail-card,.readiness-pc-candidate,.readiness-target-card,.empty,.detail){background:#13253b;border-color:#2b415a;color:#e9f4fc}
-#root .shell :is(.mon-card:hover,.fight-row.expanded,.readiness-pc-candidate:hover,.readiness-target-card:enabled:hover){background:#1a304a;border-color:#4394ad}
+#root .shell .duel-speed-line .compat-speed :is(span,small){font-size:12px;color:hsl(213 36% 70% / 1);margin:0}
+#root .shell :is(.mon-card,.import-banner,.stat-card,.fight-row,.boss-detail-card,.readiness-pc-candidate,.readiness-target-card,.empty,.detail){background:hsl(213 18% 15% / 1);border-color:hsl(213 18% 26% / 1);color:#e9f4fc}
+#root .shell :is(.mon-card:hover,.fight-row.expanded,.readiness-pc-candidate:hover,.readiness-target-card:enabled:hover){background:hsl(213 18% 20% / 1);border-color:hsl(213 18% 47% / 1)}
 #root .shell :is(.mon-main h3,.mon-main p,.mon-details b,.fight-label h3,.import-copy h2,.section-heading h2,.stat-card strong){color:#e9f4fc}
-#root .shell :is(.mon-details span,.fight-label p,.import-copy p,.banner-tags,.stat-card small,.readiness-team-tools small,.compat-footer,.compat-footnote){color:#9cb3c9}
-#root .shell .primary{background:#1b4e65;border-color:#4394ad;color:#eefaff;box-shadow:none}
-#root .shell .search{background:#0e1e32;border-color:#2b415a;color:#9cb3c9}
-#root .shell .filters{border-color:#2b415a}
-#root .shell .filters button{color:#9cb3c9}
-#root .shell .filters button.chosen{color:#8edfea;border-color:#66d0e3}
-#root .shell .readiness-attacker-card .calculator-hint,#root .shell .readiness-direction{color:#a7d8e6!important}
-#root .shell .readiness-team-slot>button[aria-pressed=true]:enabled{background:#163b50;border-color:#66d0e3;color:#e9f4fc;box-shadow:inset 0 -2px #66d0e3}
-#root .shell .readiness-team-strip:last-child .readiness-team-slot>button[aria-pressed=true]:enabled{background:#253647;border-color:#a7cadc;color:#e9f4fc;box-shadow:inset 0 -2px #a7cadc}
-#root .shell .compat-entry-hazards{background:#0e1e32;border-color:#2b415a!important}
-#root .shell .compat-side{border-color:#2b415a}
+#root .shell :is(.mon-details span,.fight-label p,.import-copy p,.banner-tags,.stat-card small,.readiness-team-tools small,.compat-footer,.compat-footnote){color:hsl(213 36% 70% / 1)}
+#root .shell .primary{background:hsl(213 18% 25% / 1);border-color:hsl(213 18% 47% / 1);color:#eefaff;box-shadow:none}
+#root .shell .search{background:hsl(213 18% 13% / 1);border-color:hsl(213 18% 26% / 1);color:hsl(213 36% 70% / 1)}
+#root .shell .filters{border-color:hsl(213 18% 26% / 1)}
+#root .shell .filters button{color:hsl(213 36% 70% / 1)}
+#root .shell .filters button.chosen{color:hsl(213 36% 74% / 1);border-color:hsl(213 36% 65% / 1)}
+#root .shell .readiness-attacker-card .calculator-hint,#root .shell .readiness-direction{color:hsl(213 36% 78% / 1)!important}
+#root .shell .readiness-team-slot>button[aria-pressed=true]:enabled{background:hsl(213 18% 20% / 1);border-color:hsl(213 36% 65% / 1);color:#e9f4fc;box-shadow:inset 0 -2px hsl(213 36% 65% / 1)}
+#root .shell .readiness-team-strip:last-child .readiness-team-slot>button[aria-pressed=true]:enabled{background:hsl(213 18% 21% / 1);border-color:hsl(213 36% 76% / 1);color:#e9f4fc;box-shadow:inset 0 -2px hsl(213 36% 76% / 1)}
+#root .shell .compat-entry-hazards{background:hsl(213 18% 13% / 1);border-color:hsl(213 18% 26% / 1)!important}
+#root .shell .compat-side{border-color:hsl(213 18% 26% / 1)}
 #root .shell .compat-hazards[open]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 #root .shell .compat-hazards[open]>summary{grid-column:1/-1;width:fit-content}
 #root .shell .compat-field details>summary{padding:9px 12px}
-#root .shell .compat-hazards .compat-side{margin:0;padding:12px;border:1px solid #2b415a;border-radius:10px}
-#root .shell .readiness-slot-tools button{border-color:#2b415a;color:#9cb3c9}
-body>.calculator-tooltip{background:#13253b;border-color:#4394ad;color:#e9f4fc}
-body>.calculator-tooltip small{color:#9cb3c9}
-body>.calculator-tooltip a{color:#8edfea}
-#root .shell .pc-matchup-summary{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:15px 0;font-size:14px;color:#a8c9da}
+#root .shell .compat-hazards .compat-side{margin:0;padding:12px;border:1px solid hsl(213 18% 26% / 1);border-radius:10px}
+#root .shell .readiness-slot-tools button{border-color:hsl(213 18% 26% / 1);color:hsl(213 36% 70% / 1)}
+body>.calculator-tooltip{background:hsl(213 18% 15% / 1);border-color:hsl(213 18% 47% / 1);color:#e9f4fc}
+body>.calculator-tooltip small{color:hsl(213 36% 70% / 1)}
+body>.calculator-tooltip a{color:hsl(213 36% 74% / 1)}
+#root .shell .pc-matchup-summary{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:15px 0;font-size:14px;color:hsl(213 36% 76% / 1)}
 #root .shell .pc-matchup-summary strong{color:#e9f4fc}
-#root .shell .pc-matchup-summary small{font-size:12px;color:#9cb3c9}
+#root .shell .pc-matchup-summary small{font-size:12px;color:hsl(213 36% 70% / 1)}
 #root .shell .pc-matchup-summary label{display:flex;align-items:center;gap:7px;margin-left:auto;font-size:13px}
 #root .shell .readiness-pc-grid{grid-template-columns:repeat(auto-fill,minmax(285px,1fr))}
 #root .shell .readiness-pc-candidate{align-items:flex-start;gap:12px;min-width:0;padding:15px}
 #root .shell .readiness-pc-candidate>span:not(.portrait){min-width:0;flex:1}
-#root .shell .readiness-pc-candidate :is(strong,small){color:#bfd2e0}
+#root .shell .readiness-pc-candidate :is(strong,small){color:hsl(213 36% 81% / 1)}
 #root .shell .readiness-pc-candidate strong{font-size:15px;color:#e9f4fc}
 #root .shell .readiness-pc-candidate .portrait,#root .shell .readiness-pc-candidate .portrait img{width:58px;height:58px}
-#root .shell .readiness-pc-candidate.is-favorable{border:2px solid #66d0e3;background:#163747;padding:14px;box-shadow:0 0 0 1px #66d0e30c}
-#root .shell .readiness-pc-candidate .pc-matchup-badge{display:flex;align-items:center;gap:5px;width:fit-content;background:#205060;color:#b5eff6;border-radius:6px;padding:4px 7px;font-size:12px;margin:9px 0 7px}
-#root .shell .readiness-pc-candidate .pc-matchup-damage{font-size:12px;line-height:1.55;color:#a9c5d6}
+#root .shell .readiness-pc-candidate.is-favorable{border:2px solid hsl(213 36% 65% / 1);background:hsl(213 18% 18% / 1);padding:14px;box-shadow:0 0 0 1px hsl(213 36% 65% / 0.047058823529411764)}
+#root .shell .readiness-pc-candidate .pc-matchup-badge{display:flex;align-items:center;gap:5px;width:fit-content;background:hsl(213 18% 25% / 1);color:hsl(213 36% 84% / 1);border-radius:6px;padding:4px 7px;font-size:12px;margin:9px 0 7px}
+#root .shell .readiness-pc-candidate .pc-matchup-damage{font-size:12px;line-height:1.55;color:hsl(213 36% 75% / 1)}
 #root .shell .readiness-pc-candidate .pc-matchup-risk{display:block;color:#ffb5ad;font-size:12px;margin-top:8px}
-#root .shell .readiness-pc-candidate .pc-matchup-uncertain{font-size:12px;color:#a1b1c6;margin-top:8px}
+#root .shell .readiness-pc-candidate .pc-matchup-uncertain{font-size:12px;color:hsl(213 36% 70% / 1);margin-top:8px}
 @media(max-width:1250px){#root .shell .compat-field{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#root .shell .compat-field>*{grid-column:auto!important;grid-row:auto!important}#root .shell .compat-field .compat-hazards[open],#root .shell .compat-field .compat-extra[open]{grid-column:1/-1!important}#root .shell .compat-weather{flex-wrap:wrap}}
 @media(max-width:850px){#root .shell .compat-panels{grid-template-columns:1fr}#root .shell .compat-panel:not(.compat-field){grid-column:1;grid-row:auto}#root .shell .compat-hazards[open]{grid-template-columns:1fr}#root .shell.calc-active main{padding-left:14px;padding-right:14px}}
 
-#root .shell .primary:hover:not(:disabled){background:#245d74;border-color:#66d0e3}
-#root .shell :is(.secondary:hover:not(:disabled),.header-import:hover,.calculator-save-refresh button:hover,.combat-picker-trigger:hover,.readiness-team-tools button:hover){background:#1b4056;border-color:#66d0e3;color:#e9f4fc}
-#root .shell .upload-symbol{background:#163b50;border-color:#2b415a;color:#8edfea}
-#root .shell .mini-label,#root .shell .section-heading h2>span{color:#8edfea}
-#root .shell .import-banner:before,#root .shell .import-banner:after{border-color:#2b415a}
+#root .shell .primary:hover:not(:disabled){background:hsl(213 18% 30% / 1);border-color:hsl(213 36% 65% / 1)}
+#root .shell :is(.secondary:hover:not(:disabled),.header-import:hover,.calculator-save-refresh button:hover,.combat-picker-trigger:hover,.readiness-team-tools button:hover){background:hsl(213 18% 22% / 1);border-color:hsl(213 36% 65% / 1);color:#e9f4fc}
+#root .shell .upload-symbol{background:hsl(213 18% 20% / 1);border-color:hsl(213 18% 26% / 1);color:hsl(213 36% 74% / 1)}
+#root .shell .mini-label,#root .shell .section-heading h2>span{color:hsl(213 36% 74% / 1)}
+#root .shell .import-banner:before,#root .shell .import-banner:after{border-color:hsl(213 18% 26% / 1)}
 
 #root .shell .readiness-pc-panel{scroll-margin-top:96px}
 
 #root .shell .readiness-pc-candidate .pc-matchup-protection{color:#e5c785;font-size:12px;margin-top:8px}
 
-#root .shell .readiness-pc-heading>button{color:#8edfea}
-#root .shell .readiness-pc-candidate .pc-matchup-speed{font-size:12px;color:#9cb3c9;margin-top:8px}
+#root .shell .readiness-pc-heading>button{color:hsl(213 36% 74% / 1)}
+#root .shell .readiness-pc-candidate .pc-matchup-speed{font-size:12px;color:hsl(213 36% 70% / 1);margin-top:8px}
 
 /* Shared toolbar and explicit camp containers: do not grid the native details box. */
 #root .shell .compat-field{display:block}
 #root .shell .compat-field-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:20px}
 #root .shell .compat-field-caption{display:flex;align-items:center;justify-self:start;gap:15px;min-width:0}
 #root .shell .compat-field-caption h2{margin:0;font-size:14px;white-space:nowrap}
-#root .shell .compat-field-caption button{margin:0;padding:8px 11px;background:#163b50;border:1px solid #2b415a;border-radius:8px;color:#c4dfeb;font-size:12px;white-space:nowrap}
+#root .shell .compat-field-caption button{margin:0;padding:8px 11px;background:hsl(213 18% 20% / 1);border:1px solid hsl(213 18% 26% / 1);border-radius:8px;color:hsl(213 36% 85% / 1);font-size:12px;white-space:nowrap}
 #root .shell .compat-field-toolbar .compat-weather{display:flex;align-items:center;justify-content:center;justify-self:center;gap:18px;margin:0;flex-wrap:nowrap}
 #root .shell .compat-field-toolbar .compat-weather label{display:grid;justify-items:center;align-items:center;gap:6px;margin:0;text-align:center;font-size:13px}
 #root .shell .compat-field-toolbar .compat-weather select{width:160px;min-width:160px;max-width:160px;flex:none;margin:0}
@@ -73,7 +73,7 @@ body>.calculator-tooltip a{color:#8edfea}
 #root .shell .compat-field-details>details[open]{display:block;grid-column:1/-1;grid-row:auto}
 #root .shell .compat-field-details>details>summary{margin:0 auto;width:fit-content}
 #root .shell .compat-camp-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:20px;margin-top:16px;width:100%;min-width:0}
-#root .shell .compat-camp-columns>.compat-side{width:100%;min-width:0;margin:0;padding:16px;border:1px solid #2b415a;border-radius:12px}
+#root .shell .compat-camp-columns>.compat-side{width:100%;min-width:0;margin:0;padding:16px;border:1px solid hsl(213 18% 26% / 1);border-radius:12px}
 #root .shell .compat-camp-columns .compat-side h3{text-align:left;font-size:13px;margin:0 0 14px}
 #root .shell .compat-camp-columns .compat-side>div{max-width:none;width:100%;margin-left:0;margin-right:0}
 #root .shell .compat-camp-columns .compat-side>div>.compat-toggle,#root .shell .compat-camp-columns .compat-side>div>label{grid-column:auto;min-width:0}
@@ -85,37 +85,37 @@ body>.calculator-tooltip a{color:#8edfea}
 @media(max-width:1050px){#root .shell .compat-field-toolbar{grid-template-columns:1fr auto;gap:16px}#root .shell .compat-field-toolbar .compat-weather{grid-column:1/-1;grid-row:2}#root .shell .compat-field-toolbar>.compat-field-toggles{grid-column:2;grid-row:1}#root .shell .compat-hazards .compat-camp-columns .compat-entry-hazards{grid-template-columns:repeat(2,minmax(0,1fr))}#root .shell .compat-hazards .compat-camp-columns .compat-side>div:not(.compat-entry-hazards){grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){#root .shell .compat-camp-columns{grid-template-columns:1fr}#root .shell .compat-field-caption{flex-wrap:wrap}#root .shell .compat-field-toolbar .compat-weather select{width:130px;min-width:130px;max-width:130px}}
 /* Desktop polish: hierarchy, readable controls and distinct interactive states. */
-:root{--ui-line:#29435b;--ui-radius:14px}
-#root .shell *{scrollbar-color:#35516b #0a1623}
-#root .shell .sidebar{background:#0b1725;border-bottom:1px solid #263d52;box-shadow:0 6px 24px #0003}
-#root .shell .sidebar nav button.active{background:#193e51;box-shadow:inset 0 0 0 1px #66d0e330}
+:root{--ui-line:hsl(213 18% 26% / 1);--ui-radius:14px}
+#root .shell *{scrollbar-color:hsl(213 18% 31% / 1) hsl(213 18% 15% / 1)}
+#root .shell .sidebar{background:hsl(213 18% 16% / 1);border-bottom:1px solid hsl(213 18% 24% / 1);box-shadow:0 6px 24px #0003}
+#root .shell .sidebar nav button.active{background:hsl(213 18% 21% / 1);box-shadow:inset 0 0 0 1px hsl(213 36% 65% / 0.18823529411764706)}
 #root .shell :is(.calculator-combat-picker,.readiness-panel,.compat-damage,.compat-panel,.readiness-pc-panel){border-radius:var(--ui-radius);box-shadow:0 8px 26px #0000001c}
-#root .shell .calculator-combat-picker{padding:18px 22px;background:#0e1e30;border-color:#263e55}
-#root .shell .combat-picker-trigger{min-height:64px;border-radius:10px;background:#172d44;font-size:16px}
-#root .shell :is(.header-import,.calculator-save-refresh button,.readiness-team-tools>button,.primary){min-height:40px;border-radius:9px;padding:10px 15px;font-size:14px;font-weight:600;background:#20566c;border:1px solid #43869b;color:#effcff;box-shadow:0 2px 6px #0002}
-#root .shell :is(.header-import,.calculator-save-refresh button,.readiness-team-tools>button,.primary):hover:not(:disabled){background:#286a80;border-color:#80dae9}
-#root .shell :is(input:not([type=checkbox]):not([type=range]),select,textarea){min-height:40px;border-radius:8px;border-color:#304b63;box-shadow:inset 0 1px 2px #0002}
-#root .shell :is(input,select,textarea):hover:not(:disabled){border-color:#50758e}
-#root .shell :is(input[type=checkbox],input[type=range]){accent-color:#66d0e3}
+#root .shell .calculator-combat-picker{padding:18px 22px;background:hsl(213 18% 12% / 1);border-color:hsl(213 18% 24% / 1)}
+#root .shell .combat-picker-trigger{min-height:64px;border-radius:10px;background:hsl(213 18% 18% / 1);font-size:16px}
+#root .shell :is(.header-import,.calculator-save-refresh button,.readiness-team-tools>button,.primary){min-height:40px;border-radius:9px;padding:10px 15px;font-size:14px;font-weight:600;background:hsl(213 18% 27% / 1);border:1px solid hsl(213 18% 44% / 1);color:#effcff;box-shadow:0 2px 6px #0002}
+#root .shell :is(.header-import,.calculator-save-refresh button,.readiness-team-tools>button,.primary):hover:not(:disabled){background:hsl(213 18% 33% / 1);border-color:hsl(213 36% 71% / 1)}
+#root .shell :is(input:not([type=checkbox]):not([type=range]),select,textarea){min-height:40px;border-radius:8px;border-color:hsl(213 18% 29% / 1);box-shadow:inset 0 1px 2px #0002}
+#root .shell :is(input,select,textarea):hover:not(:disabled){border-color:hsl(213 18% 44% / 1)}
+#root .shell :is(input[type=checkbox],input[type=range]){accent-color:hsl(213 36% 65% / 1)}
 #root .shell :is(button,summary){-webkit-tap-highlight-color:transparent}
-#root .shell :is(button,input,select,summary):focus-visible{outline:2px solid #88e0ed;outline-offset:3px;box-shadow:0 0 0 4px #66d0e31a}
+#root .shell :is(button,input,select,summary):focus-visible{outline:2px solid hsl(213 36% 73% / 1);outline-offset:3px;box-shadow:0 0 0 4px hsl(213 36% 65% / 0.10196078431372549)}
 #root .shell .compat-panel-title{padding-bottom:14px;margin-bottom:16px;gap:12px;align-items:center}
 #root .shell .compat-panel-title h2{font-size:16px;font-weight:650;letter-spacing:.01em}
-#root .shell .compat-panel-title>button{margin-left:auto;background:transparent;border-color:#3a5268;color:#b5c9d9;padding:7px 12px;border-radius:8px;font-size:13px}
+#root .shell .compat-panel-title>button{margin-left:auto;background:transparent;border-color:hsl(213 18% 32% / 1);color:hsl(213 36% 78% / 1);padding:7px 12px;border-radius:8px;font-size:13px}
 #root .shell .compat-panel-title>button:hover{background:#612d352e;border-color:#bd7780;color:#ffbdc4}
 #root .shell .compat-slot-controls{display:flex;flex-wrap:wrap;gap:8px;margin:9px 0 14px}
 #root .shell .compat-slot-controls>p{flex-basis:100%;margin:0 0 5px;padding:10px 12px;border-left:3px solid #e1be6a;background:#b7973d10;line-height:1.55}
-#root .shell .compat-slot-controls>button{display:inline-flex;align-items:center;min-height:32px;padding:6px 10px;border:1px solid #35516b;border-radius:7px;background:#0f2032;color:#bcd3e2;font-size:12px}
-#root .shell .compat-slot-controls>button:hover{border-color:#65bbc9;background:#173448;color:#ecfaff}
+#root .shell .compat-slot-controls>button{display:inline-flex;align-items:center;min-height:32px;padding:6px 10px;border:1px solid hsl(213 18% 31% / 1);border-radius:7px;background:hsl(213 18% 13% / 1);color:hsl(213 36% 81% / 1);font-size:12px}
+#root .shell .compat-slot-controls>button:hover{border-color:hsl(213 36% 59% / 1);background:hsl(213 18% 19% / 1);color:#ecfaff}
 #root .shell .compat-sevii-hint{line-height:1.5;max-width:70ch}
-#root .shell .compat-creature{gap:26px;margin:6px 0 18px;padding:14px 0 20px;border-bottom:1px solid #29435b}
-#root .shell .compat-creature>.portrait{background:radial-gradient(ellipse,#66d0e312,transparent 70%);flex-shrink:0}
+#root .shell .compat-creature{gap:26px;margin:6px 0 18px;padding:14px 0 20px;border-bottom:1px solid hsl(213 18% 26% / 1)}
+#root .shell .compat-creature>.portrait{background:radial-gradient(ellipse,hsl(213 36% 65% / 0.07058823529411765),transparent 70%);flex-shrink:0}
 #root .shell .compat-creature-info>strong{font-size:26px;font-weight:650;letter-spacing:-.02em}
 #root .shell .compat-creature-info>small{font-size:14px;margin:5px 0 12px}
 #root .shell .compat-identity-row{grid-template-columns:minmax(0,1.3fr) 90px minmax(0,1fr);gap:10px}
 #root .shell :is(.compat-build-row,.compat-type-row){gap:10px;margin-top:12px}
 #root .shell .compat-stat-tiles{gap:8px;margin-top:18px}
-#root .shell .compat-stat-tiles>div{border:1px solid #2a435a;border-radius:10px;background:#0d1d2e;padding:12px 8px}
+#root .shell .compat-stat-tiles>div{border:1px solid hsl(213 18% 26% / 1);border-radius:10px;background:hsl(213 18% 12% / 1);padding:12px 8px}
 #root .shell .compat-stat-tiles span{font-size:12px;letter-spacing:.04em}
 #root .shell .compat-stat-tiles strong{font-variant-numeric:tabular-nums;font-size:26px;font-weight:650;margin:6px 0}
 #root .shell .compat-stat-tiles select{min-height:30px;font-size:13px;padding:4px 8px}
@@ -125,82 +125,100 @@ body>.calculator-tooltip a{color:#8edfea}
 #root .shell .compat-moves input{min-height:42px;padding-left:13px}
 #root .shell .compat-damage{padding:18px 20px}
 #root .shell .compat-damage h2{font-size:15px;font-weight:650;margin-bottom:14px}
-#root .shell .compat-damage-row{min-height:76px;padding:14px 16px;border-radius:10px;border-color:#304b63;background:#152b40}
+#root .shell .compat-damage-row{min-height:76px;padding:14px 16px;border-radius:10px;border-color:hsl(213 18% 29% / 1);background:hsl(213 18% 17% / 1)}
 #root .shell .compat-damage-row+.compat-damage-row{margin-top:9px}
 #root .shell .compat-damage-row .calculator-hint{font-size:16px;font-weight:600}
 #root .shell .compat-damage-row small{font-size:13px;line-height:1.5;font-variant-numeric:tabular-nums}
 #root .shell .compat-damage-bar{height:10px;border-radius:6px}
 #root .shell .duel-speed-line{margin:4px 0 16px}
-#root .shell .duel-speed-line .compat-speed{border:1px solid #28465a;background:#0e2130;border-radius:9px;min-height:42px;width:fit-content;margin:0 auto;padding:9px 20px}
-#root .shell .compat-field{background:#0e1f31;padding:20px 22px;border-color:#2d485e}
+#root .shell .duel-speed-line .compat-speed{border:1px solid hsl(213 18% 25% / 1);background:hsl(213 18% 12% / 1);border-radius:9px;min-height:42px;width:fit-content;margin:0 auto;padding:9px 20px}
+#root .shell .compat-field{background:hsl(213 18% 12% / 1);padding:20px 22px;border-color:hsl(213 18% 27% / 1)}
 #root .shell .compat-field-caption{flex-direction:column;align-items:flex-start;gap:9px}
 #root .shell .compat-field-caption h2{font-size:15px}
-#root .shell .compat-field-caption button{display:inline-flex;align-items:center;gap:7px;background:transparent;color:#9ebccd;border-color:transparent;padding:5px 0;font-size:12px}
-#root .shell .compat-field-caption button:hover{color:#d8f6ff}
-#root .shell .compat-toggle{position:relative;min-height:36px;border-radius:8px;border:1px solid #38536a;background:#152d42;color:#bcd0df;font-size:13px;padding:8px 12px;line-height:1.3}
-#root .shell .compat-toggle:hover:not(:disabled){background:#20445a;border-color:#70b9ce;color:#f1fcff}
-#root .shell .compat-toggle.is-on{background:#226479;border-color:#82dfed;color:#f4fdff;box-shadow:inset 0 -2px #9ce8f0;font-weight:650}
-#root .shell .compat-field-details>details>summary{padding:10px 18px;background:#152d42;border:1px solid #36556d;border-radius:9px;font-size:14px;color:#bed5e3;transition:background .16s,border-color .16s}
-#root .shell .compat-field-details>details>summary:hover{background:#20445a;border-color:#70b9ce;color:#f1fcff}
-#root .shell .compat-field-details>details[open]>summary{background:#1b4054;color:#c4f1f8;border-color:#4b91a5}
-#root .shell .compat-camp-columns>.compat-side{background:#10263a;border-color:#304f67;padding:18px}
-#root .shell .compat-camp-columns .compat-side h3{font-size:13px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid #2a435a;padding-bottom:12px}
-#root .shell .compat-hazards .compat-camp-columns .compat-entry-hazards{background:#0b1c2d;border-color:#29465e!important;border-radius:10px;margin-bottom:12px}
-#root .shell .compat-entry-hazards label{font-size:12px;color:#a8c1d3;gap:7px}
+#root .shell .compat-field-caption button{display:inline-flex;align-items:center;gap:7px;background:transparent;color:hsl(213 36% 71% / 1);border-color:transparent;padding:5px 0;font-size:12px}
+#root .shell .compat-field-caption button:hover{color:hsl(213 36% 92% / 1)}
+#root .shell .compat-toggle{position:relative;min-height:36px;border-radius:8px;border:1px solid hsl(213 18% 32% / 1);background:hsl(213 18% 17% / 1);color:hsl(213 36% 81% / 1);font-size:13px;padding:8px 12px;line-height:1.3}
+#root .shell .compat-toggle:hover:not(:disabled){background:hsl(213 18% 24% / 1);border-color:hsl(213 36% 62% / 1);color:#f1fcff}
+#root .shell .compat-toggle.is-on{background:hsl(213 18% 30% / 1);border-color:hsl(213 36% 72% / 1);color:#f4fdff;box-shadow:inset 0 -2px hsl(213 36% 78% / 1);font-weight:650}
+#root .shell .compat-field-details>details>summary{padding:10px 18px;background:hsl(213 18% 17% / 1);border:1px solid hsl(213 18% 32% / 1);border-radius:9px;font-size:14px;color:hsl(213 36% 82% / 1);transition:background .16s,border-color .16s}
+#root .shell .compat-field-details>details>summary:hover{background:hsl(213 18% 24% / 1);border-color:hsl(213 36% 62% / 1);color:#f1fcff}
+#root .shell .compat-field-details>details[open]>summary{background:hsl(213 18% 22% / 1);color:hsl(213 36% 87% / 1);border-color:hsl(213 18% 47% / 1)}
+#root .shell .compat-camp-columns>.compat-side{background:hsl(213 18% 15% / 1);border-color:hsl(213 18% 30% / 1);padding:18px}
+#root .shell .compat-camp-columns .compat-side h3{font-size:13px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid hsl(213 18% 26% / 1);padding-bottom:12px}
+#root .shell .compat-hazards .compat-camp-columns .compat-entry-hazards{background:hsl(213 18% 11% / 1);border-color:hsl(213 18% 26% / 1)!important;border-radius:10px;margin-bottom:12px}
+#root .shell .compat-entry-hazards label{font-size:12px;color:hsl(213 36% 74% / 1);gap:7px}
 #root .shell .readiness-panel>summary{padding:19px 22px;gap:12px}
-#root .shell .readiness-panel[open]>summary{background:#152c41;border-bottom:1px solid #2c475e;border-radius:14px 14px 0 0}
+#root .shell .readiness-panel[open]>summary{background:hsl(213 18% 17% / 1);border-bottom:1px solid hsl(213 18% 27% / 1);border-radius:14px 14px 0 0}
 #root .shell .readiness-body{padding:4px 22px 22px}
-#root .shell .readiness-body>p:first-child{max-width:110ch;color:#9eb5c9;font-size:13px}
+#root .shell .readiness-body>p:first-child{max-width:110ch;color:hsl(213 36% 70% / 1);font-size:13px}
 #root .shell .readiness-team-tools{margin:18px 0}
 #root .shell .readiness-team-selectors{gap:24px;margin:20px 0 24px}
-#root .shell .readiness-team-strip{padding:15px;background:#0c1c2d;border:1px solid #294359;border-radius:12px}
+#root .shell .readiness-team-strip{padding:15px;background:hsl(213 18% 11% / 1);border:1px solid hsl(213 18% 25% / 1);border-radius:12px}
 #root .shell .readiness-team-strip>strong{font-size:14px;margin-bottom:12px}
 #root .shell .readiness-team-strip>div{gap:8px}
-#root .shell .readiness-team-slot>button{min-height:108px;padding:8px 4px;border-radius:9px;background:#172b40}
+#root .shell .readiness-team-slot>button{min-height:108px;padding:8px 4px;border-radius:9px;background:hsl(213 18% 17% / 1)}
 #root .shell .readiness-team-slot>button>span:not(.portrait){font-size:13px;font-weight:500;line-height:1.35}
 #root .shell .readiness-team-slot .portrait,#root .shell .readiness-team-slot .portrait img{width:60px;height:60px}
-#root .shell .readiness-team-slot>button:hover:enabled{background:#1d3b51;border-color:#6dbacc}
-#root .shell .readiness-team-slot>button[aria-pressed=true]:enabled{background:#1a4557;border-color:#80e0ed;box-shadow:inset 0 -3px #80e0ed}
-#root .shell .readiness-team-strip:last-child .readiness-team-slot>button[aria-pressed=true]:enabled{background:#293c51;border-color:#b0d1e5;box-shadow:inset 0 -3px #b0d1e5}
+#root .shell .readiness-team-slot>button:hover:enabled{background:hsl(213 18% 22% / 1);border-color:hsl(213 36% 61% / 1)}
+#root .shell .readiness-team-slot>button[aria-pressed=true]:enabled{background:hsl(213 18% 22% / 1);border-color:hsl(213 36% 72% / 1);box-shadow:inset 0 -3px hsl(213 36% 72% / 1)}
+#root .shell .readiness-team-strip:last-child .readiness-team-slot>button[aria-pressed=true]:enabled{background:hsl(213 18% 24% / 1);border-color:hsl(213 36% 79% / 1);box-shadow:inset 0 -3px hsl(213 36% 79% / 1)}
 #root .shell .readiness-slot-tools{padding-top:7px}
 #root .shell .readiness-slot-tools button{min-height:28px;padding:5px;border-radius:7px;background:transparent}
-#root .shell .readiness-slot-tools button:hover{color:#e0f9ff;background:#23536a;border-color:#72cada}
-#root .shell .readiness-direction{border-top:1px solid #2a435a;padding-top:18px;font-size:14px;margin:20px 0 15px}
-#root .shell .readiness-attacker-card{border-radius:12px;background:#102338;padding:18px;border-color:#33516b}
-#root .shell .readiness-attack-row{background:#11263a;border-radius:12px;padding:12px;border-color:#2c465d}
-#root .shell .readiness-target-card{background:#0b1b2b;border-color:#304a60;border-radius:9px;min-height:100px;padding:12px 9px}
-#root .shell .readiness-target-card:enabled:hover{background:#193b50;border-color:#78cbdc;box-shadow:0 0 0 1px #78cbdc33}
+#root .shell .readiness-slot-tools button:hover{color:hsl(213 36% 94% / 1);background:hsl(213 18% 28% / 1);border-color:hsl(213 36% 65% / 1)}
+#root .shell .readiness-direction{border-top:1px solid hsl(213 18% 26% / 1);padding-top:18px;font-size:14px;margin:20px 0 15px}
+#root .shell .readiness-attacker-card{border-radius:12px;background:hsl(213 18% 14% / 1);padding:18px;border-color:hsl(213 18% 31% / 1)}
+#root .shell .readiness-attack-row{background:hsl(213 18% 15% / 1);border-radius:12px;padding:12px;border-color:hsl(213 18% 27% / 1)}
+#root .shell .readiness-target-card{background:hsl(213 18% 11% / 1);border-color:hsl(213 18% 28% / 1);border-radius:9px;min-height:100px;padding:12px 9px}
+#root .shell .readiness-target-card:enabled:hover{background:hsl(213 18% 21% / 1);border-color:hsl(213 36% 67% / 1);box-shadow:0 0 0 1px hsl(213 36% 67% / 0.2)}
 #root .shell .readiness-target-info>strong{font-size:14px;font-weight:550}
 #root .shell .readiness-target-info>small{font-size:13px;font-variant-numeric:tabular-nums}
-#root .shell .readiness-hp-track{height:9px;background:#24374a}
+#root .shell .readiness-hp-track{height:9px;background:hsl(213 18% 22% / 1)}
 #root .shell .readiness-hp-track.is-lethal{background:#a92e3d}
-#root .shell .readiness-empty{background:#0a192680;border-color:#294158;color:#839aaf}
-#root .shell .readiness-pc-panel{padding:20px;background:#0d2032}
+#root .shell .readiness-empty{background:hsl(213 18% 16% / 0.5019607843137255);border-color:hsl(213 18% 25% / 1);color:hsl(213 36% 60% / 1)}
+#root .shell .readiness-pc-panel{padding:20px;background:hsl(213 18% 12% / 1)}
 #root .shell .readiness-pc-grid{gap:12px;max-height:460px;padding:2px 6px 6px 2px}
 #root .shell .readiness-pc-heading>strong{font-size:18px}
 #root .shell .readiness-pc-actions{gap:12px;margin:18px 0}
-#root .shell .readiness-pc-panel :is(.readiness-pc-heading>button,.readiness-pc-actions>button){padding:8px 12px;min-height:34px;background:#162e43;border:1px solid #38556c;border-radius:8px;color:#c0d8e6;font-size:13px}
-#root .shell .readiness-pc-panel :is(.readiness-pc-heading>button,.readiness-pc-actions>button):hover{background:#20445a;border-color:#70b9ce;color:#f1fcff}
-#root .shell .compat-footer{gap:16px;padding:18px 0;margin-top:12px;border-top:1px solid #263f54}
-#root .shell .compat-footer button{display:inline-flex;align-items:center;gap:8px;border:1px solid #35516b;background:#102338;padding:9px 13px;border-radius:8px;color:#bcd3e2;font-size:13px}
-#root .shell .compat-footer button:hover{background:#1b4056;border-color:#71bfd0;color:#edfcff}
-#root .shell .compat-footnote,#root .shell .readiness-legend{font-size:12px;line-height:1.65;color:#90aabe}
+#root .shell .readiness-pc-panel :is(.readiness-pc-heading>button,.readiness-pc-actions>button){padding:8px 12px;min-height:34px;background:hsl(213 18% 17% / 1);border:1px solid hsl(213 18% 32% / 1);border-radius:8px;color:hsl(213 36% 83% / 1);font-size:13px}
+#root .shell .readiness-pc-panel :is(.readiness-pc-heading>button,.readiness-pc-actions>button):hover{background:hsl(213 18% 24% / 1);border-color:hsl(213 36% 62% / 1);color:#f1fcff}
+#root .shell .compat-footer{gap:16px;padding:18px 0;margin-top:12px;border-top:1px solid hsl(213 18% 24% / 1)}
+#root .shell .compat-footer button{display:inline-flex;align-items:center;gap:8px;border:1px solid hsl(213 18% 31% / 1);background:hsl(213 18% 14% / 1);padding:9px 13px;border-radius:8px;color:hsl(213 36% 81% / 1);font-size:13px}
+#root .shell .compat-footer button:hover{background:hsl(213 18% 22% / 1);border-color:hsl(213 36% 63% / 1);color:#edfcff}
+#root .shell .compat-footnote,#root .shell .readiness-legend{font-size:12px;line-height:1.65;color:hsl(213 36% 65% / 1)}
 @media(max-width:1250px){#root .shell .compat-identity-row{grid-template-columns:minmax(0,1fr) 75px minmax(0,1fr)}#root .shell .readiness-team-strip{padding:10px}#root .shell .readiness-team-selectors{gap:14px}}
 @media(prefers-reduced-motion:reduce){#root .shell :is(button,summary,input,select){transition:none}}
 /* Keep technical explanations and reset commands available without crowding the duel. */
 #root .shell .compat-slot-controls{margin:0}
 #root .shell .compat-slot-options{margin:0 0 10px;width:100%;font-size:13px}
-#root .shell .compat-slot-options>summary{cursor:pointer;width:fit-content;padding:6px 0;color:#9ebccd;font-size:13px}
-#root .shell .compat-slot-options>summary:hover,#root .shell .calculator-help>summary:hover{color:#d8f6ff}
-#root .shell .compat-slot-options[open]{padding:10px 12px;border:1px solid #304b63;border-radius:8px;background:#0e2032}
-#root .shell .compat-slot-options p{font-size:12px;color:#9cb3c9;margin:6px 0 10px}
+#root .shell .compat-slot-options>summary{cursor:pointer;width:fit-content;padding:6px 0;color:hsl(213 36% 71% / 1);font-size:13px}
+#root .shell .compat-slot-options>summary:hover,#root .shell .calculator-help>summary:hover{color:hsl(213 36% 92% / 1)}
+#root .shell .compat-slot-options[open]{padding:10px 12px;border:1px solid hsl(213 18% 29% / 1);border-radius:8px;background:hsl(213 18% 13% / 1)}
+#root .shell .compat-slot-options p{font-size:12px;color:hsl(213 36% 70% / 1);margin:6px 0 10px}
 #root .shell .compat-slot-options>div{display:flex;flex-wrap:wrap;gap:8px}
-#root .shell .compat-slot-options button{min-height:32px;padding:7px 10px;border:1px solid #35516b;border-radius:7px;background:#152d42;color:#c4dfeb;font-size:12px}
-#root .shell .compat-slot-options button:hover{border-color:#65bbc9;background:#173448;color:#ecfaff}
+#root .shell .compat-slot-options button{min-height:32px;padding:7px 10px;border:1px solid hsl(213 18% 31% / 1);border-radius:7px;background:hsl(213 18% 17% / 1);color:hsl(213 36% 85% / 1);font-size:12px}
+#root .shell .compat-slot-options button:hover{border-color:hsl(213 36% 59% / 1);background:hsl(213 18% 19% / 1);color:#ecfaff}
 #root .shell .compat-ivs{margin:14px 0}
-#root .shell .compat-ivs>summary{padding:9px 12px;border-radius:8px;background:#102338;border:1px solid #304b63;font-size:13px;color:#bcd3e2;width:fit-content;cursor:pointer}
+#root .shell .compat-ivs>summary{padding:9px 12px;border-radius:8px;background:hsl(213 18% 14% / 1);border:1px solid hsl(213 18% 29% / 1);font-size:13px;color:hsl(213 36% 81% / 1);width:fit-content;cursor:pointer}
 #root .shell .compat-ivs[open]>summary{margin-bottom:14px}
 #root .shell .calculator-help{margin:14px 0 0;font-size:12px}
-#root .shell .calculator-help>summary{cursor:pointer;width:fit-content;padding:5px 0;color:#90aabe;font-size:12px}
+#root .shell .calculator-help>summary{cursor:pointer;width:fit-content;padding:5px 0;color:hsl(213 36% 65% / 1);font-size:12px}
 #root .shell .calculator-help p{margin:9px 0 0;max-width:140ch;line-height:1.6}
 #root .shell .readiness-team-tools{margin:16px 0}
+
+/* Approved B preview: neutral steel surfaces and pale blue accents. */
+:root{--ui-bg:#181d24;--ui-surface:#242d38;--ui-raised:#303b48;--ui-muted:#a5bacb;--ui-line:#465362;--ui-accent:#96c8ed}
+body,#root .shell{background:#181d24}
+#root .shell :is(.compat-panel,.compat-damage,.readiness-panel){background:#242d38}
+#root .shell :is(input:not([type=checkbox]):not([type=range]),select){background-color:#1d2631}
+#root .shell .compat-stat-tiles>div{background:#1d2631}
+#root .shell .compat-damage-row{background:#303b48}
+#root .shell .combat-picker-popover{background:#202a35;border-color:#465362}
+#root .shell .combat-picker-popover [role=option]{background:#293440;color:#e9f4fc}
+#root .shell .combat-picker-popover [role=option]:hover{background:#354657}
+#root .shell .combat-picker-popover [role=option][aria-selected=true]{background:#354c61;border-color:#96c8ed;box-shadow:inset 3px 0 #96c8ed}
+#root .shell .combat-picker-pages{border-color:#465362;color:#a5bacb}
+#root .shell .combat-picker-pages button{background:#303f50;border-color:#50657b;color:#e9f4fc}
+#root .shell .combat-picker-pages button:hover:not([aria-disabled=true]){background:#3a5369;border-color:#96c8ed}
+#root .shell .combat-picker-pages button[aria-disabled=true]{background:#242d38;border-color:#465362}
+#root .shell .combat-trainer-head{background:#344353}
+#root .shell .combat-picker button:focus-visible{outline-color:#96c8ed}

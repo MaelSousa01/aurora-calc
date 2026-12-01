@@ -1,3 +1,8 @@
+## 0.47.33 - 1er décembre 2026
+
+- Application du thème Gris acier approuvé : fond gris sombre, panneaux neutres, accents bleu clair.
+- Harmonisation des menus, champs et états de sélection ; couleurs des risques et des types conservées.
+
 ## 0.47.32 - 1er décembre 2026
 
 - Calculateur et Battle Readiness épurés : textes répétitifs retirés, explications et limites disponibles à la demande.
