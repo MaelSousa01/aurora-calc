@@ -1,8 +1,9 @@
+import {calculatorFighter} from './calculatorHealth';
 import {validateSetup} from './calculatorSetup';
 import {initialReadinessTeam,normalizeReadinessTeam} from './readinessTeam';
 import type {Mon,Player} from './model';
 import {asBoss,buildPokemon,fieldFor,type Boss} from './engine';
-import {fighter,initialAbilityOn,types,type Fighter,type DuelField,type Side} from './duel';
+import {initialAbilityOn,types,type Fighter,type DuelField,type Side} from './duel';
 import {natures} from './parser';
 
 export const overrideKeys=['species','speciesId','level','nature','ability','item','moves','ivs','evs'] as const;
@@ -27,17 +28,19 @@ export function calculatorInitialField(boss:Boss,enemy:Mon):DuelField {
  const f=fieldFor(boss),w:Record<string,string>={Drizzle:'Rain',Drought:'Sun','Sand Stream':'Sand','Snow Warning':'Snow','Primordial Sea':'Heavy Rain','Desolate Land':'Harsh Sunshine','Delta Stream':'Strong Winds','Orichalcum Pulse':'Sun'},t:Record<string,string>={'Electric Surge':'Electric','Grassy Surge':'Grassy','Psychic Surge':'Psychic','Misty Surge':'Misty','Hadron Engine':'Electric'};
  return {...f,weather:f.weather??w[enemy.ability]??'',terrain:f.terrain??t[enemy.ability]??'',attackerSide:{},defenderSide:{},trickRoom:/TRICK ROOM/i.test(boss.battleEffect)};
 }
-function slot(source:Mon,origin:CalculatorSlot['origin']):CalculatorSlot {validateCalculatorMon(source);return {conditions:{},origin,source:clone(source),overrides:{},value:fighter(source),conflicts:[]};}
+function slot(source:Mon,origin:CalculatorSlot['origin']):CalculatorSlot {validateCalculatorMon(source);return {conditions:{},origin,source:clone(source),overrides:{},value:calculatorFighter(source),conflicts:[]};}
 function effective(s:CalculatorSlot){return {...clone(s.source),...clone(s.overrides)};}
 function normalizeValue(value:Fighter,mon:Mon):Fighter {
  validateSetup(value);validateCalculatorMon(mon);if(!value||!Number.isFinite(value.hp)||!['','brn','par','psn','tox','slp','frz'].includes(value.status)||!value.boosts||typeof value.boosts!=='object'||Object.entries(value.boosts).some(([k,v])=>!['atk','def','spa','spd','spe','accuracy','evasion'].includes(k)||!Number.isInteger(v)||v< -6||v>6)||!Array.isArray(value.types)||value.types.length>2||value.types.some(t=>!types.includes(t))||!Number.isInteger(value.hits)||value.hits<0||value.hits>10||typeof value.crit!=='boolean')throw new Error('Conditions individuelles du calculateur invalides.');
  for(const k of ['abilityOn','itemUsed','entryApplied'] as const)if(value[k]!==undefined&&typeof value[k]!=='boolean')throw new Error('Activation individuelle invalide.');
  if(value.toxicTurns!==undefined&&(!Number.isInteger(value.toxicTurns)||value.toxicTurns<1||value.toxicTurns>15))throw new Error('Compteur de poison invalide.');
- return {...clone(value),mon,hp:Math.max(0,Math.min(value.hp,buildPokemon(mon).maxHP()))};
+ if(value.hpMode!==undefined&&!['full','manual'].includes(value.hpMode))throw new Error('Origine des PV du calculateur invalide.');
+ const hpMode=value.hpMode??'full';
+ return {...clone(value),mon,hpMode,hp:hpMode==='full'?buildPokemon(mon).maxHP():Math.max(0,Math.min(value.hp,buildPokemon(mon).maxHP()))};
 }
 function updateSlot(s:CalculatorSlot,value:Fighter):CalculatorSlot {
  const overrides:BuildOverrides={};for(const k of overrideKeys)if(!same(value.mon[k],s.source[k]))Object.assign(overrides,{[k]:clone(value.mon[k])});
- const next={...s,overrides};return {...next,value:normalizeValue(value,effective(next)),conflicts:s.conflicts.filter(k=>k in overrides)};
+ const next={...s,overrides};return {...next,value:normalizeValue({...value,...(value.hp!==s.value.hp&&same(value.mon,s.value.mon)?{hpMode:'manual' as const}:{})},effective(next)),conflicts:s.conflicts.filter(k=>k in overrides)};
 }
 const enemyMon=(c:CalculatorContext,i:number)=>asBoss(c.boss.pokemon[i]??c.boss.pokemon[0],c.highest);
 export function newCalculatorSession(c:CalculatorContext):CalculatorSession {
@@ -45,7 +48,7 @@ export function newCalculatorSession(c:CalculatorContext):CalculatorSession {
  const s:CalculatorSession={selectionRequest:c.selectionRequest,version:2,player:c.player,bossId:c.boss.id,seedIndex:c.index,index,saveRevision:c.saveRevision,leftKey:null,allies:{},enemies:{[index]:slot(enemy,'boss')},field:calculatorInitialField(c.boss,enemy),opponentCleared:false,messages:[]};
  const candidates=[...c.mons].sort((a,b)=>Number(b.id===c.allyId)-Number(a.id===c.allyId));
  for(const mon of candidates){try{s.allies[mon.id]=slot(mon,'collection');s.leftKey=mon.id;break;}catch(e){s.messages.push(`Pokémon indisponible : ${mon.species} — ${e instanceof Error?e.message:String(e)}`);}}
- if(c.buildOverride){const base=c.mons.find(m=>m.id===c.buildOverride!.id),key=base?.id??'free:'+c.buildOverride.species;const entry=slot(base??c.buildOverride,base?'collection':'free');s.allies[key]=updateSlot(entry,fighter(c.buildOverride));s.leftKey=key;}
+ if(c.buildOverride){const base=c.mons.find(m=>m.id===c.buildOverride!.id),key=base?.id??'free:'+c.buildOverride.species;const entry=slot(base??c.buildOverride,base?'collection':'free');s.allies[key]=updateSlot(entry,calculatorFighter(c.buildOverride));s.leftKey=key;}
  return s;
 }
 function importedMovesChanged(s:CalculatorSlot,source:Mon){return s.origin==='collection'&&!!s.overrides.moves&&(!same(s.source.moves,source.moves)||s.conflicts.includes('moves'));}
@@ -60,7 +63,7 @@ function rebase(s:CalculatorSlot,source:Mon,newImport:boolean):CalculatorSlot {
  const next={...s,source:clone(source),overrides,conflicts:conflicts.filter(k=>k in overrides)};
  // Within an import, preserve explicit experiments; a new import above
  // restores collection slots completely from the authoritative save.
- const value=newImport?fighter(effective(next)):normalizeValue(s.value,effective(next));
+ const value=newImport?calculatorFighter(effective(next)):normalizeValue(s.value,effective(next));
  return {...next,value,...(newImport?{conditions:{}}:{})};
 }
 export function reconcileCalculatorSession(s:CalculatorSession,c:CalculatorContext):CalculatorSession {

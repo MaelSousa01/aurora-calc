@@ -1,0 +1,35 @@
+{
+  "checks": [
+    {
+      "name": "imported-one-hp-starts-at-100-percent",
+      "passed": true
+    },
+    {
+      "name": "readiness-selected-hp-full",
+      "passed": true
+    },
+    {
+      "name": "imported-hp-not-overwritten",
+      "passed": true
+    },
+    {
+      "name": "manual-adjustment-allowed",
+      "passed": true
+    },
+    {
+      "name": "reimport-resets-manual-hp-to-full",
+      "passed": true
+    },
+    {
+      "name": "reload-stays-full",
+      "passed": true
+    },
+    {
+      "name": "no-runtime-exceptions",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "syntheticOnly": true,
+  "exceptions": []
+}

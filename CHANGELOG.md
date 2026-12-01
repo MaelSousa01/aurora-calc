@@ -1,3 +1,8 @@
+## 0.47.26 — 1er décembre 2026
+
+- Calculateur et Battle Readiness : initialisation systématique à 100 % de PV, indépendamment des PV de la sauvegarde. Réimport et nouveaux matchups utilisent les PV maximaux ; ajustements manuels possibles et identifiés séparément.
+- Anciens brouillons sans provenance des PV migrés vers 100 %, sans modifier les données importées ni les collections.
+
 ## 0.47.25 — 1er décembre 2026
 
 - Refonte visuelle des trois onglets, inspirée de King’s Shield : surfaces anthracite, navigation compacte, accents violets et dorés, cartes et contrôles harmonisés.

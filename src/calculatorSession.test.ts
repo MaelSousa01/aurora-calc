@@ -1,5 +1,5 @@
 import {it,expect} from 'vitest';
-import {asBoss,bosses} from './engine';
+import {asBoss,bosses,buildPokemon} from './engine';
 import {fighter,calculateLines} from './duel';
 import {emptyState,alive,declareDead,mergeRoster,type Mon,type Roster} from './model';
 import {readSave} from './parser';
@@ -32,7 +32,7 @@ it('ne ressuscite pas un Pokémon absent et laisse une sélection effacée vide'
 it('réinitialise les essais manuels et les conditions depuis le nouvel import',()=>{
  const c=ctx();let s=newCalculatorSession(c),f=calculatorBoard(s).left!;s=patchCalculatorSession(s,{left:{...f,mon:{...f.mon,item:'Choice Band'},hp:10,status:'brn',boosts:{atk:3},itemUsed:true}});
  const next={...c,saveRevision:'second',mons:[{...c.mons[0],item:'Leftovers',moves:['Vine Whip'],currentHP:28},c.mons[1]]};s=reconcileCalculatorSession(s,next);
- expect(s.allies.a.source.item).toBe('Leftovers');expect(s.allies.a.overrides).toEqual({});expect(s.allies.a.conflicts).toEqual([]);expect(calculatorBoard(s).left).toMatchObject({hp:28,status:'',boosts:{},itemUsed:false,mon:{item:'Leftovers',moves:['Vine Whip']}});
+ expect(s.allies.a.source.item).toBe('Leftovers');expect(s.allies.a.overrides).toEqual({});expect(s.allies.a.conflicts).toEqual([]);expect(calculatorBoard(s).left).toMatchObject({hp:buildPokemon(next.mons[0]).maxHP(),status:'',boosts:{},itemUsed:false,mon:{item:'Leftovers',moves:['Vine Whip']}});
  s=roundTrip(s,next);expect(s.allies.a.conflicts).toEqual([]);s=resetCalculatorSlot(s,'left');expect(calculatorBoard(s).left!.mon.item).toBe('Leftovers');expect(s.allies.a.overrides).toEqual({});
 });
 it('une surcharge devenue égale au nouvel import cesse d’être une surcharge',()=>{
@@ -51,7 +51,7 @@ it('préserve météo, terrain, effets globaux et effets des deux camps lors des
 it('ne transfère ni PV, ni statut, ni boosts, et retrouve les réglages de chaque individu',()=>{
  const c=ctx();let s=newCalculatorSession(c),f=calculatorBoard(s).left!,enemy=calculatorBoard(s).right;
  s=patchCalculatorSession(s,{left:{...f,hp:10,status:'par',boosts:{spe:3},types:['Water'],abilityOn:false,itemUsed:true},right:{...enemy,hp:5,status:'brn',boosts:{atk:2}}});
- s=selectCalculatorAlly(s,c.mons[1]);s=selectCalculatorEnemy(s,c,1);expect(calculatorBoard(s).left).toMatchObject({hp:35,status:'',boosts:{},types:[],itemUsed:false});expect(calculatorBoard(s).right.status).toBe('');expect(calculatorBoard(s).right.boosts).toEqual({});
+ s=selectCalculatorAlly(s,c.mons[1]);s=selectCalculatorEnemy(s,c,1);expect(calculatorBoard(s).left).toMatchObject({hp:buildPokemon(c.mons[1]).maxHP(),status:'',boosts:{},types:[],itemUsed:false});expect(calculatorBoard(s).right.status).toBe('');expect(calculatorBoard(s).right.boosts).toEqual({});
  s=selectCalculatorAlly(s,c.mons[0]);s=selectCalculatorEnemy(s,c,0);expect(calculatorBoard(s).left).toMatchObject({hp:10,status:'par',boosts:{spe:3},types:['Water'],itemUsed:true});expect(calculatorBoard(s).right).toMatchObject({hp:5,status:'brn',boosts:{atk:2}});expect(calculatorBoard(roundTrip(s,c))).toEqual(calculatorBoard(s));
 });
 it('une nouvelle entrée explicite remet seulement les effets de présence à zéro',()=>{

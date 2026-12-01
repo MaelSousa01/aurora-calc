@@ -1,0 +1,11 @@
+import {it,expect} from 'vitest';
+import {asBoss,buildPokemon,bosses} from './engine';
+import {calculatorFighter} from './calculatorHealth';
+import {newCalculatorSession,calculatorBoard,patchCalculatorSession,reconcileCalculatorSession,restoreCalculatorSession,selectCalculatorAlly} from './calculatorSession';
+const mon=(id='a',hp=1)=>({...asBoss({species:'Snorlax',level:'50',nature:'Hardy',ability:'Immunity',item:'',moves:['Tackle']},50),id,currentHP:hp,location:'Équipe · 1'});
+const context=()=>({player:'A' as const,mons:[mon(),mon('b',0)],boss:bosses[0],highest:50,index:0,saveRevision:'first'});
+it.each([0,1,25])('ignore les %i PV importés, sans modifier la source',hp=>{const m=mon('a',hp),f=calculatorFighter(m);expect(f.hp).toBe(buildPokemon(m).maxHP());expect(f.mon.currentHP).toBe(hp);expect(m.currentHP).toBe(hp);});
+it('initialise à fond l’actif et les réserves sélectionnées',()=>{const c=context(),s=newCalculatorSession(c);expect(calculatorBoard(s).left!.hp).toBe(buildPokemon(c.mons[0]).maxHP());const next=selectCalculatorAlly(s,c.mons[1]);expect(calculatorBoard(next).left!.hp).toBe(buildPokemon(c.mons[1]).maxHP());});
+it('conserve un réglage manuel puis le réinitialise au prochain import',()=>{const c=context();let s=newCalculatorSession(c);s=patchCalculatorSession(s,{left:{...calculatorBoard(s).left!,hp:42}});expect(calculatorBoard(s).left!.hp).toBe(42);expect(calculatorBoard(s).left!.hpMode).toBe('manual');s=restoreCalculatorSession(JSON.parse(JSON.stringify(s)),c);expect(calculatorBoard(s).left!.hp).toBe(42);s=reconcileCalculatorSession(s,{...c,saveRevision:'next',mons:[mon('a',3),c.mons[1]]});expect(calculatorBoard(s).left!.hp).toBe(buildPokemon(c.mons[0]).maxHP());});
+it('migre un ancien brouillon sans provenance des PV vers 100 %',()=>{const c=context(),s=newCalculatorSession(c);s.allies.a.value.hp=1;delete s.allies.a.value.hpMode;const next=restoreCalculatorSession(s,c);expect(calculatorBoard(next).left!.hp).toBe(buildPokemon(c.mons[0]).maxHP());});
+it('maintient 100 % quand le niveau est modifié',()=>{const c=context();let s=newCalculatorSession(c);const f=calculatorBoard(s).left!;s=patchCalculatorSession(s,{left:{...f,mon:{...f.mon,level:60}}});expect(calculatorBoard(s).left!.hp).toBe(buildPokemon({...f.mon,level:60}).maxHP());});
