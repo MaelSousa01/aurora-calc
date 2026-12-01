@@ -1,3 +1,8 @@
+## 0.47.31 - 1er décembre 2026
+
+- Menu des combats : palette marine et glacier, y compris les lignes sélectionnées et la pagination.
+- Pagination : conservation du focus au retour à la première page et à l’arrivée sur la dernière, sans fermeture du menu. Bornes inactives explicites et protégées.
+
 ## 0.47.30 - 1er décembre 2026
 
 - Calculateur et Battle Readiness : boutons hiérarchisés, états activés contrastés, sprites et contrôles plus lisibles, panneaux et espacements harmonisés en Marine & glacier.

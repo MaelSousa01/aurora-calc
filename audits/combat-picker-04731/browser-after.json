@@ -1,0 +1,63 @@
+{
+  "checks": [
+    {
+      "name": "next-shows-page-two",
+      "passed": true
+    },
+    {
+      "name": "previous-keeps-menu-open",
+      "passed": true
+    },
+    {
+      "name": "previous-shows-page-one",
+      "passed": true
+    },
+    {
+      "name": "first-page-boundary-stays-open",
+      "passed": true
+    },
+    {
+      "name": "keyboard-boundary-stays-open",
+      "passed": true
+    },
+    {
+      "name": "last-page-stays-open",
+      "passed": true
+    },
+    {
+      "name": "last-page-boundary-stays-open",
+      "passed": true
+    },
+    {
+      "name": "back-from-last-page",
+      "passed": true
+    },
+    {
+      "name": "popover-marine-color",
+      "passed": true,
+      "detail": "rgb(14, 30, 48)"
+    },
+    {
+      "name": "selected-option-marine",
+      "passed": true
+    },
+    {
+      "name": "search-resets-page",
+      "passed": true
+    },
+    {
+      "name": "selection-closes-menu",
+      "passed": true
+    },
+    {
+      "name": "escape-closes-menu",
+      "passed": true
+    },
+    {
+      "name": "no-runtime-errors",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "exceptions": []
+}

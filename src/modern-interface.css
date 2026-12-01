@@ -50,9 +50,9 @@ body{background:var(--ui-bg);color:var(--ui-text);font-family:Inter,"Segoe UI",s
 #root .shell .combat-picker-trigger{height:62px;background:#22212a;border:1px solid #ffffff17;border-radius:11px;padding:8px 14px;color:#ece7f6;font-weight:600;font-size:15px;box-shadow:none}
 #root .shell .combat-picker-trigger:hover{border-color:#a18bff70;background:#282431}
 #root .shell .combat-picker-portrait{background:#a18bff0d;border-radius:8px}
-#root .shell .combat-picker-popover{border:1px solid #665680;background:#1f1b28;box-shadow:0 22px 65px #0009;border-radius:14px;padding:10px}
+#root .shell .combat-picker-popover{border:1px solid #3b617a;background:#0e1e30;box-shadow:0 22px 65px #0009;border-radius:14px;padding:10px}
 #root .shell .combat-picker-popover [role=option]{border-radius:9px;min-height:58px;font-size:14px}
-#root .shell .combat-picker-popover [role=option]:hover{background:#a18bff1a}
+#root .shell .combat-picker-popover [role=option]:hover{background:#21435b}
 /* Context: sprites, current HP and speed share a single readable row. */
 #root .shell .calculator.calc-compat{font-family:inherit;color:var(--ui-text)}
 #root .shell .duel-overview{display:grid;grid-template-columns:minmax(0,1fr) 230px minmax(0,1fr);align-items:center;gap:20px;margin-bottom:22px;padding:18px 22px;background:#19191f;border:1px solid var(--ui-line);border-radius:16px}

@@ -1,0 +1,17 @@
+{
+  "checks": [
+    {
+      "name": "next-shows-page-two",
+      "passed": true
+    },
+    {
+      "name": "previous-keeps-menu-open",
+      "passed": false
+    },
+    {
+      "name": "previous-shows-page-one",
+      "passed": false
+    }
+  ],
+  "exceptions": []
+}
