@@ -67,7 +67,6 @@ export function Calculator({mons,boss,index,highest,player,allyId,buildOverride,
    </section>
   </div>
   <div className="compat-footer"><button onClick={back}><ArrowLeft size={14}/>Retour aux boss</button><span>RR 4.1 · MGM · {boss.title}</span><button onClick={reset}><RotateCcw size={14}/>Réinitialiser le duel</button></div>
-  <details className="calculator-help"><summary>À propos des calculs</summary><p className="compat-footnote">Talents et objets tenus sont inclus dans les calculs. Les talents conditionnels se règlent sous le build (Intimidation : ne pas saisir aussi le −1 en Attaque) ; les soins de fin de tour ne réduisent pas les dégâts affichés. Les réglages sont des simulations. Les alertes comparent les jets normaux et critiques aux PV actuels. Les alertes de fin de tour utilisent les effets renseignés après les dégâts maximaux, hors autres effets de l’attaque et attaques suivantes. Les probabilités supposent une attaque qui touche ; le calculateur ne prédit pas l’action de l’IA.</p></details>
  </div>;
 }
 function EditableBuildField({slot,field,part,restore,side,children}:{slot?:CalculatorSlot;field:OverrideKey;part?:BuildFieldPart;restore?:(field:OverrideKey,part?:BuildFieldPart)=>void;side:string;children:React.ReactNode}){
