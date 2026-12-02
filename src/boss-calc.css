@@ -9,3 +9,48 @@
 .shell .calc-compat .compat-hazard-note{font-size:.8125rem;color:#ada8bc;line-height:1.5;text-align:left}
 
 .shell .fight-rewards{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px;max-width:min(100%,480px);margin-left:auto}.shell .fight-reward{display:inline-flex;align-items:center;gap:7px;max-width:100%;padding:4px 12px;border:1px solid #ffb247;border-radius:999px;color:#ffb247;background:#2d221340;font-size:14px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}.shell .fight-reward>span{flex-shrink:0}@media(max-width:700px){.shell .fight-rewards{flex-basis:100%;order:3;justify-content:flex-start;margin-left:0}.shell .fight-reward{font-size:13px}}
+
+/* Campaign progression and upcoming fight emphasis. */
+.upcoming-fight{width:100%;display:flex;align-items:center;gap:16px;margin:18px 0 22px;padding:17px 20px;text-align:left;border-color:#42735f;background:linear-gradient(110deg,#172b2a,#111b29 72%);box-shadow:0 0 0 1px #28493c inset;cursor:pointer}
+.upcoming-fight:hover{border-color:#6ab998;background:linear-gradient(110deg,#1c3731,#152334 72%)}
+.upcoming-kicker{flex-shrink:0;color:#83dfbd;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase}
+.upcoming-fight>strong{font-size:14px;color:#e2efe9}
+.upcoming-location{color:#8ba3b5;font-size:11px}
+.upcoming-team{display:flex;align-items:center;margin-left:auto}
+.upcoming-team .portrait,.upcoming-team .portrait img{width:38px;height:38px}
+.upcoming-action{display:flex;align-items:center;gap:7px;color:#8ee2c1;font-size:11px;white-space:nowrap}
+.fight-list{gap:20px}
+.fight-stage{min-width:0}
+.fight-stage-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:10px 2px 9px;padding-bottom:10px;border-bottom:1px solid #29394c}
+.fight-stage-heading>div>span{display:block;margin-bottom:4px;color:#74c6a5;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.fight-stage-heading h2{color:#d5e0ec;font-size:14px;font-weight:600;letter-spacing:.2px}
+.fight-stage-heading>small{color:#71869f;font-size:10px;white-space:nowrap}
+.fight-stage-list{display:grid;gap:8px}
+.fight-row.upcoming{border-color:#4b806c;box-shadow:0 0 0 1px #2c5242 inset}
+.fight-row.upcoming .fight-index{color:#87dfbd;font-weight:700}
+@media(max-width:740px){.upcoming-fight{align-items:flex-start;flex-wrap:wrap;gap:9px 13px;padding:14px}.upcoming-kicker{width:100%}.upcoming-fight>strong{font-size:12px}.upcoming-team{margin-left:auto}.upcoming-action{width:100%;justify-content:flex-end}.fight-stage-heading{align-items:flex-start}.fight-stage-heading h2{font-size:12px}}
+
+/* Clear remaining violet styling from the boss preparation screen. */
+#root .shell .progress-caption{color:#82cdb0}
+#root .shell .progress-caption>span{display:none}
+#root .shell .fight-row{background:#111b29;border-color:#293b4a}
+#root .shell .fight-row.expanded{background:#14232b;border-color:#426b5a}
+#root .shell .fight-row.upcoming{background:#14252a;border-color:#4b806c}
+#root .shell .fight-index{color:#7892a6}
+#root .shell .fight-label h3{color:#e0e9ed}
+#root .shell .fight-label p{color:#8ea5b3}
+#root .shell .fight-body{background:#111a24;border-top-color:#293b4a}
+#root .shell .boss-detail-card{background:#101b25;border-color:#293b4a}
+#root .shell .boss-detail-card h3{color:#e0e9ed}
+#root .shell .boss-moves{background:#0d1822;border:1px solid #263a46;color:#b9cbd4}
+#root .shell .fight-controls label{color:#9bb6b7}
+#root .shell .upcoming-fight{color:#e0e9ed}
+#root .shell .upcoming-fight>strong{color:#e0e9ed}
+
+#root .shell .boss-hub{--ui-accent:#73d0ae}
+#root .shell .boss-hub :is(button,input,select,textarea):focus-visible{outline-color:#73d0ae}
+#root .shell .boss-hub .primary{background:linear-gradient(180deg,#4b9d7e,#34765f);border-color:#68b794;color:#f2fff9}
+#root .shell .boss-hub .primary:hover:not(:disabled){filter:brightness(1.12)}
+#root .shell .boss-hub .secondary:hover:not(:disabled){background:#6ed2ae14;border-color:#6ec6a5a6;color:#e9fff6}
+#root .shell .boss-hub .boss-filter-actions .checkbox{color:#b4c7cf}
+#root .shell .boss-hub input[type=checkbox]{accent-color:#73d0ae}
