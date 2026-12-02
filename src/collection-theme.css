@@ -1,0 +1,39 @@
+/* Collection palette: retain type colors and the red death state. */
+#root .shell:has(.collection) .import-banner{background:linear-gradient(115deg,#182a34,#17212d 72%);border-color:#344b5a}
+#root .shell:has(.collection) .import-copy :is(h2,p){color:#e2edf4}
+#root .shell:has(.collection) :is(.mini-label,.save-progression-status){color:#90d7bf}
+#root .shell:has(.collection) .banner-tags{color:#aac0cf}
+#root .shell:has(.collection) .collection-tools{color:#a7becd}
+#root .shell:has(.collection) .collection-tools summary:hover{color:#8fddc3}
+#root .shell:has(.collection) .search{background:#121e2a;border-color:#354b5a;color:#a8c1cf}
+#root .shell:has(.collection) .search input{color:#e6f0f5}
+#root .shell:has(.collection) .filters{border-color:#304554}
+#root .shell:has(.collection) .filters button{color:#a9becd}
+#root .shell:has(.collection) .filters button:hover{color:#e1f3eb}
+#root .shell:has(.collection) .filters .chosen{color:#9fe4ca;border-color:#71c7a8}
+#root .shell:has(.collection) .filter-note{color:#829daf}
+#root .shell:has(.collection) .mon-card{background:#17232e;border-color:#304453}
+#root .shell:has(.collection) .mon-card:hover{background:#1b3038;border-color:#609c84}
+#root .shell:has(.collection) .mon-main :is(h3,p){color:#e4eef4}
+#root .shell:has(.collection) .mon-details span{color:#9bb4c4}
+#root .shell:has(.collection) .mon-details b{color:#d7e5ed}
+#root .shell:has(.collection) .card-footer{border-color:#314552}
+#root .shell:has(.collection) .card-footer button:not(.death-button){color:#91dec2}
+#root .shell:has(.collection) .card-footer button:not(.death-button):hover{color:#bbf3dc}
+#root .shell:has(.collection) .collection-pokemon-sheet{background:#111e29;border-color:#385262}
+#root .shell:has(.collection) .collection-detail-header{background:linear-gradient(115deg,#1a343a,#172633 75%);border-color:#3a525d}
+#root .shell:has(.collection) .collection-detail-header :is(span,h2){color:#dff4e9}
+#root .shell:has(.collection) .collection-build-card{background:linear-gradient(135deg,#183039,#142631 70%);border-color:#345564}
+#root .shell:has(.collection) .collection-machines{background:#162630;border-color:#344b5a}
+#root .shell:has(.collection) .collection-section-title h3{color:#e7f2f5}
+#root .shell:has(.collection) :is(.build-format,.machine-count){background:#21453c;color:#a8edd2}
+#root .shell:has(.collection) :is(.build-selection label,.collection-held-items h4){color:#acc5d3}
+#root .shell:has(.collection) .build-selection select{background:#10212c;border-color:#426074;color:#edf6f8}
+#root .shell:has(.collection) .held-item-button{background:#162b36;border-color:#385466;color:#dcebf0}
+#root .shell:has(.collection) .held-item-button:is(:hover,.selected){background:#1d423d;border-color:#79d4b5;color:#d8fff0}
+#root .shell:has(.collection) .collection-machine-table th{background:#1b3540;color:#b1ccda}
+#root .shell:has(.collection) .collection-machine-table tbody tr:nth-child(even){background:#172b36}
+#root .shell:has(.collection) .collection-machine-table td{border-color:#324958;color:#d2e3eb}
+#root .shell:has(.collection) .collection-machine-table td:nth-child(2){color:#f0f7f8}
+#root .shell:has(.collection) :is(.collection-machine-table td a,.collection-item-location a){color:#91e2c6}
+#root .shell:has(.collection) :is(button,a,select,input):focus-visible{outline-color:#99e5ca}
