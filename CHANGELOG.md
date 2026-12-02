@@ -1,3 +1,8 @@
+# 0.47.44 — 2 décembre 2026
+
+- Calculateur adapté automatiquement aux fenêtres étroites et écrans verticaux, sans modifier la disposition ultra-large.
+- Battle Readiness conserve ses six cibles par ligne dans un défilement horizontal local.
+
 ## 0.47.43 - 2 décembre 2026
 
 - Pastille de détection de l’équipe du rival retirée du bandeau, détection et variante conservées.

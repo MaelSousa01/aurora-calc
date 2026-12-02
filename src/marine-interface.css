@@ -373,3 +373,34 @@ body,#root .shell{background:#181d24}
 #root .shell .combat-trainer-head.is-pair>img:last-child{right:-3px;z-index:1}
 #root .shell .combat-picker-trigger>.combat-trainer-head.is-pair>img{width:48px;height:60px}
 #root .shell .combat-picker-popover .combat-trainer-head.is-pair>img{width:34px;height:46px}
+/* Narrow desktop windows and portrait monitors: independent of saved game state. */
+@media(max-width:1200px){
+ #root .shell .compat-panels{grid-template-columns:minmax(0,1fr);grid-template-areas:none;grid-template-rows:none;gap:20px}
+ #root .shell .compat-panels>.compat-panel{grid-area:auto;grid-column:1;grid-row:auto}
+ #root .shell .compat-panels>.compat-field{grid-row:1;margin-bottom:0}
+ #root .shell .compat-panels>.compat-panel:not(.compat-field){display:block;grid-template-rows:none;grid-row:auto;grid-column:1}
+ #root .shell .compat-damage-columns{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:18px}
+ #root .shell .compat-damage-columns>.compat-damage{display:block;grid-column:1;grid-row:auto;grid-template-rows:none}
+ #root .shell .compat-damage-columns>.compat-damage:after{display:none}
+ #root .shell .compat-damage-row{min-height:76px;margin-bottom:9px;grid-template-columns:minmax(150px,.7fr) minmax(0,1fr)}
+ #root .shell .readiness-team-selectors,#root .shell .readiness-matchup{grid-template-columns:minmax(0,1fr)}
+ #root .shell .readiness-attacker-card{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px}
+ #root .shell .readiness-attacker-card h3{margin-top:0}
+ #root .shell .readiness-scroll{min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+ #root .shell .readiness-attack-list{min-width:1060px}
+}
+@media(max-width:850px){
+ #root .shell .compat-creature{gap:16px}
+ #root .shell .compat-panel:not(.compat-field){padding:18px}
+ #root .shell .compat-camp-columns{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+ #root .shell .compat-creature{flex-wrap:wrap}
+ #root .shell .compat-creature-info{min-width:0;flex-basis:100%}
+ #root .shell .compat-identity-row,#root .shell .compat-build-row{grid-template-columns:minmax(0,1fr)}
+ #root .shell .compat-damage-row{grid-template-columns:minmax(0,1fr);gap:8px}
+ #root .shell .readiness-pc-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:1200px){
+ #root .shell .compat-damage-columns>.compat-damage:first-child,#root .shell .compat-damage-columns>.compat-damage:last-child{grid-column:1;grid-row:auto}
+}
