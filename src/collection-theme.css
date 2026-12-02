@@ -52,3 +52,5 @@
 #root .shell .header-save-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 #root .shell .header-save-actions button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:32px;padding:6px 10px;white-space:nowrap;font-size:12px}
 @media(max-width:1050px){#root .shell:has(.collection) .topbar{height:auto;min-height:46px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}#root .shell:has(.collection) .top-actions{flex-wrap:wrap}#root .shell .header-save-actions{order:1;width:100%}}
+
+#root .shell:has(.collection) .topbar{justify-content:flex-end}
