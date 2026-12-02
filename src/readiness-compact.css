@@ -1,6 +1,6 @@
 #root .shell .readiness-pc-panel{padding:14px}
-#root .shell .readiness-pc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,225px),1fr));gap:7px;max-height:520px;align-items:start;margin-top:10px}
-#root .shell .readiness-pc-candidate,#root .shell .readiness-pc-candidate.is-favorable{min-height:0;padding:9px 10px;gap:6px;border-width:1px;box-shadow:none;border-radius:9px}
+#root .shell .readiness-pc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,225px),1fr));gap:7px;max-height:520px;grid-auto-rows:minmax(104px,1fr);align-items:stretch;margin-top:10px}
+#root .shell .readiness-pc-candidate,#root .shell .readiness-pc-candidate.is-favorable{min-height:104px;height:100%;padding:9px 10px;gap:6px;border-width:1px;box-shadow:none;border-radius:9px}
 #root .shell .readiness-pc-candidate>.pc-candidate-header{min-height:0;gap:7px}
 #root .shell .pc-candidate-header>.portrait,#root .shell .pc-candidate-header>.portrait img{width:34px;height:34px}
 #root .shell .pc-candidate-identity{gap:1px}
