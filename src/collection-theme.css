@@ -48,9 +48,5 @@
  #root .shell:has(.collection) .import-copy{flex:1;max-width:none}
 }
 
-#root .shell:has(.collection) main{padding-top:18px}
-#root .shell .header-save-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-#root .shell .header-save-actions button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:32px;padding:6px 10px;white-space:nowrap;font-size:12px}
-@media(max-width:1050px){#root .shell:has(.collection) .topbar{height:auto;min-height:46px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}#root .shell:has(.collection) .top-actions{flex-wrap:wrap}#root .shell .header-save-actions{order:1;width:100%}}
-
-#root .shell:has(.collection) .topbar{justify-content:center}#root .shell:has(.collection) .top-actions{justify-content:center}#root .shell:has(.collection) .header-save-actions{justify-content:center}
+#root .shell .header-new-save{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 13px;border:1px solid #354b5a;border-radius:9px;color:#d9e8ef;background:#22303d;font-size:13px;white-space:nowrap}
+#root .shell .header-new-save:hover{background:#304251;border-color:#587181}
