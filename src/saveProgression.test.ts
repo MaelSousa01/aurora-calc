@@ -6,6 +6,17 @@ import {badgeVictories,completedCombats,readSaveProgression} from './saveProgres
 import {fightGroups} from './duel';
 import {availableCombats} from './combatOptions';
 const setBadge=(bytes:Uint8Array,slot:number,mask:number)=>{const offset=(slot*14+1)*4096;bytes[offset+0xfe4]=mask;new DataView(bytes.buffer).setUint16(offset+4086,checksum(bytes,offset,4080),true);};
+it('reconnait Archer au Mont Selenite avant le Pont Pepite sans confondre les autres Archer',()=>{
+ const bytes=fixture(),offset=15*4096,flag=0x500+46;
+ bytes[offset+0xee0+(flag>>>3)]|=1<<(flag&7);
+ new DataView(bytes.buffer).setUint16(offset+4086,checksum(bytes,offset,4080),true);
+ const done=completedCombats([],readSave(bytes.buffer).progression);
+ expect(done).toContain('progress-7');
+ expect(done).not.toContain('progress-8');
+ expect(done).not.toContain('progress-9');
+ expect(done).not.toContain('progress-14');
+ expect(availableCombats(done).some(o=>o.boss.id===fightGroups.find(g=>g.id==='progress-7')?.variants[0].id)).toBe(false);
+});
 it.each(badgeVictories)('identifie uniquement la victoire de $trainer à partir de son badge',rule=>{
  const bytes=fixture();setBadge(bytes,1,1<<(rule.flag-0x820));const roster=readSave(bytes.buffer);
  expect(roster.progression?.victories.map(v=>v.groupId)).toEqual([rule.groupId]);

@@ -5,6 +5,16 @@ import {existsSync,readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {fightGroups} from './duel';
 import rules from './data/progression-trainers.json';
+it.skipIf(!existsSync('oracle/inputs/rr41.gba'))('identifie Archer du Mont Selenite par son script et son equipe distincte',()=>{
+ const b=readFileSync('oracle/inputs/rr41.gba'),rule=rules.rules.find(r=>r.groupId==='progress-7')!;
+ expect(createHash('sha256').update(b).digest('hex')).toBe(rules.romSha256);
+ const script=Number(rule.scriptHex)-0x8000000,trainer=0x23eac8+rule.trainerId*40;
+ expect(b.subarray(script,script+4).toString('hex')).toBe('5c032e00');
+ expect(b[trainer+32]).toBe(3);
+ const party=b.readUInt32LE(trainer+36)-0x8000000;
+ expect(b.readUInt16LE(party+2)).toBe(18);
+ expect(b.readUInt16LE(party+4)).toBe(0x47f); // Glimmet, premier Pokemon du boss.
+});
 it.skipIf(!existsSync('oracle/inputs/rr41.gba'))('vérifie les IDs de bataille et les récompenses des règles dans la ROM originale',()=>{
  const b=readFileSync('oracle/inputs/rr41.gba');expect(createHash('sha256').update(b).digest('hex')).toBe(rules.romSha256);
  for(const rule of rules.rules){const offset=Number(rule.scriptHex)-0x8000000;expect(b[offset],rule.trainer).toBe(0x5c);expect(b.readUInt16LE(offset+2),rule.trainer).toBe(rule.trainerId);if(rule.rewardScriptHex!==undefined){const reward=Number(rule.rewardScriptHex)-0x8000000;expect(b[reward],rule.trainer).toBe(0x1a);expect(b.readUInt16LE(reward+1),rule.trainer).toBe(0x8000);expect(b.readUInt16LE(reward+3),rule.trainer).toBe(rule.rewardItemId);}expect(fightGroups.find(g=>g.id===rule.groupId),rule.trainer).toBeDefined();}

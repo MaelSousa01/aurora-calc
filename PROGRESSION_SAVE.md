@@ -179,3 +179,8 @@ Validation : empreinte et commandes contrôlées dans la ROM locale de référen
 - Garde du Casino : trainerbattle type 2 du dresseur 357 à 0x0816CAF5 ; texte de garde du poster à 0x08196E69 ; objet de carte 0x083BB990, pointeur de script 0x083BB9A0, carte intérieure 0x08351370 (section 94, Céladopole). Le marqueur de victoire est 0x665.
 
 Cette extension couvre 67 groupes distincts. Les marqueurs ne sont pas déduits d’un badge ultérieur. Archer au Mont Sélénite et les autres événements encore ambigus restent manuels : le flag 0x201 n’a pas été ajouté comme preuve autonome, car une autre scène de la ROM le positionne également. Les nouveaux cas positifs sont des fichiers synthétiques vérifiés avec le parseur, pas des captures authentiques de nouvelles victoires en jeu.
+
+## Archer au Mont Sélénite
+
+La victoire contre Archer est lue directement par le flag du dresseur ROM #46 (0x52E). Le script 0x0904BF9C lance ce combat et son équipe de trois Pokémon commence par Glimmet au niveau 18, ce qui le distingue des autres Archer. La déduction depuis le Pont Pépite reste un recours quand ce marqueur manque. Le niveau des Pokémon et le level cap ne constituent pas une preuve de victoire.
+

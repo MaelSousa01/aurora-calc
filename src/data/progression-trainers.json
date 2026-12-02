@@ -2,6 +2,14 @@
   "romSha256": "679d112cdfe699c2793d82c7e7999ac9dfca9e222ad5a85d4f8f1e457cd0283f",
   "rules": [
     {
+      "groupId": "progress-7",
+      "trainer": "Archer - Mont Sélénite",
+      "trainerId": 46,
+      "trainerName": "Archer",
+      "battleType": 3,
+      "scriptHex": "0x0904BF9C"
+    },
+    {
       "groupId": "progress-4",
       "trainer": "Falkner — musée d’Argenta",
       "trainerId": 45,
