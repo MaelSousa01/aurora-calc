@@ -5,15 +5,21 @@ import './combat-picker.css';
 type Option={boss:Boss;label:string};
 export const combatPageSize=10;
 export function combatPage(options:Option[],query:string,page:number){const matches=options.filter(o=>[o.label,...Object.values(combatDisplayLabel(o.label))].join(' ').toLocaleLowerCase('fr').includes(query.toLocaleLowerCase('fr')));const pages=Math.max(1,Math.ceil(matches.length/combatPageSize));const current=Math.max(0,Math.min(page,pages-1));return {rows:matches.slice(current*combatPageSize,(current+1)*combatPageSize),pages,current,total:matches.length};}
-export function trainerPortrait(label:string){
- const names=['falkner','bugsy','brock','misty','surge','erika','sabrina','koga','blaine','giovanni','lorelei','bruno','agatha','lance','archer','ariana','brendan','may','whitney','morty','chuck','jasmine','pryce','clair','chuck','brawly','wattson','flannery','norman','winona','tate','liza','juan','roxanne','wallace','steven','cynthia','brycen','cheren','roxie'];
- const text=label.toLowerCase(),name=names.find(n=>new RegExp('\\b'+n+'\\b').test(text));
- const sprite=name==='surge'?'ltsurge':name??(/rival|blue|gary/.test(text)?'blue':/rocket/.test(text)?'rocketgrunt':/youngster/.test(text)?'youngster':/lass/.test(text)?'lass':/hiker/.test(text)?'hiker':/bug catcher/.test(text)?'bugcatcher':/ace trainer/.test(text)?'acetrainer':/scientist/.test(text)?'scientist':null);
- return sprite?`https://play.pokemonshowdown.com/sprites/trainers/${sprite}.png`:null;
+const trainerNames=['falkner','bugsy','brock','misty','surge','erika','sabrina','koga','blaine','giovanni','lorelei','bruno','agatha','lance','archer','ariana','brendan','may','whitney','morty','chuck','jasmine','pryce','clair','brawly','wattson','flannery','norman','winona','tate','liza','juan','roxanne','wallace','steven','cynthia','brycen','cheren','roxie'];
+function trainerSprite(name:string){
+ if(/\b(rival|blue|gary)\b/.test(name))return 'blue';
+ const named=trainerNames.find(n=>new RegExp('\\b'+n+'\\b').test(name));if(named)return ({surge:'ltsurge',lorelei:'lorelei-gen3',agatha:'agatha-gen3'} as Record<string,string>)[named]??named;
+ const classes:[RegExp,string][]=[[/^super nerd\b/,'supernerd'],[/^(left |right )?guard\b|^grunt\b|rocket grunt/,'rocketgrunt'],[/^lass\b/,'lass'],[/^(bug )?catcher\b/,'bugcatcher'],[/^youngster\b/,'youngster'],[/^camper\b/,'camper'],[/^picnicker\b/,'picnicker'],[/^ace\b/,'acetrainer'],[/^beauty\b/,'beauty'],[/^sailor\b/,'sailor'],[/^gentleman\b/,'gentleman'],[/^rocker\b/,'rocker-gen3'],[/^fisherman\b/,'fisherman'],[/^bird ke/,'birdkeeper'],[/^biker\b/,'biker'],[/^cue ball\b/,'cueball-gen3'],[/^tamer\b/,'tamer-gen3'],[/^black belt\b/,'blackbelt'],[/^burglar\b/,'burglar'],[/^hiker\b/,'hiker'],[/^scientist\b/,'scientist']];
+ return classes.find(([pattern])=>pattern.test(name))?.[1]??'unknown';
 }
+export function trainerPortraits(label:string){const name=label.split(' · ')[0].trim().toLowerCase();let sprites:string[];
+ if(/ann\s*&\s*brooks/.test(name))sprites=['lass','gentleman'];else if(/edmond\s*&\s*trevor/.test(name))sprites=['sailor','sailor'];else if(/lola\s*&\s*sheila/.test(name))sprites=['beauty','beauty'];else sprites=name.split('&').map(part=>trainerSprite(part.trim()));
+ return sprites.map(sprite=>'/trainer-portraits/'+sprite+'.png');
+}
+export function trainerPortrait(label:string){return trainerPortraits(label)[0];}
 export function combatDisplayLabel(label:string){const [trainer,location,...parts]=label.split(' · ');const starters:Record<string,string>={CHARMANDER:'Salamèche',SQUIRTLE:'Carapuce',BULBASAUR:'Bulbizarre'};return {trainer,location:location??'',variant:parts.join(' · ').replace(/IF RIVAL HAS (CHARMANDER|SQUIRTLE|BULBASAUR)/gi,(_match,starter:string)=>'Rival : '+starters[starter.toUpperCase()])};}
 function CombatIdentity({label,main=false}:{label:string;main?:boolean}){const text=combatDisplayLabel(label);return <span className="combat-picker-copy">{main&&<span className="combat-picker-eyebrow">Combat sélectionné</span>}<strong>{text.trainer}</strong><span className="combat-picker-description">{text.location&&<span>{text.location}</span>}{text.variant&&<span className="combat-picker-variant">{text.variant}</span>}</span></span>;}
-function TrainerHead({label}:{label:string}){const [failed,setFailed]=useState('');const url=trainerPortrait(label);return <span className="combat-trainer-head" aria-hidden="true">{url&&failed!==url?<img src={url} alt="" loading="lazy" onError={()=>setFailed(url)}/>:<UserRound size={28}/>}</span>;}
+function TrainerHead({label}:{label:string}){const [failed,setFailed]=useState<string[]>([]);const urls=trainerPortraits(label);return <span className={'combat-trainer-head'+(urls.length>1?' is-pair':'')} aria-hidden="true">{urls.map((url,i)=>failed.includes(url)?<UserRound key={url+i} size={28}/>:<img key={url+i} src={url} alt="" loading="eager" decoding="async" onError={()=>setFailed(previous=>[...previous,url])}/>)}</span>;}
 export function CombatPicker({options,value,onChange}:{options:Option[];value:string;onChange:(id:string)=>void}){
  const [open,setOpen]=useState(false),[query,setQuery]=useState(''),[page,setPage]=useState(0),id=useId();const selected=options.find(o=>o.boss.id===value),view=combatPage(options,query,page);
  return <div className="combat-picker" onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node|null))setOpen(false);}} onKeyDown={e=>{if(e.key==='Escape'){setOpen(false);document.getElementById(id+'-trigger')?.focus();}}}>

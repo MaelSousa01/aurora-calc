@@ -1,0 +1,320 @@
+{
+  "retrieved": "2026-12-01",
+  "assets": [
+    {
+      "slug": "acetrainer",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/acetrainer.png",
+      "sha256": "918f551f12e3d8791064524df1051c2ee0b21085c240ca430cec5992e16b373f"
+    },
+    {
+      "slug": "acetrainerf",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/acetrainerf.png",
+      "sha256": "37c20636f55a8d55e5bece8340014804a7929de09ed623f1fd0e2dfe5df453f5"
+    },
+    {
+      "slug": "agatha-gen3",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/agatha-gen3.png",
+      "sha256": "02d71ad52d126cd452a51c4a10720c3b6293327fa96fb4816bea0237f13039a4"
+    },
+    {
+      "slug": "archer",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/archer.png",
+      "sha256": "993c8e9a4810bcedf2e826411d350764684f1bbc883bcf2dc43cb123463c1dda"
+    },
+    {
+      "slug": "ariana",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/ariana.png",
+      "sha256": "fddc983a0f9c0fea81bffb3fc62590e6b8f85cd9700ea04fb0c2eae846c33bad"
+    },
+    {
+      "slug": "beauty",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/beauty.png",
+      "sha256": "5bf9ed6f963537abef5a6f64db0a9350ec5d82eeba4e2d6e1980983041d05175"
+    },
+    {
+      "slug": "biker",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/biker.png",
+      "sha256": "1c16207bc76b265fbbe3d1871f4815b67e26e38bc859f109245cdd513f5e89ac"
+    },
+    {
+      "slug": "birdkeeper",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/birdkeeper.png",
+      "sha256": "315368dda3a05334cffc3beb5447f0e1b9946d4548bd12043898f332992d1686"
+    },
+    {
+      "slug": "blackbelt",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/blackbelt.png",
+      "sha256": "774c25b47e8d923b62b90fc5d67fb31e6535cdbdb173356e194e4d8ccbdda9ac"
+    },
+    {
+      "slug": "blaine",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/blaine.png",
+      "sha256": "9b5a5a39abbb5768333d505bd4850da75ec0607f77a586529d201adf09ed9471"
+    },
+    {
+      "slug": "blue",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/blue.png",
+      "sha256": "96bc04edd003af3e1235360db3ca6ef2ee27794891f48712d0035c7508c5b5af"
+    },
+    {
+      "slug": "brawly",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/brawly.png",
+      "sha256": "88f578f24d5ed95537289ae09b7b91d825791b8fbbf0aad4e9bc1008e5934a33"
+    },
+    {
+      "slug": "brendan",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/brendan.png",
+      "sha256": "53278e71b5f993a5001e5b2195aa7e51cb82b2d6ff020eabfbb6c20167ecadae"
+    },
+    {
+      "slug": "brock",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/brock.png",
+      "sha256": "ca422c284f250814332bcc61df1aaf174dd450477676028dec400750638a319d"
+    },
+    {
+      "slug": "bruno",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/bruno.png",
+      "sha256": "684f59891985fab14f17e4573bef974c66a09587b6bfdab37bd98302241dba55"
+    },
+    {
+      "slug": "brycen",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/brycen.png",
+      "sha256": "f6d67e86136f6f58357f5b2a9477fd303419992c4123f5b00c271c99258043d6"
+    },
+    {
+      "slug": "bugcatcher",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/bugcatcher.png",
+      "sha256": "87a8f6be79f14010dbe3add103527c5ab19628ecfbb50f8fd37de0ea98379c24"
+    },
+    {
+      "slug": "bugsy",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/bugsy.png",
+      "sha256": "8476fc569a4a6a3ea9058abe8533b757111a6cb0121b08c548b4d6339ebf247f"
+    },
+    {
+      "slug": "burglar",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/burglar.png",
+      "sha256": "61158ad2b9792f579a96697c1085dac63d345ea27b6448a0213927c213ac9374"
+    },
+    {
+      "slug": "camper",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/camper.png",
+      "sha256": "5ab34e4db03d30da68f42a39c36462ab25f3fe9df8763e02a880cb42c0689088"
+    },
+    {
+      "slug": "cheren",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/cheren.png",
+      "sha256": "be067c89c6fdcc4d26c783b1e3e74d063edfa4e965c70e2eb21849ae2787c370"
+    },
+    {
+      "slug": "chuck",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/chuck.png",
+      "sha256": "72419084e22a245316a4a9940547668059c8d62ec9e2f38cb006699ef94c69f1"
+    },
+    {
+      "slug": "clair",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/clair.png",
+      "sha256": "d1505fd9dd10b55f3cf5bb3411f53a1d52c926ec6694943ee0565561f779b04d"
+    },
+    {
+      "slug": "cueball-gen3",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/cueball-gen3.png",
+      "sha256": "3cce1f35341fe3789a517e7538314ac638c312cd350bfb2e36526180b01882c6"
+    },
+    {
+      "slug": "cynthia",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/cynthia.png",
+      "sha256": "717578631bc6307769e551d3c88986eabf67991b771e4ccb4c2496d44ac620b8"
+    },
+    {
+      "slug": "erika",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/erika.png",
+      "sha256": "caedbaf5ee37143a3a223bd9d4c36b1aceafc5555e7a8c3a42b2804683750490"
+    },
+    {
+      "slug": "falkner",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/falkner.png",
+      "sha256": "3a40952db23a1b64b2c18ff2e9a2413c55754f7592d5f1b9d1b462c89b01a4ef"
+    },
+    {
+      "slug": "fisherman",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/fisherman.png",
+      "sha256": "50a5ae4effed835ccc76571649299fd7d5960ac880d23da9f564405a2b2409fe"
+    },
+    {
+      "slug": "flannery",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/flannery.png",
+      "sha256": "ba97770d5155614dc6cf1e131363412bdbb230de25a2fcca4535b6263e628043"
+    },
+    {
+      "slug": "gentleman",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/gentleman.png",
+      "sha256": "75511bb652f36c68f1f7c8eaeb168070204571f25bc299a4e34d3310a9a8d8f8"
+    },
+    {
+      "slug": "giovanni",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/giovanni.png",
+      "sha256": "44a80c7f8d4d9de86f66d45623890d3965bc67e2691e4d6caea9f6f5122c6c13"
+    },
+    {
+      "slug": "hiker",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/hiker.png",
+      "sha256": "81c95e53f09c2bcb47170cf793befaf070dcb904750c457fab1654d8be0d7fcf"
+    },
+    {
+      "slug": "jasmine",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/jasmine.png",
+      "sha256": "3afa3e8dc58ff4a439a33e3bf6ec31ff93c087d651b4bdb2cfad6810faa8a116"
+    },
+    {
+      "slug": "juan",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/juan.png",
+      "sha256": "884b44d41fb8e62bf3dfc7ceff4574118ca7b2bbcd5d24f004615629b634601f"
+    },
+    {
+      "slug": "koga",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/koga.png",
+      "sha256": "77f405e55dbea9dbdb2abca76011b6ec37419ce4e4e00938091f77bd883f1f6a"
+    },
+    {
+      "slug": "lance",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/lance.png",
+      "sha256": "af8511d1620255a915fc83152db79472a55451790478596fad08b881316cd13f"
+    },
+    {
+      "slug": "lass",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/lass.png",
+      "sha256": "9df61959812b15d8ad3cb43efd8659778b62d63d86fa7ecb70dc684c1455e17f"
+    },
+    {
+      "slug": "liza",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/liza.png",
+      "sha256": "7277fdf1d6f33ab172e7e360afd5792fccefb07cd9dcddd3b77260c7c89c6493"
+    },
+    {
+      "slug": "lorelei-gen3",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/lorelei-gen3.png",
+      "sha256": "dda64e001305bc2f6b544dc5322ec973115fe836abcde01719ac93f381719f2c"
+    },
+    {
+      "slug": "ltsurge",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/ltsurge.png",
+      "sha256": "adab47aa1fbd814484ee9697f4d2b1153169c9e0412696139de0f1372f6e03ce"
+    },
+    {
+      "slug": "may",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/may.png",
+      "sha256": "593a94d2106e24a57b073d8abcffad386310a34916900481b01ccef7ef8c0e1b"
+    },
+    {
+      "slug": "misty",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/misty.png",
+      "sha256": "5efe2a5176796ebe3e18168b6a87b80b72d89393f4dc25d35dd0ebe2b0b2f5cc"
+    },
+    {
+      "slug": "morty",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/morty.png",
+      "sha256": "cb493a51ffc25e7f01514f79be883a3c89617c948ec814067ab86c0a4846276f"
+    },
+    {
+      "slug": "norman",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/norman.png",
+      "sha256": "e6b0e32fa92f715431e0b4767a09fa5844fd9f904d2e4fcebcb8bb94282432b0"
+    },
+    {
+      "slug": "picnicker",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/picnicker.png",
+      "sha256": "72eee3ffb156a03f6451d7996d370434361c4fe0b8241956befb248af1a82954"
+    },
+    {
+      "slug": "pryce",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/pryce.png",
+      "sha256": "83c8cda85a3c8c2886f137b5474ecfc37b6a4ae4a593f572c457bd1a57ba6851"
+    },
+    {
+      "slug": "rocker-gen3",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/rocker-gen3.png",
+      "sha256": "2ad66fd675b833c078a598f30266ba41ca51bb70f85563454d8ecb20c8363453"
+    },
+    {
+      "slug": "rocketgrunt",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/rocketgrunt.png",
+      "sha256": "d9a2f9a5dba8cdafd25192951c1c5f1ebad1f2d2b6d4cbd2cc2dffbb81e81c9e"
+    },
+    {
+      "slug": "roxanne",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/roxanne.png",
+      "sha256": "05048799d17e358acb00221add5e0aaab609e049588a08b399c30f8f622aa6ec"
+    },
+    {
+      "slug": "roxie",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/roxie.png",
+      "sha256": "a7a80ec0a71bbc5b7c4c3fcb549385e742331d0aec881169a324e337a41b8da7"
+    },
+    {
+      "slug": "sabrina",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/sabrina.png",
+      "sha256": "f202e06591e814f4a2cc6190b832dee826612522b3094d6894dbea697e086117"
+    },
+    {
+      "slug": "sailor",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/sailor.png",
+      "sha256": "00d05418f10eff9eae63fe6ecbc4e2f283ff7ee5a1b63aba6fe42fe6e52f9e25"
+    },
+    {
+      "slug": "scientist",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/scientist.png",
+      "sha256": "53eac4ec8ce58211fa9d84c3b3739090aa0f47e8f1bbdf89a248c73dfa695c6e"
+    },
+    {
+      "slug": "steven",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/steven.png",
+      "sha256": "ac71965ed7dd755b436a00c39392754ad1a527a3edb808695842ecfbf1c74b31"
+    },
+    {
+      "slug": "supernerd",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/supernerd.png",
+      "sha256": "00545b0ba2f3cd86b3c878c566b1375441e889edf7280319c97a95c472242b8e"
+    },
+    {
+      "slug": "tamer-gen3",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/tamer-gen3.png",
+      "sha256": "47d481b0404b8ed9bea704fb588d4fcbc00694f927c9632cdf6140d0a5ca39d6"
+    },
+    {
+      "slug": "tate",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/tate.png",
+      "sha256": "18a10304286e7197a9504027e464cb1a515473761f5f22ea93a424162d0ccc00"
+    },
+    {
+      "slug": "unknown",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/unknown.png",
+      "sha256": "f0566e75b7423bc65c6dfa7130faba89aee11e77ccbe2bfa4af3822570f342eb"
+    },
+    {
+      "slug": "wallace",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/wallace.png",
+      "sha256": "ff7e920a0d28fe3f074d2b31ae2e4e1f1b86e0c782c88bdd04f87f7052f4fa9b"
+    },
+    {
+      "slug": "wattson",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/wattson.png",
+      "sha256": "0345b277a1d70276a302e3411a5fbabf8547a4ba854cdb5a395076a0da631f67"
+    },
+    {
+      "slug": "whitney",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/whitney.png",
+      "sha256": "3d4ae3d7ac88b1293b3ea57ea52f3983497f9ef1c28dd1080923d66a32001a37"
+    },
+    {
+      "slug": "winona",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/winona.png",
+      "sha256": "4a144e34a297c4e1e9d4febe5014828e9ba29d1c379bf95fee54a27709c86538"
+    },
+    {
+      "slug": "youngster",
+      "url": "https://play.pokemonshowdown.com/sprites/trainers/youngster.png",
+      "sha256": "4cd5365f7bfcefdaad4f5dd384674f489a42b70a0443397be8e1faac39942fab"
+    }
+  ]
+}

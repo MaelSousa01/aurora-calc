@@ -1,3 +1,8 @@
+## 0.47.43 - 2 décembre 2026
+
+- Pastille de détection de l’équipe du rival retirée du bandeau, détection et variante conservées.
+- Portraits locaux vérifiés : classes de dresseurs complétées, liens Lorelei/Agatha corrigés, portraits doubles pour les duos. Chargement externe supprimé du sélecteur.
+
 ## 0.47.42 - 1er décembre 2026
 
 - Icônes d’objets : priorité aux sprites transparents pour les objets standards, à la place des images avec fond de palette opaque. Repli Radical Red conservé pour les objets spécifiques.

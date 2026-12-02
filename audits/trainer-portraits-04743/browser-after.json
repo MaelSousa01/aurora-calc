@@ -1,0 +1,175 @@
+{
+  "checks": [
+    {
+      "name": "next-shows-page-two",
+      "passed": true
+    },
+    {
+      "name": "previous-keeps-menu-open",
+      "passed": true
+    },
+    {
+      "name": "previous-shows-page-one",
+      "passed": true
+    },
+    {
+      "name": "first-page-boundary-stays-open",
+      "passed": true
+    },
+    {
+      "name": "keyboard-boundary-stays-open",
+      "passed": true
+    },
+    {
+      "name": "last-page-stays-open",
+      "passed": true
+    },
+    {
+      "name": "last-page-boundary-stays-open",
+      "passed": true
+    },
+    {
+      "name": "back-from-last-page",
+      "passed": true
+    },
+    {
+      "name": "popover-marine-color",
+      "passed": true,
+      "detail": "rgb(32, 42, 53)"
+    },
+    {
+      "name": "selected-option-marine",
+      "passed": true
+    },
+    {
+      "name": "search-resets-page",
+      "passed": true
+    },
+    {
+      "name": "selection-closes-menu",
+      "passed": true
+    },
+    {
+      "name": "escape-closes-menu",
+      "passed": true
+    },
+    {
+      "name": "no-runtime-errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "rival-variant-presented-clearly",
+      "passed": true
+    },
+    {
+      "name": "last-import-date-removed",
+      "passed": true
+    },
+    {
+      "name": "trainer-heading-and-place",
+      "passed": true
+    },
+    {
+      "name": "portrait-enlarged",
+      "passed": true
+    },
+    {
+      "name": "save-refresh-still-opens-import",
+      "passed": true
+    },
+    {
+      "name": "1440-no-horizontal-overflow",
+      "passed": true
+    },
+    {
+      "name": "1440-import-to-right-of-picker",
+      "passed": true
+    },
+    {
+      "name": "1920-no-horizontal-overflow",
+      "passed": true
+    },
+    {
+      "name": "1920-import-to-right-of-picker",
+      "passed": true
+    },
+    {
+      "name": "3200-no-horizontal-overflow",
+      "passed": true
+    },
+    {
+      "name": "3200-import-to-right-of-picker",
+      "passed": true
+    },
+    {
+      "name": "detected-rival-pill-removed",
+      "passed": true
+    },
+    {
+      "name": "selected-portrait-local-and-loaded",
+      "passed": true
+    },
+    {
+      "name": "GRUNT-portraits-present",
+      "passed": true,
+      "detail": [
+        {
+          "src": "http://127.0.0.1:5188/trainer-portraits/rocketgrunt.png",
+          "loaded": true
+        },
+        {
+          "src": "http://127.0.0.1:5188/trainer-portraits/rocketgrunt.png",
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "name": "LORELEI-portraits-present",
+      "passed": true,
+      "detail": [
+        {
+          "src": "http://127.0.0.1:5188/trainer-portraits/lorelei-gen3.png",
+          "loaded": true
+        },
+        {
+          "src": "http://127.0.0.1:5188/trainer-portraits/lorelei-gen3.png",
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "name": "AGATHA-portraits-present",
+      "passed": true,
+      "detail": [
+        {
+          "src": "http://127.0.0.1:5188/trainer-portraits/agatha-gen3.png",
+          "loaded": true
+        },
+        {
+          "src": "http://127.0.0.1:5188/trainer-portraits/agatha-gen3.png",
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "name": "ANN & BROOKS-portraits-present",
+      "passed": true,
+      "detail": [
+        {
+          "src": "http://127.0.0.1:5188/trainer-portraits/lass.png",
+          "loaded": true
+        },
+        {
+          "src": "http://127.0.0.1:5188/trainer-portraits/gentleman.png",
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "name": "duo-has-both-portraits",
+      "passed": true
+    }
+  ],
+  "exceptions": []
+}
