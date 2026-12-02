@@ -1,4 +1,6 @@
 /* Collection palette: retain type colors and the red death state. */
+#root .shell .brand-mark{background:#1b2b35;border-color:#3e5a69;box-shadow:none}
+#root .shell .brand-mark img{display:block;width:38px;height:38px;object-fit:contain;image-rendering:auto}
 #root .shell:has(.collection) .import-banner{background:linear-gradient(115deg,#182a34,#17212d 72%);border-color:#344b5a}
 #root .shell:has(.collection) .import-copy :is(h2,p){color:#e2edf4}
 #root .shell:has(.collection) :is(.mini-label,.save-progression-status){color:#90d7bf}
