@@ -16,3 +16,6 @@
 #root .shell .pc-matchup-compact .priority{color:#e5c785}
 #root .shell .readiness-pc-panel .pc-matchup-summary{margin:8px 0}
 @media(max-width:700px){#root .shell .readiness-pc-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,205px),1fr))}}
+
+#root .shell .readiness-pc-candidate,#root .shell .readiness-pc-candidate.is-favorable{background:#293b4b}
+#root .shell .readiness-pc-candidate:not(.is-favorable){border-color:#465362}
