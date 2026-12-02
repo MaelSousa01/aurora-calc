@@ -1,0 +1,2 @@
+import {it,expect} from 'vitest';import {renderToStaticMarkup} from 'react-dom/server';import {TypePill} from './BossHub';
+it('renders French badge and keeps effectiveness counts',()=>{const html=renderToStaticMarkup(<TypePill type="Water"> ×2</TypePill>);expect(html).toContain('aria-label="Eau"');expect(html).toContain('calculator-type-art');expect(html).toContain('×2');expect(html).not.toContain('>Water<');});

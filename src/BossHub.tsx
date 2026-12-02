@@ -1,3 +1,4 @@
+import {TypeBadge} from './TypeBadge';
 import type {SaveVictory} from './saveProgression';
 import {rivalVariants,type StarterChoice} from './rivalStarter';
 import './boss-calc.css';
@@ -9,7 +10,7 @@ import {fightGroups,typeMatchups} from './duel';
 import type {Mon} from './model';
 import dex from './data/types.json';
 export function Portrait({species}:{species:string}){const[n,setN]=useState(0);useEffect(()=>setN(0),[species]);const urls=portraitSources(species);return <span className="portrait">{n<urls.length?<img key={urls[n]} src={urls[n]} alt={species} loading="lazy" onError={()=>setN(i=>i+1)}/>:<Swords size={23}/>}</span>}
-export function TypePill({type,children}:{type:string;children?:React.ReactNode}){return <span className="type-pill" style={{color:(dex.colors as Record<string,string>)[type],background:(dex.colors as Record<string,string>)[type]+'20'}}>{type}{children}</span>}
+export function TypePill({type,children}:{type:string;children?:React.ReactNode}){return <span className="boss-type-badge"><TypeBadge type={type}/>{children&&<span className="boss-type-factor">{children}</span>}</span>}
 const statNames:Record<string,string>={hp:'PV',atk:'ATQ',def:'DÉF',spa:'ATQ SPÉ',spd:'DÉF SPÉ',spe:'VIT'};
 export function BossHub({mons,highest,done,automatic=[],starterChoice,onDone,onSelect,onCalc,onAdvice}:{automatic?:SaveVictory[];starterChoice?:StarterChoice;mons:Mon[];highest:number;done:string[];onDone:(id:string)=>void;onSelect:(b:Boss)=>void;onAdvice?:(b:Boss)=>void;onCalc:(b:Boss,index:number,allyId?:string)=>void}){
  const[query,setQuery]=useState(''),[expanded,setExpanded]=useState<string|null>(null),[extra,setExtra]=useState(false),[showCompleted,setShowCompleted]=useState(false),[variant,setVariant]=useState<Record<string,string>>({}),[analysis,setAnalysis]=useState<Record<string,Candidate[]>>({}),[busy,setBusy]=useState('');

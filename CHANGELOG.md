@@ -1,3 +1,8 @@
+# 0.47.46 — 2 décembre 2026
+
+- Correction du nom de sprite de Cheniselle Cape Sable pour utiliser la version transparente.
+- Pastilles françaises originales partagées entre le calculateur et la préparation des boss, avec conservation des multiplicateurs.
+
 # 0.47.45 — 2 décembre 2026
 
 - Préparer un boss utilise toute la largeur disponible, avec des sprites plus lisibles.
