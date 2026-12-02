@@ -404,3 +404,9 @@ body,#root .shell{background:#181d24}
 @media(max-width:1200px){
  #root .shell .compat-damage-columns>.compat-damage:first-child,#root .shell .compat-damage-columns>.compat-damage:last-child{grid-column:1;grid-row:auto}
 }
+
+/* Boss preparation uses the available desktop workspace. */
+#root .shell.bosses-active main{max-width:none;width:100%;padding-left:28px;padding-right:28px}
+#root .shell.bosses-active .team-strip .portrait,#root .shell.bosses-active .team-strip .portrait img{width:48px;height:48px;background:transparent}
+#root .shell.bosses-active .fight-summary{min-height:94px}
+@media(max-width:850px){#root .shell.bosses-active main{padding-left:14px;padding-right:14px}#root .shell.bosses-active .team-strip .portrait,#root .shell.bosses-active .team-strip .portrait img{width:32px;height:32px}}

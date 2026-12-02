@@ -1,0 +1,72 @@
+{
+  "checks": [
+    {
+      "name": "1080-full-width",
+      "passed": true,
+      "detail": {
+        "x": 28,
+        "w": 1018,
+        "overflow": false
+      }
+    },
+    {
+      "name": "1080-no-overflow",
+      "passed": true,
+      "detail": {
+        "x": 28,
+        "w": 1018,
+        "overflow": false
+      }
+    },
+    {
+      "name": "1920-full-width",
+      "passed": true,
+      "detail": {
+        "x": 28,
+        "w": 1858,
+        "overflow": false
+      }
+    },
+    {
+      "name": "1920-no-overflow",
+      "passed": true,
+      "detail": {
+        "x": 28,
+        "w": 1858,
+        "overflow": false
+      }
+    },
+    {
+      "name": "3440-full-width",
+      "passed": true,
+      "detail": {
+        "x": 28,
+        "w": 3378,
+        "overflow": false
+      }
+    },
+    {
+      "name": "3440-no-overflow",
+      "passed": true,
+      "detail": {
+        "x": 28,
+        "w": 3378,
+        "overflow": false
+      }
+    },
+    {
+      "name": "expand-preserved",
+      "passed": true
+    },
+    {
+      "name": "sprite-containers-transparent",
+      "passed": true
+    },
+    {
+      "name": "no-runtime-exceptions",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "exceptions": []
+}

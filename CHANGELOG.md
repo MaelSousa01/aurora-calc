@@ -1,3 +1,8 @@
+# 0.47.45 — 2 décembre 2026
+
+- Préparer un boss utilise toute la largeur disponible, avec des sprites plus lisibles.
+- Les formes standard utilisent prioritairement les sprites transparents ; correction du fond vert de Tapatoès. Les formes exclusives RR conservent leurs ressources dédiées.
+
 # 0.47.44 — 2 décembre 2026
 
 - Calculateur adapté automatiquement aux fenêtres étroites et écrans verticaux, sans modifier la disposition ultra-large.
