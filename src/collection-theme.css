@@ -37,3 +37,11 @@
 #root .shell:has(.collection) .collection-machine-table td:nth-child(2){color:#f0f7f8}
 #root .shell:has(.collection) :is(.collection-machine-table td a,.collection-item-location a){color:#91e2c6}
 #root .shell:has(.collection) :is(button,a,select,input):focus-visible{outline-color:#99e5ca}
+
+/* Let the collection use wide and ultrawide displays. */
+@media(min-width:1450px){
+ #root .shell:has(.collection) main{max-width:none;width:100%;padding-inline:clamp(28px,2.2vw,64px)}
+ #root .shell:has(.collection) .mon-grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+ #root .shell:has(.collection) .import-banner{gap:32px}
+ #root .shell:has(.collection) .import-copy{flex:1;max-width:none}
+}
