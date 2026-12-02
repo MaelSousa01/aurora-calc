@@ -24,7 +24,7 @@ const Calculator=lazy(()=>import('./Calculator').then(m=>({default:m.Calculator}
 
 const Battle=lazy(()=>import('./Battle').then(m=>({default:m.Battle})));
 
-const loading=<p role="status" className="fineprint">Chargement de cet écran…</p>;
+const loading=<div className="page-loading" role="status" aria-live="polite"><div className="page-loading-card"><span className="page-loading-emblem"><img src="/suicune-emblem.png" alt=""/></span><strong>Préparation de votre aventure</strong><span>Chargement des données du combat…</span><span className="page-loading-track" aria-hidden="true"><i/></span></div></div>;
 type Tab='collection'|'bosses'|'calc'|'battle'|'history';
 const loaded=loadState();
 function Sprite({mon,large=false}:{mon:Pick<Mon,'species'|'speciesId'>;large?:boolean}){const[index,setIndex]=useState(0);useEffect(()=>setIndex(0),[mon.species]);const slug=mon.species.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9-]/g,'');const id=mon.speciesId||(dex.spriteIds as Record<string,number>)[mon.species];const urls=[`https://play.pokemonshowdown.com/sprites/gen5/${slug}.png`,`https://play.pokemonshowdown.com/sprites/dex/${slug}.png`,...(id?[`https://raw.githubusercontent.com/JwowSquared/Radical-Red-Pokedex/master/graphics/species/front/${id}.png`]:[])];return <div className={`sprite ${large?'large':''}`}>{index>=urls.length?<Box size={large?42:28}/>:<img key={`${slug}-${index}`} alt={mon.species} loading="lazy" src={urls[index]} onError={()=>setIndex(i=>i+1)}/>}</div>}
@@ -64,7 +64,7 @@ export default function App(){
  </Suspense>
  {tab==='history'&&<section className="panel"><div className="section-heading"><h2>Journal de la campagne</h2><button className="secondary" onClick={()=>restore.current?.click()}>Restaurer un suivi</button></div>{state.journal.length?state.journal.map((e,i)=><div className="journal" key={i}><History size={17}/><div><p>{e.text}</p><small>{new Date(e.at).toLocaleString('fr-FR')}</small></div></div>):<Empty title="Votre journal est encore vide"/>}<div className="danger-zone"><p>Une nouvelle campagne efface le suivi local et les morts. Exportez le suivi pour pouvoir le conserver.</p><button className="secondary" onClick={()=>{if(window.confirm('Effacer tout le suivi local et commencer une nouvelle campagne ?')){setState(emptyState());setStorageBlocked(false);}}}>Nouvelle campagne</button></div></section>}
  </main></div>
- {selected&&<Suspense fallback={loading}><MonDetail mon={selected} close={()=>setSelected(null)}/></Suspense>}
+ {selected&&<Suspense fallback={<p role="status">Ouverture de la fiche…</p>}><MonDetail mon={selected} close={()=>setSelected(null)}/></Suspense>}
  {pendingDeath&&<div className="overlay"><div className="confirm panel" role="dialog" aria-modal="true" aria-labelledby="death-title"><Skull size={30}/><h2 id="death-title">Déclarer {pendingDeath.nickname||pendingDeath.species} mort ?</h2><p>Il sera exclu des recommandations, même après réimportation d’une ancienne sauvegarde.</p><div className="actions"><button className="secondary" onClick={()=>setPendingDeath(null)}>Annuler</button><button className="danger-button" onClick={()=>{setState(s=>declareDead(s,player,pendingDeath.id,false));setPendingDeath(null);}}>Confirmer la mort</button></div></div></div>}
  </div>;
 }
