@@ -18,6 +18,8 @@
 #root .shell .readiness-team-slot>button.readiness-slot-clear{position:absolute;z-index:2;top:4px;right:4px;display:grid;place-items:center;width:22px;height:22px;min-height:0;padding:0;border:1px solid #5b7182;border-radius:6px;background:#1a2934;color:#c9dbe5;box-shadow:none}
 #root .shell .readiness-team-slot>button.readiness-slot-clear:hover{background:#364d5c;border-color:#96c8ed;color:#fff}
 #root .shell .readiness-team-slot>button.readiness-slot-clear:focus-visible{outline:2px solid #96c8ed;outline-offset:1px}
+#root .shell .readiness-team-tools .readiness-clear-team{min-height:32px;padding:6px 10px;font-size:12px;background:#1c2934;border:1px solid #455b6a;color:#c5d5df;border-radius:7px}
+#root .shell .readiness-team-tools .readiness-clear-team:hover:enabled{border-color:#8eb8cf;color:#fff}
 @media(max-width:700px){#root .shell .readiness-pc-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,205px),1fr))}}
 
 #root .shell .readiness-pc-candidate,#root .shell .readiness-pc-candidate.is-favorable{background:#293b4b}
