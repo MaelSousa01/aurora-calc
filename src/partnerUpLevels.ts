@@ -11,7 +11,7 @@ function originalLevel(level:string,highest:number){
 
 /** Both players use the fight's level cap in this run. */
 export function partnerUpBoss(boss:Boss,levelCap:number):Boss{
- return {...boss,pokemon:boss.pokemon.map(mon=>{
+ return {...boss,levelCap,pokemon:boss.pokemon.map(mon=>{
   const normalLevel=originalLevel(mon.level,levelCap);
   return {...mon,level:String(Math.min(100,Math.max(normalLevel,levelCap-2)))};
  })};
