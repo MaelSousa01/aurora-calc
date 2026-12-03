@@ -8,7 +8,7 @@ it('relève seulement les membres sous le seuil du duo sans modifier le catalogu
   {species:'Onix',level:'25',nature:'Hardy',ability:'',item:'',moves:[]},
   {species:'Geodude',level:'highest - 1',nature:'Hardy',ability:'',item:'',moves:[]},
  ]} satisfies Boss;
- expect(partnerUpBoss(boss,20,27).pokemon.map(m=>m.level)).toEqual(['25','25','25']);
+ expect(partnerUpBoss(boss,27).pokemon.map(m=>m.level)).toEqual(['25','25','26']);
  expect(boss.pokemon.map(m=>m.level)).toEqual(['18','25','highest - 1']);
- expect(partnerUpBoss(boss,20,18).pokemon.map(m=>m.level)).toEqual(['18','25','19']);
+ expect(partnerUpBoss(boss,20).pokemon.map(m=>m.level)).toEqual(['18','25','19']);
 });
