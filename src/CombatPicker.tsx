@@ -14,7 +14,7 @@ function trainerSprite(name:string){
 }
 export function trainerPortraits(label:string){const name=label.split(' · ')[0].trim().toLowerCase();let sprites:string[];
  if(/ann\s*&\s*brooks/.test(name))sprites=['lass','gentleman'];else if(/edmond\s*&\s*trevor/.test(name))sprites=['sailor','sailor'];else if(/lola\s*&\s*sheila/.test(name))sprites=['beauty','beauty'];else sprites=name.split('&').map(part=>trainerSprite(part.trim()));
- return sprites.map(sprite=>'/trainer-portraits/'+sprite+'.png');
+ return sprites.map(sprite=>import.meta.env.BASE_URL+'trainer-portraits/'+sprite+'.png');
 }
 export function trainerPortrait(label:string){return trainerPortraits(label)[0];}
 export function combatDisplayLabel(label:string){const [trainer,location,...parts]=label.split(' · ');const starters:Record<string,string>={CHARMANDER:'Salamèche',SQUIRTLE:'Carapuce',BULBASAUR:'Bulbizarre'};return {trainer,location:location??'',variant:parts.join(' · ').replace(/IF RIVAL HAS (CHARMANDER|SQUIRTLE|BULBASAUR)/gi,(_match,starter:string)=>'Rival : '+starters[starter.toUpperCase()])};}
