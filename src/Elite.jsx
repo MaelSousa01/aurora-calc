@@ -69,7 +69,7 @@ function Desk({engine}){
       window.dispatchEvent(new CustomEvent('rr-import',{detail:file}))
       location.hash='';return
     }
-    const next=profile.readSave(buffer)
+    const next=engine.readSave(buffer)
     localStorage.setItem(key,JSON.stringify(next));setSave(next)
     setParty(fromSave(next,data).filter(p=>p.location==='party'&&!p.isEgg))
     setOpts({difficulty:next.difficulty,badges:next.badges,evs:!next.evsDisabled})

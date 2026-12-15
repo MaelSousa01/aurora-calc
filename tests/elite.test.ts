@@ -1,4 +1,4 @@
-import {it,expect} from 'vitest'
+import {it,expect,vi} from 'vitest'
 import {createEngine,trainerLevel} from '../src/elite.mjs'
 import {profiles} from '../src/gameProfiles'
 import {readFileSync} from 'node:fs'
@@ -26,7 +26,7 @@ it('Opportunist au seuil de 50 %',()=>{
 
 
 import {readEliteSave,eliteReduxSections,DATA_SIZE,PC_MONS,BOX_MON_SIZE} from '../src/eliteSave'
-it('sections désordonnées, niveaux PC et boîte 25',()=>{
+it('sections désordonnées, niveaux PC et boîte 25',async()=>{
  const b=new ArrayBuffer(131072), v=new DataView(b)
  for(let i=0;i<20;i++){
    const off=(19-i)*4096+DATA_SIZE
@@ -38,7 +38,10 @@ it('sections désordonnées, niveaux PC et boîte 25',()=>{
    const at=PC_MONS+(box-1)*30*BOX_MON_SIZE
    v.setUint16(pos(at+16),1,true);v.setUint32(pos(at+8),10000*2048,true)
  }
- const save=readEliteSave(b)
+ vi.stubGlobal('fetch',async (path:string)=>Response.json(JSON.parse(readFileSync('public/'+path,'utf8'))))
+ const loaded=await profiles.eliteRedux.load().finally(()=>vi.unstubAllGlobals())
+ expect(loaded.readSave).toBe(readEliteSave)
+ const save=loaded.readSave(b)
  expect(save.pc.map(p=>[p.level,p.dead])).toEqual([[20,false],[20,true],[20,false]])
 })
 
