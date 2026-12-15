@@ -20,3 +20,7 @@
 @media(max-width:700px){.compat-damage-row>.calculator-hint{font-size:14px}.compat-build-row{grid-template-columns:1fr 1fr}.compat-build-row>select{grid-column:1/-1}.calculator-tooltip{font-size:13px}}
 
 .calculator-tooltip a{color:#8ce8c2;text-decoration:underline;text-underline-offset:2px}.calculator-tooltip .calculator-description-note{margin-top:10px;color:#b8c8db}
+
+.mon-details .calculator-hint,.boss-detail-card .calculator-hint,.elite-build .calculator-hint,.collection-build-card .calculator-hint,.readiness-attacker-card .calculator-hint{cursor:help;text-decoration:underline dotted #8aa6be;text-underline-offset:3px;max-width:100%}
+.elite-build label>.calculator-hint{display:block;width:100%;text-decoration:none}
+.mon-details b>.calculator-hint{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:inherit;font:inherit;text-transform:none}

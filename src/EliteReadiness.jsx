@@ -1,0 +1,73 @@
+import {Effect} from './CalculatorHint'
+import React,{useState} from 'react'
+import {ArrowLeftRight,X,Zap,Equal} from 'lucide-react'
+import {ReadinessHeading,ReadinessStrips} from './ReadinessStrips'
+import {speedComparison,hpGauge} from './damageDisplay'
+import {calculatorLabel} from './calculatorLabels'
+import './boss-calc.css'
+import './battle-readiness.css'
+import './calculator-setup.css'
+import './calculator-reference.css'
+
+export const moveName=name=>calculatorLabel('moves',name)||name
+const range=l=>l.min.toFixed(1)+'–'+l.max.toFixed(1)+' %'
+const valid=l=>Number.isFinite(l?.max)
+const info=l=>l?.error|| (l?.status?'Effet de statut':'Indisponible')
+function Gauge({line:l,small=false}){
+ const scale=l.hp/l.maxHp
+ const {remaining,uncertain,lethal,tone}=hpGauge(l.min*scale,l.max*scale,100*scale,l.sash?100/l.maxHp:0)
+ const Fill=small?'i':'span'
+ return <span className={(small?'readiness-hp-track tone-'+tone:'compat-damage-bar')+(lethal?' is-lethal':'')} style={{display:'block'}} aria-hidden="true">
+  <Fill className={tone+'-fill'} style={{width:remaining+'%'}}/><i className={small?'readiness-hp-range':''} style={{left:remaining+'%',width:uncertain+'%'}}/>
+ </span>
+}
+export function Results({title,lines=[]}){
+ return <section className="compat-damage"><h2>{title}</h2>
+ {[...lines].sort((a,b)=>(b.max??-1)-(a.max??-1)).map((l,i)=><div className="compat-damage-row" key={i}>
+ <span className="calculator-setup-move"><strong>{moveName(l.name)}</strong></span>
+ <div title={valid(l)?[l.result.rolls?.join(' / ')||'Immunité',...l.applied,...l.warnings].join(' · '):info(l)}>
+ {valid(l)?<><Gauge line={l}/><small>{range(l)}{l.sash?' · Survie à 1 PV':l.ko?' · K.O. '+Number((100*l.ko).toFixed(2))+' %':''}</small></>:<small>{info(l)}</small>}</div></div>)}
+ {!lines.length&&<div className="compat-damage-row placeholder">Sélectionnez les Pokémon et leurs attaques.</div>}</section>
+}
+export function EliteReadiness({party,foes,update,selected,setSelected,editor,editSlot,setEditSlot,matrix,engine,art,display,ability,species,battle,trainer}){
+ const [incoming,setIncoming]=useState(false)
+ const [pi,di]=selected, active=incoming?foes[di]:party[pi],targets=incoming?party:foes
+ const ids=Array.from({length:6},(_,i)=>party[i]?.uid||'')
+ function setIds(next){
+  const team=next.map(id=>party.find(p=>p.uid===id)).filter(Boolean)
+  update(team);setSelected([Math.max(0,team.indexOf(party[pi])),di])
+ }
+ const title=id=>{try{return moveName(engine.lookupMove(id).name)}catch{return String(id)}}
+ return <details className="readiness-panel" open>
+ <ReadinessHeading/>
+ <div className="readiness-body">
+ <div className="readiness-team-tools">
+ <button onClick={()=>setEditSlot(editSlot===null?(party.length<6?party.length:pi):null)}><ArrowLeftRight size={15}/>Modifier l'équipe / PC</button>
+ <button className="readiness-clear-team" disabled={!party.length} onClick={()=>{setIds([]);setEditSlot(0)}}><X size={14}/>Vider l'équipe</button></div>
+ <ReadinessStrips team={party} enemies={foes} allySlot={pi} enemySlot={di} ids={ids} setIds={setIds}
+ editSlot={editSlot} setEditSlot={setEditSlot} setAllySlot={i=>setSelected([i,di])} setEnemySlot={i=>setSelected([pi,i])}
+ setIncoming={setIncoming} name={display} portrait={art} enabled={()=>true}/>
+ {editSlot!==null&&editor}
+ <p className="readiness-direction">{incoming?'Leurs attaques contre votre équipe':'Vos attaques contre l’équipe adverse'} · {trainer.name}</p>
+ {active&&<div className="readiness-matchup"><aside className="readiness-attacker-card">{art(active)}<div>
+ <h3>{display(active)}</h3><div className="readiness-types">{species.get(active.key)?.types.map(t=><span data-type={t} key={t}>{t}</span>)}</div>
+ <p>Niv. {active.level??'—'} · {active.nature}</p><Effect value={ability(active)}/><div className="readiness-held-item"><Effect item value={active.item}/></div></div></aside>
+ <div className="readiness-scroll" role="region" aria-label="Comparaison des six Pokémon" tabIndex={0}><div className="readiness-attack-list">
+ {active.moves.filter(Boolean).map((id,k)=><div className="readiness-attack-row" key={k}>
+ <div className="readiness-move-name"><strong>{title(id)}</strong></div>
+ <div className="readiness-move-targets">{Array.from({length:6},(_,i)=>{
+ const t=targets[i]
+ if(!t)return <div key={i} className="readiness-target-card readiness-empty"><span>Emplacement vide</span></div>
+ const pair=incoming?[i,di]:[pi,i],cell=matrix[pair[0]]?.[pair[1]]
+ const l=(incoming?cell?.incoming:cell?.outgoing)?.[k]
+ const ko=l?.ko>0, speeds=cell?.x?.speeds??cell?.y?.speeds?.slice().reverse()
+ const speed=speeds&&speedComparison(...speeds,battle.field.trick)
+ return <button key={i} className={'readiness-target-card'+(ko?' readiness-ko':'')} onClick={()=>setSelected(pair)} title={l?.error||cell?.warnings.join(' · ')}>
+ {art(t)}<span className="readiness-target-info"><strong>{display(t)}{speed&&<span className={'readiness-speed '+speed.winner} title={speed.label}>{speed.winner==='tie'?<Equal size={14}/>:<Zap size={14}/>}</span>}</strong>
+ {valid(l)&&<Gauge small line={l}/>}<small className={ko?(incoming?'readiness-threat':'readiness-finish'):''}>{valid(l)?(l.sash?'Survie à 1 PV · ':ko?'K.O. possible · ':'')+range(l):info(l)}</small></span></button>
+ })}</div></div>)}
+ {!active.moves.length&&<p>Aucune attaque renseignée pour ce Pokémon.</p>}
+ </div></div></div>}
+ <details className="calculator-help"><summary>À propos des résultats</summary><p className="readiness-legend">Dégâts en pourcentage des PV restants si l’attaque touche. Les jauges indiquent les PV après le coup. Le symbole de vitesse compare les Pokémon à priorité égale.</p></details>
+ </div></details>
+}

@@ -24,11 +24,26 @@ export function createHandler(directory=root){return async(req,res)=>{
 export async function start(){
  await stat(resolve(root,'index.html'));
  const server=createServer(createHandler());
- server.on('error',error=>{console.error(error.code==='EADDRINUSE'?'Le port 5173 est occupe. Fermez votre ancien serveur Radical Link et relancez.':`Demarrage impossible : ${error.message}`);process.exitCode=1;});
- server.listen(5173,'127.0.0.1',()=>{
-  console.log(`Radical Link 0.47.46 - ${url}\nGardez cette fenetre ouverte.`);
-  if(process.platform==='win32'&&(process.argv.includes('--open')||process.argv.includes('--elite'))){const browser=spawn('explorer.exe',[process.argv.includes('--elite')?url+'/#elite-redux':url],{windowsHide:true,stdio:'ignore'});browser.on('error',()=>console.log('Ouvrez '+url+' dans votre navigateur.'));browser.unref();}
+ let port=5173;
+ server.on('error',error=>{
+  if(error.code==='EADDRINUSE' && port<5193){
+   server.listen(++port,'127.0.0.1');
+   return;
+  }
+  console.error('Demarrage impossible : '+error.message);
+  process.exitCode=1;
  });
+ server.once('listening',()=>{
+  const address='http://127.0.0.1:'+server.address().port+'/';
+  console.log('Aurora Calc - '+address+'\nGardez cette fenetre ouverte.');
+  if(port!==5173) console.log('Port 5173 occupe. Le suivi local est propre a chaque port.');
+  if(process.platform==='win32'&&(process.argv.includes('--open')||process.argv.includes('--elite'))){
+   const browser=spawn('explorer.exe',[address],{windowsHide:true,stdio:'ignore'});
+   browser.on('error',()=>console.log('Ouvrez '+address+' dans votre navigateur.'));
+   browser.unref();
+  }
+ });
+ server.listen(port,'127.0.0.1');
  return server;
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))start().catch(error=>{console.error('Extrayez TOUT le ZIP avant de lancer Radical Link.\n'+error.message);process.exitCode=1;});

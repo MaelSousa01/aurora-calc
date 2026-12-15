@@ -87,7 +87,10 @@ export function prepare(trainer,party,options,override){
 
 export function matchup(engine,a,d,field){
   const warnings=new Set()
+  const outgoing=[],incoming=[]
   function best(p,q,first){
+    const lines=p===a?outgoing:incoming
+    lines.length=0
     if(p.problem||q.problem){warnings.add(p.problem||q.problem);return null}
     const options={...field,fainted:(p.fainted??0)+(q.fainted??0),attackerFirst:first,screen:!!q.screen||q.rainVeil&&field.weather==='rain',friendGuard:!!q.friendGuard}
     const maxHp=engine.build(q,{...options,hell:field.difficulty==='hell'}).stats.hp
@@ -95,21 +98,26 @@ export function matchup(engine,a,d,field){
     if(!hp||p.hp===0){warnings.add('Pokémon K.O.');return null}
     const attacks=[]
     for(const id of p.moves.filter(Boolean)){
+      const line={id,name:String(id),hp,maxHp}
+      lines.push(line)
       try{
         const m=engine.lookupMove(id)
+        line.name=m.name
         if(m.category==='status'){
+          line.status=true
           const status=engine.damage(p,q,id,options)
           if(status.blocked||status.copy||status.last)warnings.add(m.name+' • '+status.applied.join(', '))
           continue
         }
-        if(m.power<=1||m.name==='Hidden Power'&&!p.hiddenType){warnings.add(m.name+' • puissance ou type à confirmer');continue}
+        if(m.power<=1||m.name==='Hidden Power'&&!p.hiddenType){line.error='Puissance ou type à confirmer';warnings.add(m.name+' • puissance ou type à confirmer');continue}
         const hit=engine.damage(p,q,id,{...options,spread:field.double&&field.spread&&['BOTH','FOES_AND_ALLY'].includes(m.target)})
         hit.warnings.forEach(w=>warnings.add(w))
         const rolls=hit.result.rolls??[0]
         const sash=(q.sash||q.item==='Focus Sash')&&hp===maxHp
         const ko=sash&&rolls.length<=16?0:rolls.filter(r=>r>=hp).length/rolls.length
         attacks.push({...hit,name:m.name,ko,sash:sash&&rolls.length<=16&&rolls.at(-1)>=hp,min:rolls[0]*100/hp,max:rolls.at(-1)*100/hp,avg:rolls.reduce((x,y)=>x+y,0)/rolls.length})
-      }catch(e){warnings.add(e.message)}
+        Object.assign(line,attacks.at(-1))
+      }catch(e){line.error=e.message;warnings.add(e.message)}
     }
     return attacks.sort((x,y)=>y.ko-x.ko||y.avg-x.avg||y.priority-x.priority)[0]??null
   }
@@ -125,6 +133,6 @@ export function matchup(engine,a,d,field){
       x=best(a,d,first>0);y=best(d,a,first<0)
       if(order(x,y)!==first)warnings.add('Ordre variable selon l’attaque')
     }
-    return {x,y,first:order(x,y),warnings:[...warnings]}
+    return {x,y,outgoing,incoming,first:order(x,y),warnings:[...warnings]}
   }catch(e){return {warnings:[e.message]}}
 }

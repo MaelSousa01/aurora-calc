@@ -1,7 +1,8 @@
+import {ReadinessHeading,ReadinessStrips} from './ReadinessStrips'
 import {calculatorFighter} from './calculatorHealth';
 import {readinessForm} from './calculatorForms';
 import {ReadinessTeamEditor} from './ReadinessTeamEditor';
-import {initialReadinessTeam,normalizeReadinessTeam,moveReadinessSlot,replaceReadinessSlot} from './readinessTeam';
+import {initialReadinessTeam,normalizeReadinessTeam} from './readinessTeam';
 import {KoRiskSummary} from './KoRiskSummary';
 import {useEffect,useMemo,useState} from 'react';
 import {asBoss,type Boss} from './engine';
@@ -13,7 +14,7 @@ import {CalculatorHint} from './CalculatorHint';
 import {Portrait} from './BossHub';
 import {readinessRows} from './readinessMatrix';
 import {ItemSprite} from './ItemSprite';
-import {Zap,Equal,ArrowLeftRight,GripVertical,LayoutGrid,ChevronDown,X} from 'lucide-react';
+import {Zap,Equal,ArrowLeftRight,X} from 'lucide-react';
 import {hpGauge,currentHpPercent,speedAdvantage} from './damageDisplay';
 import './battle-readiness.css';
 
@@ -23,7 +24,7 @@ function participant(mon:Mon,override?:Fighter):Participant{
 }
 export function BattleReadiness({mons,boss,highest,left,right,index,field,onPair,allyValues={},enemyValues={},allyConditions={},enemyConditions={},teamIds,onTeamChange}:{mons:Mon[];boss:Boss;highest:number;left:Fighter|null;right:Fighter|null;index:number;field:DuelField;teamIds?:string[];onTeamChange?:(ids:string[])=>void;allyValues?:Record<string,Fighter>;enemyValues?:Record<string,Fighter>;allyConditions?:Record<string,Partial<Side>>;enemyConditions?:Record<string,Partial<Side>>;onPair:(ally:Fighter,enemy:Fighter,index:number)=>void}){
  const [open,setOpen]=useState(false),[incoming,setIncoming]=useState(false),[allySlot,setAllySlot]=useState(0),[enemySlot,setEnemySlot]=useState(index);
- const [localIds,setLocalIds]=useState<string[]|null>(null),[editSlot,setEditSlot]=useState<number|null>(null),[dragSlot,setDragSlot]=useState<number|null>(null);
+ const [localIds,setLocalIds]=useState<string[]|null>(null),[editSlot,setEditSlot]=useState<number|null>(null);
  const ids=useMemo(()=>normalizeReadinessTeam(teamIds??localIds??initialReadinessTeam(mons),mons),[teamIds,localIds,mons]);
  const setIds=(next:string[])=>{const valid=normalizeReadinessTeam(next,mons),active=ids[allySlot],moved=active?valid.indexOf(active):-1;if(moved>=0)setAllySlot(moved);if(onTeamChange)onTeamChange(valid);else setLocalIds(valid);};
  const team=useMemo(()=>ids.map(id=>{const mon=mons.find(m=>m.id===id);if(!mon)return null;const p=participant(mon,left?.mon.id===id?left:allyValues[id]);if(p.value&&left?.mon.id!==id)p.value={...p.value,crit:!!left?.crit};return p;}),[ids,mons,left,allyValues]);
@@ -38,12 +39,15 @@ export function BattleReadiness({mons,boss,highest,left,right,index,field,onPair
  const activeSlot=sources[sourceSlot]?.value?sourceSlot:sources.findIndex(p=>p?.value);
  const active=sources[activeSlot];
  return <details className="readiness-panel" onToggle={e=>setOpen(e.currentTarget.open)}>
-  <summary><span className="readiness-heading-icon"><LayoutGrid size={18}/></span><strong>Battle Readiness</strong><b className="readiness-summary-badge">6 × 6</b><ChevronDown className="readiness-chevron" size={18}/></summary>
+  <ReadinessHeading/>
   {open&&<div className="readiness-body">
    {!team.some(m=>m?.value)&&<p role="status">Importez votre équipe ou ajoutez des Pokémon avec « Modifier l’équipe ».</p>}
    {[...team,...enemies].filter(m=>m?.error).map((m,i)=><p className="error-text" key={i}>{frenchSpecies(m!.mon.species)} : {m!.error}</p>)}
    <div className="readiness-team-tools"><button type="button" onClick={()=>setEditSlot(editSlot===null?allySlot:null)}><ArrowLeftRight size={15}/>Modifier l'équipe / PC</button><button type="button" className="readiness-clear-team" disabled={!ids.some(Boolean)} onClick={()=>{setIds(Array.from({length:6},()=>''));setEditSlot(null);}}><X size={14}/>Vider l'équipe</button></div>
-   <div className="readiness-team-selectors">{[{label:'Votre équipe',members:team,enemy:false},{label:'Équipe adverse',members:enemies,enemy:true}].map(group=><div className="readiness-team-strip" role="group" aria-label={group.label} key={group.label}><strong>{group.label}</strong><div>{Array.from({length:6},(_,i)=>{const p=group.members[i],selected=group.enemy?enemySlot===i:allySlot===i;return <div key={i} className={'readiness-team-slot'+(dragSlot===i&&!group.enemy?' is-dragging':'')} title={!group.enemy&&p?'Glisser pour réordonner':undefined} draggable={!group.enemy&&!!p} onDragStart={e=>{if(group.enemy||!p)return;e.dataTransfer.setData('application/x-radical-readiness-slot',String(i));e.dataTransfer.effectAllowed='move';setDragSlot(i);}} onDragOver={e=>{if(!group.enemy&&dragSlot!==null){e.preventDefault();e.dataTransfer.dropEffect='move';}}} onDrop={e=>{if(group.enemy||dragSlot===null)return;e.preventDefault();const value=e.dataTransfer.getData('application/x-radical-readiness-slot');if(/^[0-5]$/.test(value))setIds(moveReadinessSlot(ids,Number(value),i));setDragSlot(null);}} onDragEnd={()=>setDragSlot(null)}><button type="button" disabled={!p?.value} aria-pressed={selected} aria-label={p?frenchSpecies(p.mon.species):'Emplacement vide'} onClick={()=>{if(group.enemy){setEnemySlot(i);setIncoming(true);}else{setAllySlot(i);setIncoming(false);}}}>{p?<><Portrait species={p.mon.species}/><span>{frenchSpecies(p.mon.species)}</span></>:<span>-</span>}</button>{!group.enemy&&!!p&&<button type="button" className="readiness-slot-clear" aria-label={'Libérer l’emplacement '+(i+1)+' : '+frenchSpecies(p.mon.species)} title="Libérer cet emplacement" onClick={e=>{e.stopPropagation();setIds(replaceReadinessSlot(ids,i,''));if(editSlot===i)setEditSlot(null);}}><X size={13}/></button>}{!group.enemy&&<div className="readiness-slot-tools"><GripVertical size={13} aria-hidden="true"/><button type="button" aria-label={'Remplacer le Pokémon '+(i+1)} title="Échanger avec le PC" onClick={()=>setEditSlot(i)}><ArrowLeftRight size={13}/></button></div>}</div>;})}</div></div>)}</div>
+   <ReadinessStrips<Participant> team={team} enemies={enemies} allySlot={allySlot} enemySlot={enemySlot}
+    ids={ids} setIds={setIds} editSlot={editSlot} setEditSlot={setEditSlot} setAllySlot={setAllySlot}
+    setEnemySlot={setEnemySlot} setIncoming={setIncoming} name={p=>frenchSpecies(p.mon.species)}
+    portrait={p=><Portrait species={p.mon.species}/>} enabled={p=>!!p.value}/>
    {editSlot!==null&&<ReadinessTeamEditor matchup={pcMatchup} mons={mons} ids={ids} slot={editSlot} onSlot={setEditSlot} onChange={setIds} onClose={()=>setEditSlot(null)}/>}
    <p className="readiness-direction">{incoming?'Leurs attaques contre votre équipe':'Vos attaques contre l’équipe adverse'} · {boss.title}</p>
    {active?.value&&<div className="readiness-matchup"><ReadinessAttacker value={active.value}/><div className="readiness-scroll" role="region" aria-label="Comparaison des six Pokémon" tabIndex={0}><div className="readiness-attack-list">{rows.filter(row=>row.source===activeSlot).map((row,rowIndex)=><div className="readiness-attack-row" key={rowIndex}><div className="readiness-move-name"><CalculatorHint kind="moves" value={row.move}><strong>{calculatorLabel('moves',row.move)}</strong></CalculatorHint></div><div className="readiness-move-targets">{row.cells.map((cell,column)=>{
