@@ -23,6 +23,8 @@ it('Elite Redux : six emplacements par camp et quatre lignes de dégâts par sen
  for(const [token,count] of [['readiness-team-slot',12],['readiness-attack-row',4],['readiness-target-card',24],['compat-stat-tiles',2],['compat-damage-row',8]]){
   expect(html.split('class="'+token).length-1,token).toBe(count)
  }
+ expect(html.match(/aria-label="Growl"/g)?.length).toBeGreaterThanOrEqual(3)
+ expect(bosses).toMatch(/class="boss-moves"><li><span class="calculator-hint"/)
  const b=prepare(engine.data.trainers[0],fromSave(save,engine.data),{difficulty:'elite',badges:0},null)
  const cell=matchup(engine,b.players[0],b.foes[0],b.field)
  expect(cell.outgoing.map(l=>l.id)).toEqual(save.team[0].moves)

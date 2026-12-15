@@ -2,8 +2,8 @@ import {createContext,useContext,useMemo,useEffect,useId,useRef,useState,type Re
 import {createPortal} from 'react-dom';
 import {calculatorInfo} from './calculatorLabels';
 import './calculator-reference.css'
-type Entry={name:string;description:string}
-type Catalog={abilities:Entry[];items:Entry[]}
+type Entry={name:string;description:string;type?:string;category?:string;power?:number;accuracy?:number;pp?:number;priority?:number}
+type Catalog={abilities:Entry[];items:Entry[];moves:Entry[]}
 const normalize=(s:string)=>s.toLowerCase().replace(/[^a-z0-9]/g,'')
 function index(entries:Entry[]){
  const result=new Map<string,Entry>()
@@ -16,7 +16,7 @@ function index(entries:Entry[]){
 }
 const EliteDescriptions=createContext<Record<keyof Catalog,Map<string,Entry>>|null>(null)
 export function EliteHints({data,children}:{data:Catalog;children:ReactNode}){
- const value=useMemo(()=>({abilities:index(data.abilities),items:index(data.items)}),[data])
+ const value=useMemo(()=>({abilities:index(data.abilities),items:index(data.items),moves:index(data.moves??[])}),[data])
  return <EliteDescriptions.Provider value={value}>{children}</EliteDescriptions.Provider>
 }
 export function Effect({value,item=false,children}:{value?:string;item?:boolean;children?:ReactNode}){
@@ -30,9 +30,12 @@ export function CalculatorHint({kind,value,children}:{kind:'moves'|'abilities'|'
  const [position,setPosition]=useState<{left:number;width:number;maxHeight:number;top?:number;bottom?:number}|null>(null),id=useId();
  const tooltip=useRef<HTMLSpanElement>(null),timer=useRef<ReturnType<typeof setTimeout>|undefined>(undefined);
  const elite=useContext(EliteDescriptions)
- const info=elite&&kind!=='moves'?{
-  name:value,details:(kind==='items'?'Objet':'Talent')+' · Elite Redux 2.65.5',
-  description:elite[kind].get(normalize(value))?.description||'Description indisponible dans les données Elite Redux.',
+ const entry=elite?.[kind].get(normalize(value))
+ const category=entry?.category==='physical'?'Physique':entry?.category==='special'?'Spéciale':'Statut'
+ const moveDetails=entry?[entry.type,category,'Puissance '+(entry.power||'—'),'Précision '+(entry.accuracy?entry.accuracy+' %':'—'),entry.pp+' PP','Priorité '+(entry.priority??0)].join(' · '):'Attaque · Elite Redux'
+ const info=elite?{
+  name:value,details:kind==='moves'?moveDetails:(kind==='items'?'Objet':'Talent')+' · Elite Redux 2.65.5',
+  description:entry?.description||'Description indisponible dans les données Elite Redux.',
   source:'elite-redux' as const,reference:undefined
  }:calculatorInfo(kind,value);
  const keep=()=>{clearTimeout(timer.current);};

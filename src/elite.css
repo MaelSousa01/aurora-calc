@@ -81,3 +81,24 @@
 @media(max-width:380px){
   #root .shell .elite-build .er-attributes {grid-template-columns:minmax(0,1fr)}
 }
+
+/* Share the parent duel tracks. Keep optional forms and move settings
+   in stable slots even when only one fighter has them. */
+@media (min-width:1201px) {
+  @supports (grid-template-rows:subgrid) {
+    #root .shell .elite-calculator .compat-panel > select {grid-row:2}
+    #root .shell .elite-calculator .compat-panel > .elite-build {
+      display:grid;
+      grid-template-columns:minmax(0,1fr);
+      grid-row:3 / span 11;
+      grid-template-rows:subgrid;
+      row-gap:0;
+      align-self:stretch;
+      align-items:start;
+    }
+    #root .shell .elite-build > .compat-hp {grid-row:5}
+    #root .shell .elite-build > .compat-hp + .row {grid-row:6}
+    #root .shell .elite-build > .compat-stat-tiles {grid-row:7}
+    #root .shell .elite-build > .er-extra {grid-row:8 / -1;min-width:0}
+  }
+}

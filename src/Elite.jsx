@@ -11,7 +11,7 @@ import {fromSave,prepare,matchup} from './eliteBattle.mjs'
 import './pokemon-detail.css'
 import './collection-build.css'
 import './elite.css'
-import {EliteReadiness,Results,moveName} from './EliteReadiness'
+import {EliteReadiness,Results,MoveHint} from './EliteReadiness'
 import {EliteBossHub} from './EliteBossHub'
 import {TypePill} from './BossHub'
 const profile=profiles.eliteRedux
@@ -22,6 +22,8 @@ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
 function Select({label,value,choices,onChange,empty}){
  const select=<select value={value??''} onChange={e=>onChange(e.target.value)}>
  {empty&&<option value="">{empty}</option>}{choices.map(x=><option key={x.id??x} value={x.id??x}>{x.name??x}</option>)}</select>
+ const move=label.startsWith('Attaque ')?choices.find(c=>c.id===value)?.name:null
+ if(move)return <label>{label}<MoveHint name={move}>{select}</MoveHint></label>
  const name=label==='Talent'?choices.find(c=>c.id===value)?.name:label==='Objet'?value:null
  return <label>{label}{name?<Effect value={name} item={label==='Objet'}>{select}</Effect>:select}</label>
 }
@@ -117,13 +119,13 @@ function EliteDesk({engine,save,tab,onTab,refresh,busy}){
    <div>Objet<strong><Effect item value={p.item||'Sans objet'}/></strong></div>
    </>}
    </div><p><Innates names={mon.active.filter(a=>a.slot).reverse().map(a=>a.name)}/> {mon.locked.map(n=><span className="muted" key={n}>🔒 <Effect value={n}/> </span>)}</p>
-   {!enemy&&data.species.filter(x=>x.megaOf?.some(m=>m.from===s.id)||s.megaOf?.some(m=>m.from===x.id)).map(x=><button key={x.key} onClick={()=>change({key:x.key,name:x.name,ability:x.abilityIds[0],innates:undefined,hp:null})}>⇄ {x.name}</button>)}
+   <div className="er-forms">{!enemy&&data.species.filter(x=>x.megaOf?.some(m=>m.from===s.id)||s.megaOf?.some(m=>m.from===x.id)).map(x=><button key={x.key} onClick={()=>change({key:x.key,name:x.name,ability:x.abilityIds[0],innates:undefined,hp:null})}>⇄ {x.name}</button>)}</div>
    <div className="compat-hp"><span>PV actuels</span><input aria-label="Curseur PV" type="range" min="0" max={mon.stats.hp} value={p.hp??mon.stats.hp} onChange={e=>change({hp:+e.target.value})}/><input aria-label="Pourcentage PV" type="number" min="0" max="100" value={Math.round(100*(p.hp??mon.stats.hp)/mon.stats.hp)} onChange={e=>change({hp:Math.round(Math.min(100,Math.max(0,+e.target.value))*mon.stats.hp/100)})}/><span>%</span><input aria-label="PV" type="number" min="0" max={mon.stats.hp} value={p.hp??mon.stats.hp} onChange={e=>change({hp:Math.min(mon.stats.hp,Math.max(0,+e.target.value))})}/><span>/ {mon.stats.hp}</span></div><div className="row">
    <Select label="Statut" empty="Aucun" choices={['burn','frostbite','bleed','paralysis','poison','sleep']} value={p.status} onChange={status=>change({status})}/>
    {['screen','tailwind'].map((k,i)=><label key={k}><input type="checkbox" checked={!!p[k]} onChange={e=>change({[k]:e.target.checked})}/>{['Mur','Vent arrière'][i]}</label>)}</div>
    <div className="compat-stat-tiles">{['hp','atk','def','spa','spd','spe'].map((k,i)=><div key={k}><span>{['PV','Atq','Déf','Atq S','Déf S','Vit'][i]}</span><strong>{mon.stats[k]}</strong>
    {i>0&&<select aria-label={'Boost '+k} value={p.stages?.[k]??0} onChange={e=>change({stages:{...p.stages,[k]:+e.target.value}})}>{Array.from({length:13},(_,j)=><option key={j} value={j-6}>{j>6?'+':''}{j-6}</option>)}</select>}</div>)}</div>
-   {p.moves.some(x=>x===237||x==='Hidden Power')&&<Select label="Type de Hidden Power" empty="Inconnu" choices={Object.keys(data['type-chart'])} value={p.hiddenType} onChange={hiddenType=>change({hiddenType})}/>}
+   <div className="er-extra">{p.moves.some(x=>x===237||x==='Hidden Power')&&<Select label="Type de Hidden Power" empty="Inconnu" choices={Object.keys(data['type-chart'])} value={p.hiddenType} onChange={hiddenType=>change({hiddenType})}/>}
  <details><summary>Conditions des talents</summary>
  <div className="row">
  {mon.active.some(x=>['Multi-Headed','Hand Barnacles','Hydra','3 > 1'].includes(x.name))&&<Select label="Nombre de têtes" choices={[2,3]} value={p.heads} empty="Inconnu" onChange={v=>change({heads:+v})}/>}
@@ -134,12 +136,12 @@ function EliteDesk({engine,save,tab,onTab,refresh,busy}){
  {mon.active.some(x=>x.name==='Color Spectrum')&&<Select label="Type actuel" empty="Inconnu" value={p.currentType} choices={Object.keys(data['type-chart'])} onChange={currentType=>change({currentType})}/>}
  {Object.entries({confused:'Confus',enraged:'Enragé',consumed:'Objet consommé',flashFire:'Flash Fire actif',allyLost:'Allié KO au tour précédent',allyPlusMinus:'Allié Plus ou Minus',allyRatKing:'Allié Rat King',hit:'Déjà touché',switching:'En retrait',electricUsed:'Attaque Électrik déjà utilisée'}).map(([k,label])=><label key={k}><input type="checkbox" checked={!!p[k]} onChange={e=>change({[k]:e.target.checked})}/>{label}</label>)}
  </div></details>
- {enemy?<p>{p.moves.map(moveName).join(' · ')}</p>:<><div className="row">{[0,1,2,3].map(i=>{
+ {enemy?<p>{p.moves.map((name,i)=><React.Fragment key={i}>{i>0?' · ':''}<MoveHint name={name}/></React.Fragment>)}</p>:<><div className="row">{[0,1,2,3].map(i=>{
     const cur=moves.get(p.moves[i])
     return <Select key={i} label={'Attaque '+(i+1)} empty={p.moves[i]&&!cur?'Inconnue '+p.moves[i]:'Choisir'} choices={cur&&!available.includes(cur)?[cur,...available]:available} value={p.moves[i]||''} onChange={v=>{const list=p.moves.slice();list[i]=+v;change({moves:list})}}/>
    })}</div>{!learn&&<p>Capacités inconnues</p>}
    {opts.evs&&<details><summary>EV</summary><div className="row">{Object.keys(mon.stats).map(k=><Num key={k} label={k} max={252} value={p.evs?.[k]??0} onChange={v=>change({evs:{...p.evs,[k]:v||0}})}/>)}</div></details>}</>}
-   </div>
+   </div></div>
  }
  const notice=error&&<p className="alert error" role="alert">{error}</p>
  const display=p=>frenchSpecies(p.name)||p.name
@@ -174,7 +176,7 @@ function EliteDesk({engine,save,tab,onTab,refresh,busy}){
   </section><section className="collection-machines">
   <div className="collection-section-title"><h3>Attaques actuelles</h3><span className="machine-count">{detail.moves.length} / 4</span></div>
   <div className="collection-machine-scroll"><table className="collection-machine-table"><thead><tr><th>Attaque</th><th>Type</th><th>Puissance</th><th>PP</th></tr></thead>
-  <tbody>{detail.moves.map((id,i)=>{const m=moves.get(id);return <tr key={i}><td>{m?moveName(m.name):'#'+id}</td><td>{m&&<TypePill type={m.type}/>}</td><td>{m?.power||'—'}</td><td>{m?.pp??'—'}</td></tr>})}</tbody></table></div>
+  <tbody>{detail.moves.map((id,i)=>{const m=moves.get(id);return <tr key={i}><td>{m?<MoveHint name={m.name}/>:'#'+id}</td><td>{m&&<TypePill type={m.type}/>}</td><td>{m?.power||'—'}</td><td>{m?.pp??'—'}</td></tr>})}</tbody></table></div>
   </section></div></section></div>}</>
  }
  const picker=<section className="panel er-route-picker">
