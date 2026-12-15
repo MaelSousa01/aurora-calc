@@ -1,0 +1,870 @@
+{
+ "note": "Calculés avec la formule du code source (dev, oct. 2026) et les données 2.65.5. Pas encore comparés à des dégâts relevés en jeu.",
+ "cases": [
+  {
+   "test": "Intoxicate change Boomburst en Poison ; Punk Rock (innate) multiplie par 1.3",
+   "attacker": {
+    "key": "SPECIES_TOXTRICITY",
+    "name": "Toxtricity",
+    "level": 50,
+    "nature": "Modest",
+    "evs": {
+     "spa": 252
+    },
+    "stats": {
+     "hp": 150,
+     "atk": 85,
+     "def": 90,
+     "spa": 182,
+     "spd": 90,
+     "spe": 118
+    },
+    "ability": "Intoxicate",
+    "innates": [
+     "Punk Rock",
+     "Loud Bang",
+     "Water Absorb"
+    ],
+    "types": [
+     "Electric",
+     "Poison"
+    ]
+   },
+   "defender": {
+    "key": "SPECIES_AZUMARILL",
+    "name": "Azumarill",
+    "level": 50,
+    "nature": "Hardy",
+    "evs": {},
+    "stats": {
+     "hp": 175,
+     "atk": 85,
+     "def": 110,
+     "spa": 130,
+     "spd": 110,
+     "spe": 80
+    },
+    "ability": "Rain Dish",
+    "innates": [
+     "Thick Fat",
+     "Huge Power",
+     "Water Veil"
+    ],
+    "types": [
+     "Water",
+     "Fairy"
+    ]
+   },
+   "move": "Boomburst",
+   "options": {},
+   "expected": {
+    "moveType": "Poison",
+    "effectiveness": 2.0,
+    "attackStat": 182,
+    "defenseStat": 110,
+    "damageBeforeModifiers": 103,
+    "stab": true,
+    "abilityMultiplier": 1.2998,
+    "finalMultiplier": 3.8994,
+    "abilitiesApplied": [
+     "Intoxicate",
+     "Punk Rock"
+    ],
+    "rolls": [
+     341,
+     345,
+     349,
+     353,
+     357,
+     361,
+     365,
+     369,
+     373,
+     377,
+     381,
+     385,
+     389,
+     393,
+     397,
+     402
+    ],
+    "defenderHp": 175
+   }
+  },
+  {
+   "test": "Le même sans les innates : Punk Rock ne doit plus compter",
+   "attacker": {
+    "key": "SPECIES_TOXTRICITY",
+    "name": "Toxtricity",
+    "level": 50,
+    "nature": "Modest",
+    "evs": {
+     "spa": 252
+    },
+    "stats": {
+     "hp": 150,
+     "atk": 85,
+     "def": 90,
+     "spa": 182,
+     "spd": 90,
+     "spe": 118
+    },
+    "ability": "Intoxicate",
+    "innates": [],
+    "types": [
+     "Electric",
+     "Poison"
+    ]
+   },
+   "defender": {
+    "key": "SPECIES_AZUMARILL",
+    "name": "Azumarill",
+    "level": 50,
+    "nature": "Hardy",
+    "evs": {},
+    "stats": {
+     "hp": 175,
+     "atk": 85,
+     "def": 110,
+     "spa": 130,
+     "spd": 110,
+     "spe": 80
+    },
+    "ability": "Rain Dish",
+    "innates": [
+     "Thick Fat",
+     "Huge Power",
+     "Water Veil"
+    ],
+    "types": [
+     "Water",
+     "Fairy"
+    ]
+   },
+   "move": "Boomburst",
+   "options": {},
+   "expected": {
+    "moveType": "Poison",
+    "effectiveness": 2.0,
+    "attackStat": 182,
+    "defenseStat": 110,
+    "damageBeforeModifiers": 103,
+    "stab": true,
+    "abilityMultiplier": 1.0,
+    "finalMultiplier": 3.0,
+    "abilitiesApplied": [
+     "Intoxicate"
+    ],
+    "rolls": [
+     262,
+     265,
+     268,
+     271,
+     275,
+     278,
+     281,
+     284,
+     287,
+     290,
+     293,
+     296,
+     299,
+     302,
+     305,
+     309
+    ],
+    "defenderHp": 175
+   }
+  },
+  {
+   "test": "Huge Power en innate double la stat, STAB Water",
+   "attacker": {
+    "key": "SPECIES_AZUMARILL",
+    "name": "Azumarill",
+    "level": 50,
+    "nature": "Adamant",
+    "evs": {
+     "atk": 252
+    },
+    "stats": {
+     "hp": 175,
+     "atk": 128,
+     "def": 110,
+     "spa": 117,
+     "spd": 110,
+     "spe": 80
+    },
+    "ability": "Rain Dish",
+    "innates": [
+     "Thick Fat",
+     "Huge Power",
+     "Water Veil"
+    ],
+    "types": [
+     "Water",
+     "Fairy"
+    ]
+   },
+   "defender": {
+    "key": "SPECIES_DIGGERSBY",
+    "name": "Diggersby",
+    "level": 50,
+    "nature": "Hardy",
+    "evs": {},
+    "stats": {
+     "hp": 160,
+     "atk": 76,
+     "def": 97,
+     "spa": 70,
+     "spd": 97,
+     "spe": 98
+    },
+    "ability": "Gluttony",
+    "innates": [
+     "Huge Power",
+     "Growing Tooth",
+     "Pickup"
+    ],
+    "types": [
+     "Normal",
+     "Ground"
+    ]
+   },
+   "move": "Waterfall",
+   "options": {},
+   "expected": {
+    "moveType": "Water",
+    "effectiveness": 2.0,
+    "attackStat": 256,
+    "defenseStat": 97,
+    "damageBeforeModifiers": 100,
+    "stab": true,
+    "abilityMultiplier": 1.0,
+    "finalMultiplier": 3.0,
+    "abilitiesApplied": [
+     "Huge Power"
+    ],
+    "rolls": [
+     255,
+     258,
+     261,
+     264,
+     267,
+     270,
+     273,
+     276,
+     279,
+     282,
+     285,
+     288,
+     291,
+     294,
+     297,
+     300
+    ],
+    "defenderHp": 160
+   }
+  },
+  {
+   "test": "Thick Fat en innate divise par deux un move Fire",
+   "attacker": {
+    "key": "SPECIES_CHARIZARD",
+    "name": "Charizard",
+    "level": 50,
+    "nature": "Modest",
+    "evs": {
+     "spa": 252
+    },
+    "stats": {
+     "hp": 154,
+     "atk": 93,
+     "def": 98,
+     "spa": 177,
+     "spd": 105,
+     "spe": 120
+    },
+    "ability": "Egoist",
+    "innates": [
+     "Blaze",
+     "Draconize",
+     "Giant Wings"
+    ],
+    "types": [
+     "Fire",
+     "Flying"
+    ]
+   },
+   "defender": {
+    "key": "SPECIES_SNORLAX",
+    "name": "Snorlax",
+    "level": 50,
+    "nature": "Hardy",
+    "evs": {},
+    "stats": {
+     "hp": 235,
+     "atk": 130,
+     "def": 85,
+     "spa": 85,
+     "spd": 130,
+     "spe": 50
+    },
+    "ability": "Oblivious",
+    "innates": [
+     "Self Sufficient",
+     "Thick Fat",
+     "Gluttony"
+    ],
+    "types": [
+     "Normal"
+    ]
+   },
+   "move": "Flamethrower",
+   "options": {},
+   "expected": {
+    "moveType": "Fire",
+    "effectiveness": 1,
+    "attackStat": 177,
+    "defenseStat": 130,
+    "damageBeforeModifiers": 55,
+    "stab": true,
+    "abilityMultiplier": 0.5996,
+    "finalMultiplier": 0.8994,
+    "abilitiesApplied": [
+     "Blaze",
+     "Thick Fat"
+    ],
+    "rolls": [
+     41,
+     42,
+     42,
+     43,
+     43,
+     44,
+     44,
+     45,
+     45,
+     46,
+     46,
+     47,
+     47,
+     48,
+     48,
+     49
+    ],
+    "defenderHp": 235
+   }
+  },
+  {
+   "test": "Critical hit",
+   "attacker": {
+    "key": "SPECIES_CHARIZARD",
+    "name": "Charizard",
+    "level": 50,
+    "nature": "Modest",
+    "evs": {
+     "spa": 252
+    },
+    "stats": {
+     "hp": 154,
+     "atk": 93,
+     "def": 98,
+     "spa": 177,
+     "spd": 105,
+     "spe": 120
+    },
+    "ability": "Egoist",
+    "innates": [
+     "Blaze",
+     "Draconize",
+     "Giant Wings"
+    ],
+    "types": [
+     "Fire",
+     "Flying"
+    ]
+   },
+   "defender": {
+    "key": "SPECIES_SNORLAX",
+    "name": "Snorlax",
+    "level": 50,
+    "nature": "Hardy",
+    "evs": {},
+    "stats": {
+     "hp": 235,
+     "atk": 130,
+     "def": 85,
+     "spa": 85,
+     "spd": 130,
+     "spe": 50
+    },
+    "ability": "Oblivious",
+    "innates": [
+     "Self Sufficient",
+     "Thick Fat",
+     "Gluttony"
+    ],
+    "types": [
+     "Normal"
+    ]
+   },
+   "move": "Flamethrower",
+   "options": {
+    "crit": true
+   },
+   "expected": {
+    "moveType": "Fire",
+    "effectiveness": 1,
+    "attackStat": 177,
+    "defenseStat": 130,
+    "damageBeforeModifiers": 55,
+    "stab": true,
+    "abilityMultiplier": 0.5996,
+    "finalMultiplier": 0.8994,
+    "abilitiesApplied": [
+     "Blaze",
+     "Thick Fat"
+    ],
+    "rolls": [
+     63,
+     64,
+     65,
+     66,
+     66,
+     67,
+     68,
+     69,
+     69,
+     70,
+     71,
+     72,
+     72,
+     73,
+     74,
+     75
+    ],
+    "defenderHp": 235
+   }
+  },
+  {
+   "test": "Rain temporaire sur un move Water",
+   "attacker": {
+    "key": "SPECIES_AZUMARILL",
+    "name": "Azumarill",
+    "level": 50,
+    "nature": "Adamant",
+    "evs": {
+     "atk": 252
+    },
+    "stats": {
+     "hp": 175,
+     "atk": 128,
+     "def": 110,
+     "spa": 117,
+     "spd": 110,
+     "spe": 80
+    },
+    "ability": "Rain Dish",
+    "innates": [
+     "Thick Fat",
+     "Huge Power",
+     "Water Veil"
+    ],
+    "types": [
+     "Water",
+     "Fairy"
+    ]
+   },
+   "defender": {
+    "key": "SPECIES_DIGGERSBY",
+    "name": "Diggersby",
+    "level": 50,
+    "nature": "Hardy",
+    "evs": {},
+    "stats": {
+     "hp": 160,
+     "atk": 76,
+     "def": 97,
+     "spa": 70,
+     "spd": 97,
+     "spe": 98
+    },
+    "ability": "Gluttony",
+    "innates": [
+     "Huge Power",
+     "Growing Tooth",
+     "Pickup"
+    ],
+    "types": [
+     "Normal",
+     "Ground"
+    ]
+   },
+   "move": "Waterfall",
+   "options": {
+    "weather": "rain"
+   },
+   "expected": {
+    "moveType": "Water",
+    "effectiveness": 2.0,
+    "attackStat": 256,
+    "defenseStat": 97,
+    "damageBeforeModifiers": 100,
+    "stab": true,
+    "abilityMultiplier": 1.0,
+    "finalMultiplier": 3.0,
+    "abilitiesApplied": [
+     "Huge Power"
+    ],
+    "rolls": [
+     382,
+     387,
+     391,
+     396,
+     400,
+     405,
+     409,
+     414,
+     418,
+     423,
+     427,
+     432,
+     436,
+     441,
+     445,
+     450
+    ],
+    "defenderHp": 160
+   }
+  },
+  {
+   "test": "Life Orb (x1.3)",
+   "attacker": {
+    "key": "SPECIES_AZUMARILL",
+    "name": "Azumarill",
+    "level": 50,
+    "nature": "Adamant",
+    "evs": {
+     "atk": 252
+    },
+    "stats": {
+     "hp": 175,
+     "atk": 128,
+     "def": 110,
+     "spa": 117,
+     "spd": 110,
+     "spe": 80
+    },
+    "ability": "Rain Dish",
+    "innates": [
+     "Thick Fat",
+     "Huge Power",
+     "Water Veil"
+    ],
+    "types": [
+     "Water",
+     "Fairy"
+    ]
+   },
+   "defender": {
+    "key": "SPECIES_DIGGERSBY",
+    "name": "Diggersby",
+    "level": 50,
+    "nature": "Hardy",
+    "evs": {},
+    "stats": {
+     "hp": 160,
+     "atk": 76,
+     "def": 97,
+     "spa": 70,
+     "spd": 97,
+     "spe": 98
+    },
+    "ability": "Gluttony",
+    "innates": [
+     "Huge Power",
+     "Growing Tooth",
+     "Pickup"
+    ],
+    "types": [
+     "Normal",
+     "Ground"
+    ]
+   },
+   "move": "Waterfall",
+   "options": {
+    "item": 1.3
+   },
+   "expected": {
+    "moveType": "Water",
+    "effectiveness": 2.0,
+    "attackStat": 256,
+    "defenseStat": 97,
+    "damageBeforeModifiers": 100,
+    "stab": true,
+    "abilityMultiplier": 1.0,
+    "finalMultiplier": 3.8994,
+    "abilitiesApplied": [
+     "Huge Power"
+    ],
+    "rolls": [
+     331,
+     335,
+     339,
+     343,
+     347,
+     351,
+     354,
+     358,
+     362,
+     366,
+     370,
+     374,
+     378,
+     382,
+     386,
+     390
+    ],
+    "defenderHp": 160
+   }
+  },
+  {
+   "test": "Mode Hell sans badge : super effective x1.5, puis dégâts x0.75",
+   "attacker": {
+    "key": "SPECIES_AZUMARILL",
+    "name": "Azumarill",
+    "level": 50,
+    "nature": "Adamant",
+    "evs": {
+     "atk": 252
+    },
+    "stats": {
+     "hp": 175,
+     "atk": 128,
+     "def": 110,
+     "spa": 117,
+     "spd": 110,
+     "spe": 80
+    },
+    "ability": "Rain Dish",
+    "innates": [
+     "Thick Fat",
+     "Huge Power",
+     "Water Veil"
+    ],
+    "types": [
+     "Water",
+     "Fairy"
+    ]
+   },
+   "defender": {
+    "key": "SPECIES_DIGGERSBY",
+    "name": "Diggersby",
+    "level": 50,
+    "nature": "Hardy",
+    "evs": {},
+    "stats": {
+     "hp": 160,
+     "atk": 76,
+     "def": 97,
+     "spa": 70,
+     "spd": 97,
+     "spe": 98
+    },
+    "ability": "Gluttony",
+    "innates": [
+     "Huge Power",
+     "Growing Tooth",
+     "Pickup"
+    ],
+    "types": [
+     "Normal",
+     "Ground"
+    ]
+   },
+   "move": "Waterfall",
+   "options": {
+    "hell": true
+   },
+   "expected": {
+    "moveType": "Water",
+    "effectiveness": 1.5,
+    "attackStat": 256,
+    "defenseStat": 97,
+    "damageBeforeModifiers": 100,
+    "stab": true,
+    "abilityMultiplier": 1.0,
+    "finalMultiplier": 2.25,
+    "abilitiesApplied": [
+     "Huge Power"
+    ],
+    "rolls": [
+     143,
+     145,
+     147,
+     148,
+     150,
+     152,
+     153,
+     155,
+     157,
+     158,
+     160,
+     162,
+     163,
+     165,
+     167,
+     169
+    ],
+    "defenderHp": 160
+   }
+  },
+  {
+   "test": "Option EVs coupée : mêmes Pokémon avec 0 EV",
+   "attacker": {
+    "key": "SPECIES_AZUMARILL",
+    "name": "Azumarill",
+    "level": 18,
+    "nature": "Adamant",
+    "evs": {},
+    "stats": {
+     "hp": 69,
+     "atk": 36,
+     "def": 42,
+     "spa": 45,
+     "spd": 42,
+     "spe": 32
+    },
+    "ability": "Rain Dish",
+    "innates": [
+     "Thick Fat",
+     "Huge Power",
+     "Water Veil"
+    ],
+    "types": [
+     "Water",
+     "Fairy"
+    ]
+   },
+   "defender": {
+    "key": "SPECIES_DIGGERSBY",
+    "name": "Diggersby",
+    "level": 18,
+    "nature": "Hardy",
+    "evs": {},
+    "stats": {
+     "hp": 64,
+     "atk": 30,
+     "def": 38,
+     "spa": 28,
+     "spd": 38,
+     "spe": 38
+    },
+    "ability": "Gluttony",
+    "innates": [
+     "Huge Power",
+     "Growing Tooth",
+     "Pickup"
+    ],
+    "types": [
+     "Normal",
+     "Ground"
+    ]
+   },
+   "move": "Waterfall",
+   "options": {},
+   "expected": {
+    "moveType": "Water",
+    "effectiveness": 2.0,
+    "attackStat": 72,
+    "defenseStat": 38,
+    "damageBeforeModifiers": 30,
+    "stab": true,
+    "abilityMultiplier": 1.0,
+    "finalMultiplier": 3.0,
+    "abilitiesApplied": [
+     "Huge Power"
+    ],
+    "rolls": [
+     76,
+     77,
+     78,
+     79,
+     80,
+     81,
+     81,
+     82,
+     83,
+     84,
+     85,
+     86,
+     87,
+     88,
+     89,
+     90
+    ],
+    "defenderHp": 64
+   }
+  },
+  {
+   "test": "Levitate en innate : immunité Ground",
+   "attacker": {
+    "key": "SPECIES_DIGGERSBY",
+    "name": "Diggersby",
+    "level": 50,
+    "nature": "Hardy",
+    "evs": {},
+    "stats": {
+     "hp": 160,
+     "atk": 76,
+     "def": 97,
+     "spa": 70,
+     "spd": 97,
+     "spe": 98
+    },
+    "ability": "Gluttony",
+    "innates": [
+     "Huge Power",
+     "Growing Tooth",
+     "Pickup"
+    ],
+    "types": [
+     "Normal",
+     "Ground"
+    ]
+   },
+   "defender": {
+    "key": "SPECIES_NOIBAT_REDUX",
+    "name": "Noibat Redux",
+    "level": 50,
+    "nature": "Hardy",
+    "evs": {},
+    "stats": {
+     "hp": 125,
+     "atk": 95,
+     "def": 65,
+     "spa": 50,
+     "spd": 70,
+     "spe": 115
+    },
+    "ability": "Opportunist",
+    "innates": [
+     "Levitate",
+     "Nocturnal",
+     "Vengeance"
+    ],
+    "types": [
+     "Rock",
+     "Ghost"
+    ]
+   },
+   "move": "Earthquake",
+   "options": {},
+   "expected": {
+    "type": "Ground",
+    "effectiveness": 0,
+    "min": 0,
+    "max": 0
+   }
+  }
+ ]
+}

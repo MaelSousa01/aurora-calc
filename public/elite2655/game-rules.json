@@ -1,0 +1,142 @@
+{
+ "game": "Pokémon Elite Redux",
+ "dataVersion": "2.65.5",
+ "sourceCommit": "uepoch/eliteredux-source@800646c",
+ "difficulties": [
+  {
+   "id": 0,
+   "name": "Easy",
+   "team": "ace",
+   "trainerEvs": false
+  },
+  {
+   "id": 1,
+   "name": "Ace",
+   "team": "ace",
+   "trainerEvs": true
+  },
+  {
+   "id": 2,
+   "name": "Elite",
+   "team": "elite",
+   "trainerEvs": true
+  },
+  {
+   "id": 3,
+   "name": "Hell",
+   "team": "hell",
+   "trainerEvs": true
+  }
+ ],
+ "playerInnateUnlockLevels": {
+  "easy": [
+   1,
+   1,
+   1
+  ],
+  "ace": [
+   1,
+   1,
+   1
+  ],
+  "elite": [
+   1,
+   17,
+   24
+  ],
+  "hell": [
+   10,
+   17,
+   24
+  ]
+ },
+ "trainerInnates": "toujours actives, sans condition de level",
+ "trainerLevel": {
+  "rule": "plus haut level de la party du joueur",
+  "hellExtraLevels": 5,
+  "hellExtraLevelsFromBadge": 3,
+  "max": 100
+ },
+ "levelCaps": {
+  "note": "par badge obtenu : 0 à 8, puis Elite Four",
+  "easy": [
+   20,
+   28,
+   44,
+   55,
+   65,
+   80,
+   90,
+   100,
+   100,
+   100
+  ],
+  "more": [
+   18,
+   25,
+   40,
+   50,
+   55,
+   70,
+   85,
+   92,
+   95,
+   100
+  ],
+  "elite": [
+   16,
+   23,
+   36,
+   45,
+   50,
+   55,
+   60,
+   70,
+   80,
+   100
+  ],
+  "off": null
+ },
+ "ivs": {
+  "default": 31,
+  "speedIv0": "0 en Speed seulement",
+  "hellPlayerIvsAfterBadge5": 0
+ },
+ "evs": {
+  "option": "si l'option du jeu est coupée, tous les EVs valent 0 pour le joueur ET les trainers"
+ },
+ "hell": {
+  "superEffective": {
+   "2": 1.5,
+   "4": 2.5
+  },
+  "globalDamage": 0.75,
+  "damageToEnemyFromBadge2": 0.9
+ },
+ "experienceCurve": "la même pour toutes les species : slow (5*n^3/4)",
+ "durations": {
+  "weather": 8,
+  "weatherExtended": 12,
+  "terrain": 8,
+  "terrainExtended": 12,
+  "screens": 5,
+  "screensExtended": 8
+ },
+ "gymOrder": [
+  "Roxanne 1",
+  "Brawly 1",
+  "Wattson 1",
+  "Flannery 1",
+  "Norman 1",
+  "Winona 1",
+  "Tate And Liza 1",
+  "Juan 1"
+ ],
+ "eliteFourOrder": [
+  "Sidney",
+  "Phoebe",
+  "Glacia",
+  "Drake"
+ ],
+ "spriteBase": "https://raw.githubusercontent.com/ForwardFeed/ER-nextdex/main/static/sprites/"
+}

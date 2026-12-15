@@ -1,5 +1,6 @@
 import {applyDeathBox,emptyState,type State} from './model';
-export const STORAGE_KEY='radical-link-v1';
+import {profiles} from './gameProfiles';
+export const STORAGE_KEY=profiles.radicalRed.storageKey;
 const sessionKey=(k:string)=>k==='rr-policy-observations-v1'||k.startsWith('rr-calculator-v1-')||k.startsWith('rr-battle-v2-');
 type Store=Pick<Storage,'length'|'key'|'getItem'|'setItem'|'removeItem'>;
 /** Replace the campaign only after the new ROM save has been parsed and the
