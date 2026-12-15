@@ -16,3 +16,23 @@ it('suit la progression et rattache les revanches',()=>{
  expect(routes[0].list.some(t=>t.name.includes('Lilycove'))).toBe(false)
  expect(routes[1].list.some(t=>t.name==='Calvin 2')).toBe(true)
 })
+
+import {rivalVariants} from '../src/eliteRoutes.mjs'
+it('conserve la variante du joueur sur les six combats du rival, sans retirer Wally',()=>{
+ for(const rivalName of ['May','Brendan'])for(const starterChoice of ['Treecko','Torchic','Mudkip']){
+  const list=rivalVariants(data,{starterChoice,rivalName})
+  const rivals=list.filter(t=>t.boss==='rival'&&/^(May|Brendan) /.test(t.name))
+  expect(rivals).toHaveLength(6)
+  expect(rivals.every(t=>t.name.startsWith(rivalName+' ')&&t.name.includes(starterChoice))).toBe(true)
+  expect(list.filter(t=>t.name.startsWith('Wally'))).toHaveLength(data.filter(t=>t.name.startsWith('Wally')).length)
+ }
+ expect(rivalVariants(data,{})).toHaveLength(data.length)
+})
+
+it('orders first visits by map position and preserves the opening rival',()=>{
+ const first=(route:string)=>routes.find(g=>g.route===route)!.list.filter(t=>!t.rematch).map(t=>t.name)
+ expect(first('Route 102')).toEqual(['Calvin 1','Rick','Allen','Tiana','Oldplayer'])
+ expect(first('Route 104')).toEqual(['Billy','Cindy 1','Darian','Ivan','Winston 1','Haley 1','Gina And Mia 1'])
+ expect(first('Route 103')[0]).toMatch(/^(May|Brendan) /)
+ expect(first('Route 103').slice(6,8)).toEqual(['Pete','Isabelle'])
+})

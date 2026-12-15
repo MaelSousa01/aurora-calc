@@ -1,7 +1,7 @@
 import {Effect,EliteHints,Innates} from './CalculatorHint'
 import React,{useEffect,useMemo,useState} from 'react'
 import {CollectionGrid,CollectionCard} from './CollectionGrid'
-import {groupRoutes} from './eliteRoutes.mjs'
+import {groupRoutes,rivalVariants} from './eliteRoutes.mjs'
 import {ArrowRight,Upload,X} from 'lucide-react'
 import dex from './data/collection-dex.json'
 import {frenchSpecies} from './names'
@@ -64,7 +64,12 @@ function EliteDesk({engine,save,tab,onTab,refresh,busy}){
  const [editSlot,setEditSlot]=useState(null)
  const [pi,di]=selected
  const species=useMemo(()=>new Map(data.species.map(s=>[s.key,s])),[data])
- const routes=useMemo(()=>groupRoutes(data.trainers),[data.trainers])
+ const [allRivals,setAllRivals]=useState(false)
+ const routes=useMemo(()=>groupRoutes(allRivals?data.trainers:rivalVariants(data.trainers,save)),[data.trainers,save,allRivals])
+ const branch={Treecko:'Arcko',Torchic:'Poussifeu',Mudkip:'Gobou'}[save.starterChoice]
+ const candidate=data.species.find(s=>s.id===save.probableStarterId)
+ const starterText=branch?('Choix initial : '+branch+(candidate?' · Starter probable : '+frenchSpecies(candidate.name):'')):'Réimportez la sauvegarde pour détecter le starter'
+
  const area=routes.find(group=>group.list.some(t=>t.id===tid))??routes[0]
  const trainers=area.list
  const trainer=trainers.find(t=>t.id===tid)??trainers[0]
@@ -100,12 +105,17 @@ function EliteDesk({engine,save,tab,onTab,refresh,busy}){
    const available=learn?Array.from(new Set([...learn.level.map(x=>x[1]),...learn.other])).map(id=>moves.get(id)).filter(Boolean).sort((a,b)=>a.name.localeCompare(b.name)):[]
    return <div className="elite-build">
    <div className="compat-creature">{art(p)}<div className="compat-creature-info"><strong>{display(p)}</strong><small>Niveau {p.level}</small><div className="types">{s.types.map(type=><TypePill key={type} type={type}/>)}</div></div></div>
-   <div className="row">{!enemy&&<>
+   <div className="row er-attributes">{!enemy&&<>
    <Num label="Niveau" min={1} value={p.level} onChange={v=>change({level:v||1,hp:null})}/>
    <Select label="Nature" value={p.nature} choices={natures} onChange={nature=>change({nature})}/>
    <Select label="Talent" value={p.ability} choices={s.abilityIds.map((id,i)=>({id,name:s.abilities[i]})).filter(x=>x.id)} onChange={v=>change({ability:+v})}/>
    <Select label="Objet" empty="Aucun" value={p.item} choices={unique(data.items.map(x=>x.name))} onChange={item=>change({item})}/>
-   </>}{enemy&&<b>{p.nature} · <Effect item value={p.item||'Sans objet'}/> · <Effect value={ability(p)}/></b>}
+   </>}{enemy&&<>
+   <div>Niveau<strong>{p.level}</strong></div>
+   <div>Nature<strong>{p.nature}</strong></div>
+   <div>Talent<strong><Effect value={ability(p)}/></strong></div>
+   <div>Objet<strong><Effect item value={p.item||'Sans objet'}/></strong></div>
+   </>}
    </div><p><Innates names={mon.active.filter(a=>a.slot).reverse().map(a=>a.name)}/> {mon.locked.map(n=><span className="muted" key={n}>🔒 <Effect value={n}/> </span>)}</p>
    {!enemy&&data.species.filter(x=>x.megaOf?.some(m=>m.from===s.id)||s.megaOf?.some(m=>m.from===x.id)).map(x=><button key={x.key} onClick={()=>change({key:x.key,name:x.name,ability:x.abilityIds[0],innates:undefined,hp:null})}>⇄ {x.name}</button>)}
    <div className="compat-hp"><span>PV actuels</span><input aria-label="Curseur PV" type="range" min="0" max={mon.stats.hp} value={p.hp??mon.stats.hp} onChange={e=>change({hp:+e.target.value})}/><input aria-label="Pourcentage PV" type="number" min="0" max="100" value={Math.round(100*(p.hp??mon.stats.hp)/mon.stats.hp)} onChange={e=>change({hp:Math.round(Math.min(100,Math.max(0,+e.target.value))*mon.stats.hp/100)})}/><span>%</span><input aria-label="PV" type="number" min="0" max={mon.stats.hp} value={p.hp??mon.stats.hp} onChange={e=>change({hp:Math.min(mon.stats.hp,Math.max(0,+e.target.value))})}/><span>/ {mon.stats.hp}</span></div><div className="row">
@@ -145,7 +155,7 @@ function EliteDesk({engine,save,tab,onTab,refresh,busy}){
   const shown=roster.filter(p=>norm([p.name,p.nickname,display(p)].join(' ')).includes(norm(term))&&
    (filter==='all'||(filter==='party'&&p.location==='party')||(filter==='alive'&&!p.dead)||(filter==='dead'&&p.dead)))
   return <>{notice}<CollectionGrid count={shown.length} query={term} setQuery={setTerm} filter={filter} setFilter={setFilter}
-   caption={save.trainerName+' · Elite Redux · Niv. max '+save.levelCap}>
+   caption={save.trainerName+' · Elite Redux · Niv. max '+save.levelCap+' · '+starterText}>
    {shown.length?<div className="mon-grid">{shown.map(p=><CollectionCard key={p.uid} location={p.location==='party'?'Équipe':'Boîte '+p.box} level={p.level}
     title={p.nickname||display(p)} subtitle={display(p)+(p.isEgg?' · Œuf':'')} portrait={<div className="sprite">{art(p)}</div>}
     types={<span className="types">{species.get(p.key)?.types.map(t=><span key={t} style={{color:dex.colors[t],background:dex.colors[t]+'26'}}>{t}</span>)}</span>}
@@ -173,6 +183,11 @@ function EliteDesk({engine,save,tab,onTab,refresh,busy}){
  <label>Dresseur<select value={trainer.id} onChange={e=>selectFight(Number(e.target.value))}>
  {trainers.map(t=><option key={t.id} value={t.id}>{t.label}</option>)}</select></label>
  <button className="secondary" disabled={busy} onClick={refresh}><Upload size={17}/>Actualiser la sauvegarde</button>
+ <div className="er-starter"><span>{starterText}{save.rivalName?' · Rival : '+save.rivalName:''}</span>
+ {branch&&save.rivalName&&<label><input type="checkbox" checked={allRivals} onChange={e=>{
+  setAllRivals(e.target.checked)
+  if(!e.target.checked&&!rivalVariants([trainer],save).length)selectFight(rivalVariants(trainers,save).find(t=>t.boss==='rival')?.id??null)
+ }}/>Toutes les variantes du rival</label>}</div>
  </section>
  const filters=<div className="row">
  <Select label="Difficulté" choices={['easy','ace','elite','hell']} value={opts.difficulty} onChange={v=>{option('difficulty',v);setEdits({});setSelected([0,0])}}/>

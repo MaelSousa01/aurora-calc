@@ -1,3 +1,4 @@
+import {resolveTeam} from './eliteBattle.mjs'
 import {Effect,Innates} from './CalculatorHint'
 import React,{useState} from 'react'
 import {ArrowRight,ChevronDown,Check,Search} from 'lucide-react'
@@ -9,7 +10,7 @@ export function EliteBossHub({trainer,routes,choose,trainers,opts,art,species,di
  const [completed,setCompleted]=useState(()=>{try{return JSON.parse(localStorage.getItem(storageKey))||[]}catch{return []}})
  const [showDone,setShowDone]=useState(true)
  const chosen=opts.difficulty==='easy'?'ace':opts.difficulty
- const members=t=>t[chosen]?.length?t[chosen]:t.ace
+ const members=t=>resolveTeam(t,chosen).team
  const visible=(query.trim()?routes.flatMap(g=>g.list):trainers).filter(t=>[t.name,t.route,t.room,t.class,...members(t).map(m=>m.name)].join(' ').toLowerCase().includes(query.trim().toLowerCase())&&(showDone||!completed.includes(t.id)))
  const next=visible.find(t=>!completed.includes(t.id))
  function mark(id){
@@ -38,9 +39,9 @@ export function EliteBossHub({trainer,routes,choose,trainers,opts,art,species,di
  {open&&<div className="fight-body"><div className="fight-controls">
  <button className="secondary" onClick={()=>mark(t.id)}><Check size={14}/>{done?'Marquer à faire':'Marquer terminé'}</button>
  <button className="primary" onClick={()=>openCalc(t,0)}>Ouvrir le calculateur <ArrowRight size={14}/></button></div>
- {!t[chosen]?.length&&<p className="battle-effect">Variante indisponible · Équipe Ace affichée</p>}
+ {resolveTeam(t,chosen).fallback&&<p className="battle-effect">Variante indisponible · Équipe Ace affichée</p>}
  {chosen==='hell'&&t.hellSkills?.length>0&&<p className="battle-effect">{t.hellSkills.map(x=>x.skill).join(' · ')}</p>}
- <div className="boss-detail-grid">{members(t).map((m,i)=>{
+ <div className="boss-detail-grid er-team-grid">{members(t).map((m,i)=>{
  const sp=species.get(m.species)
  return <article className="boss-detail-card" key={i}><div className="boss-card-heading">{art({...m,key:m.species})}<div>
  <h3>{display(m)}</h3><small>Niveau {level??'—'}</small><div className="types">{sp?.types.map(type=><TypePill key={type} type={type}/>)}</div></div>

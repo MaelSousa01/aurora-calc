@@ -24,3 +24,60 @@
 #root .shell .er-route-picker select{width:100%;min-width:0;text-overflow:ellipsis;border:1px solid #354969;border-radius:10px;padding:10px 12px;color:#eef6ff;background:#12243a;font:inherit;font-size:16px;cursor:pointer}
 #root .shell .er-route-picker select:focus-visible{outline:2px solid #52c9eb}
 @media(max-width:850px){#root .shell .er-route-picker{grid-template-columns:minmax(0,1fr);gap:10px;padding:12px}}
+
+#root .shell .er-route-picker .er-starter{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;color:#bcd3ec;font-size:14px}
+#root .shell .er-route-picker .er-starter label{display:flex;align-items:center;cursor:pointer}
+
+/* Align the heading, four attributes and moves for each row of opponents. */
+#root .shell .er-team-grid .boss-detail-card {
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+#root .shell .er-team-grid .boss-detail-card dl {
+  grid-template-columns:minmax(0,1fr);
+  margin:0;
+}
+#root .shell .er-team-grid dl>div {
+  display:grid;
+  grid-template-columns:5em minmax(0,1fr);
+  align-items:baseline;
+  gap:8px;
+}
+#root .shell .er-team-grid dd {text-align:left;min-width:0}
+#root .shell .er-team-grid .boss-card-heading>div {min-width:0}
+#root .shell .er-team-grid .boss-moves {grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}
+@supports (grid-template-rows:subgrid) {
+  #root .shell .er-team-grid .boss-detail-card {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    grid-row:span 6;
+    grid-template-rows:subgrid;
+    row-gap:10px;
+  }
+  #root .shell .er-team-grid .boss-detail-card dl {
+    grid-row:span 4;
+    grid-template-rows:subgrid;
+    row-gap:6px;
+  }
+}
+#root .shell .elite-build .er-attributes {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:start;
+}
+#root .shell .er-attributes>div {
+  display:grid;
+  gap:4px;
+  font-weight:500;
+  min-width:0;
+}
+#root .shell .er-attributes strong {
+  display:flex;
+  align-items:center;
+  min-height:40px;
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+@media(max-width:380px){
+  #root .shell .elite-build .er-attributes {grid-template-columns:minmax(0,1fr)}
+}

@@ -1,0 +1,1973 @@
+{
+  "22:May Rustboro Treecko": {
+    "hell": "elite"
+  },
+  "23:May Rustboro Mudkip": {
+    "hell": "elite"
+  },
+  "24:May Rustboro Torchic": {
+    "hell": "elite"
+  },
+  "25:Brendan Rustboro Treecko": {
+    "hell": "elite"
+  },
+  "26:Brendan Rustboro Mudkip": {
+    "hell": "elite"
+  },
+  "27:Brendan Rustboro Torchic": {
+    "hell": "elite"
+  },
+  "34:Johanna": {
+    "elite": "ace"
+  },
+  "48:Andrew": {
+    "hell": "elite"
+  },
+  "49:Sally": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "50:Robin": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "51:Eddie": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "53:May Route 110 Treecko": {
+    "hell": "elite"
+  },
+  "54:May Route 110 Mudkip": {
+    "hell": "elite"
+  },
+  "55:May Route 110 Torchic": {
+    "hell": "elite"
+  },
+  "56:Brendan Route 110 Treecko": {
+    "hell": "elite"
+  },
+  "57:Brendan Route 110 Mudkip": {
+    "hell": "elite"
+  },
+  "58:Brendan Route 110 Torchic": {
+    "hell": "elite"
+  },
+  "101:Nolan": {
+    "hell": "elite"
+  },
+  "151:Reyna": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "153:Imani": {
+    "elite": "ace"
+  },
+  "154:Dominik": {
+    "elite": "ace"
+  },
+  "155:Foster": {
+    "elite": "ace"
+  },
+  "156:Beverly": {
+    "elite": "ace"
+  },
+  "157:Josue": {
+    "elite": "ace"
+  },
+  "158:Luis": {
+    "elite": "ace"
+  },
+  "159:Douglas": {
+    "elite": "ace"
+  },
+  "160:Kyla": {
+    "elite": "ace"
+  },
+  "161:Denise": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "162:Lisa And Ray": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "163:Darrin": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "164:Beth": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "165:Camron": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "166:Matthew": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "167:Tara": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "168:Carolina": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "169:Jerome": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "170:Demetrius": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "171:Duncan": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "172:Charlie": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "173:Garrison": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "174:Jani": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "177:Mel And Paul": {
+    "elite": "ace"
+  },
+  "178:Alice": {
+    "elite": "ace"
+  },
+  "181:Magikarp Guy": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "186:Jazmyn": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "187:Davis": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "188:Violet": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "189:Miu And Yuki": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "207:May Route 119 Treecko": {
+    "hell": "elite"
+  },
+  "208:May Route 119 Mudkip": {
+    "hell": "elite"
+  },
+  "209:May Route 119 Torchic": {
+    "hell": "elite"
+  },
+  "210:Brendan Route 119 Treecko": {
+    "hell": "elite"
+  },
+  "211:Brendan Route 119 Mudkip": {
+    "hell": "elite"
+  },
+  "212:Brendan Route 119 Torchic": {
+    "hell": "elite"
+  },
+  "234:May Lilycove Treecko": {
+    "hell": "elite"
+  },
+  "235:May Lilycove Mudkip": {
+    "hell": "elite"
+  },
+  "236:May Lilycove Torchic": {
+    "hell": "elite"
+  },
+  "237:Brendan Lilycove Treecko": {
+    "hell": "elite"
+  },
+  "238:Brendan Lilycove Mudkip": {
+    "hell": "elite"
+  },
+  "239:Brendan Lilycove Torchic": {
+    "hell": "elite"
+  },
+  "240:Jonas": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "241:Kayley": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "242:Kindra": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "243:Ed": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "244:Wendy": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "245:Braxton": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "246:Alberto": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "247:Fredrick": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "295:Grace": {
+    "hell": "elite"
+  },
+  "296:Declan": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "297:Spencer": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "298:Chad": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "299:Isabella": {
+    "hell": "elite"
+  },
+  "300:Roland": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "301:Nolen": {
+    "hell": "elite"
+  },
+  "302:Sharon": {
+    "hell": "elite"
+  },
+  "303:Tanya": {
+    "hell": "elite"
+  },
+  "304:Presley": {
+    "hell": "elite"
+  },
+  "305:Auron": {
+    "hell": "elite"
+  },
+  "306:Stan": {
+    "hell": "elite"
+  },
+  "307:Kim And Iris": {
+    "hell": "elite"
+  },
+  "308:Isobel": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "309:Leonardo": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "310:Dean": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "311:Sienna": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "312:Athena": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "313:Jonah": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "314:Henry": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "315:Roger": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "316:Camden": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "317:Donny": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "318:Alexa": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "319:Ruben": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "320:Wayne": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "321:Carlee": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "322:Harrison": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "323:Reed": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "324:Chase": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "325:Allison": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "326:Tisha": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "327:Clarence": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "328:Rodney": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "329:Katie": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "330:Santiago": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "331:Kevin": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "332:Talia": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "333:Susie": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "334:Herman": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "335:Richard": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "336:Kara": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "337:Reli And Ian": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "338:Gilbert": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "339:Darcy": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "340:Paxton": {
+    "elite": "ace"
+  },
+  "341:Makayla": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "342:Jonathan": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "343:Dana": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "344:Ronald": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "345:Kiyo": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "346:Franklin": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "347:Debra": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "348:Mollie": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "349:Conor": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "350:Warren": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "351:Beck": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "352:Laurel": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "353:Hudson": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "354:Marley": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "355:Aaron": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "356:Jack": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "357:Hitoshi": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "358:Alex": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "359:Kelvin": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "364:Kathleen": {
+    "hell": "elite"
+  },
+  "382:Brenda": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "412:Sawyer 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "413:Sawyer 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "414:Sawyer 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "416:Gabrielle 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "417:Gabrielle 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "418:Gabrielle 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "421:Rose 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "422:Rose 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "423:Rose 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "426:Dusty 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "427:Dusty 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "428:Dusty 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "429:May Treecko Meteor Falls": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "430:May Torchic Meteor Falls": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "431:May Mudkip Meteor Falls": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "432:Brendan Treecko Meteor Falls": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "433:Brendan Torchic Meteor Falls": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "434:Brendan Mudkip Meteor Falls": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "436:Gabby And Ty 2": {
+    "elite": "ace"
+  },
+  "438:Gabby And Ty 4": {
+    "elite": "ace"
+  },
+  "439:Gabby And Ty 5": {
+    "elite": "ace"
+  },
+  "440:Gabby And Ty 6": {
+    "elite": "ace"
+  },
+  "442:Lola 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "443:Lola 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "444:Lola 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "446:Ricky 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "447:Ricky 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "448:Ricky 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "449:Vincent": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "450:Leroy": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "452:Wilton 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "453:Wilton 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "454:Wilton 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "457:Keira": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "459:Brooke 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "460:Brooke 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "461:Brooke 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "464:Patricia": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "466:Valerie 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "467:Valerie 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "468:Valerie 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "470:Cindy 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "471:Cindy 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "472:Cindy 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "474:Naomi": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "475:Cindy 6": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "480:Jessica 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "481:Jessica 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "482:Jessica 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "485:Winston 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "486:Winston 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "487:Winston 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "488:Garret": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "490:Steve 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "491:Steve 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "492:Steve 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "493:Thalia 1": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "494:Thalia 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "495:Thalia 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "496:Thalia 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "497:Tony 1": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "498:Tony 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "499:Tony 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "500:Tony 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "502:Barry": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "503:Greta Slateport": {
+    "elite": "ace"
+  },
+  "504:Nob 1": {
+    "elite": "ace"
+  },
+  "505:Nob 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "506:Nob 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "507:Nob 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "508:Nob 5": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "509:Yuji": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "511:Fernando 1": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "512:Fernando 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "513:Fernando 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "514:Fernando 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "516:Dalton 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "517:Dalton 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "518:Dalton 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "520:Bernie 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "521:Bernie 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "522:Bernie 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "523:Bernie 5": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "524:Justin": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "526:Ethan 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "527:Ethan 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "528:Ethan 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "531:Jeffrey 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "532:Jeffrey 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "533:Jeffrey 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "534:Joshua": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "535:Cameron 1": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "536:Cameron 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "537:Cameron 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "538:Cameron 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "539:Alexis": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "540:Jacki 1": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "541:Jacki 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "542:Jacki 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "543:Jacki 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "545:Walter 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "546:Walter 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "547:Walter 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "548:Micah": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "549:Thomas": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "550:Walter 5": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "551:Sidney 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "552:Sidney 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "553:Sidney 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "554:Phoebe 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "555:Phoebe 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "556:Phoebe 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "557:Glacia 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "558:Glacia 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "559:Glacia 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "560:Drake 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "561:Drake 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "562:Drake 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "564:Roxanne 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "565:Roxanne 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "566:Roxanne 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "568:Brawly 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "569:Brawly 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "570:Brawly 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "572:Wattson 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "573:Wattson 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "574:Wattson 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "576:Flannery 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "577:Flannery 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "578:Flannery 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "580:Norman 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "581:Norman 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "582:Norman 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "584:Winona 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "585:Winona 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "586:Winona 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "587:Tate And Liza 1": {
+    "hell": "elite"
+  },
+  "588:Tate And Liza 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "589:Tate And Liza 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "591:Juan 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "592:Juan 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "593:Juan 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "595:Jerry 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "596:Jerry 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "597:Jerry 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "598:Ted": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "599:Paul": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "601:Karen 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "602:Karen 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "603:Karen 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "604:Georgia": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "605:Steven Mossdeep": {
+    "hell": "elite"
+  },
+  "607:Anna And Meg 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "608:Anna And Meg 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "609:Anna And Meg 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "610:Wallace Doubles": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "612:Miguel 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "613:Miguel 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "614:Miguel 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "615:Colton": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "619:Isabel 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "620:Isabel 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "621:Isabel 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "622:Timothy 1": {
+    "elite": "ace"
+  },
+  "623:Timothy 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "624:Timothy 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "625:Timothy 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "626:Timothy 5": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "628:Shelby 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "629:Shelby 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "630:Shelby 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "632:Calvin 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "633:Calvin 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "634:Calvin 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "636:Wallace 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "637:Wallace 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "638:Wallace 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "641:Elliot 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "642:Elliot 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "643:Elliot 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "645:Benjamin 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "646:Benjamin 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "647:Benjamin 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "649:Abigail 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "650:Abigail 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "651:Abigail 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "653:Dylan 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "654:Dylan 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "655:Dylan 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "657:Maria 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "658:Maria 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "659:Maria 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "660:Isaiah 1": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "661:Isaiah 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "662:Isaiah 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "663:Isaiah 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "664:Pablo 1": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "665:Pablo 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "666:Pablo 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "667:Pablo 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "668:Katelyn 1": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "669:Katelyn 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "670:Katelyn 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "671:Katelyn 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "672:Nicolas 1": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "673:Nicolas 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "674:Nicolas 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "675:Nicolas 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "677:Robert 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "678:Robert 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "679:Robert 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "680:Benny": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "683:Lao 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "684:Lao 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "685:Lao 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "686:Cynthia 2": {
+    "elite": "ace"
+  },
+  "688:Cyndy 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "689:Cyndy 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "690:Cyndy 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "691:Cora": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "692:Paula": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "693:Cyndy 5": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "695:Madeline 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "696:Madeline 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "697:Madeline 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "698:Leaf Altering Cave": {
+    "elite": "ace"
+  },
+  "699:Missy": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "700:Jenny 1": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "701:Jenny 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "702:Jenny 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "703:Jenny 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "704:Nikki": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "705:Linda": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "706:Kaylee": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "707:Martha": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "709:Diana 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "710:Diana 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "711:Diana 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "713:Amy And Liv 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "714:Amy And Liv 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "715:Amy And Liv 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "717:Ernest 1": {
+    "hell": "elite"
+  },
+  "718:Ernest 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "719:Ernest 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "720:Ernest 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "722:Phillip": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "723:Leonard": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "725:Edwin 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "726:Edwin 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "727:Edwin 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "730:Isaac 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "731:Isaac 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "732:Isaac 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "733:Wallace Legends": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "735:Lydia 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "736:Lydia 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "737:Lydia 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "738:Wallace Doubles Legends": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "740:Jackson 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "741:Jackson 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "742:Jackson 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "743:Sebastian": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "745:Catherine 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "746:Catherine 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "747:Catherine 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "748:Sophia": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "749:Buffel": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "753:Haley 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "754:Haley 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "755:Haley 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "759:James 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "760:James 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "761:James 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "762:Trent 1": {
+    "elite": "ace"
+  },
+  "763:Trent 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "764:Trent 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "765:Trent 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "767:Alan": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "769:Cynthia 1": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "770:Lea And Jed": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "771:Kira And Dan 1": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "772:Kira And Dan 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "773:Kira And Dan 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "774:Kira And Dan 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "775:Wally Vr 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "776:Wally Vr 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "777:Wally Vr 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "778:Wally Vr 5": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "779:Koji 1": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "780:Koji 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "781:Koji 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "782:Koji 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "783:Aidan": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "784:John And Jay 1": {
+    "elite": "ace"
+  },
+  "785:John And Jay 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "786:John And Jay 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "787:John And Jay 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "788:John And Jay 5": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "789:Lila And Roy 1": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "790:Lila And Roy 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "791:Lila And Roy 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "792:Lila And Roy 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "796:Pete": {
+    "hell": "elite"
+  },
+  "797:Isabelle": {
+    "hell": "elite"
+  },
+  "798:Andres 1": {
+    "elite": "ace"
+  },
+  "799:Andres 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "800:Andres 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "801:Andres 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "802:Cory 1": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "803:Cory 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "804:Cory 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "805:Cory 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "810:Cristin 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "811:Cristin 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "812:Cristin 4": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "813:Roxanne 5": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "814:Brawly 5": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "815:Wattson 5": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "816:Flannery 5": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "817:Norman 5": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "818:Winona 5": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "821:Steven Legends": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "822:Steven Doubles": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "823:Steven Doubles Legends": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "824:Sawyer 5": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "825:Mariela": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "826:Alvaro": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "827:Everett": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "828:Meganiumite Verdanturf Meadow": {
+    "elite": "ace"
+  },
+  "829:New Test": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "833:Shedinjite Abandoned Ship": {
+    "hell": "elite"
+  },
+  "835:Sinnoh Megas Mauville Game Corner": {
+    "elite": "ace"
+  },
+  "837:Dragonitenite Sage 1": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "838:Dragonitenite Sage 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "839:Dragonitenite Sage 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "840:Hitmonstone Blackbelt 1": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "841:Hitmonstone Blackbelt 2": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "842:Hitmonstone Blackbelt 3": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "843:Granbullite Route123": {
+    "hell": "elite"
+  },
+  "844:Baneful Petalburg Woods": {
+    "elite": "ace"
+  },
+  "846:Vinegar": {
+    "hell": "elite"
+  },
+  "847:Salsa": {
+    "hell": "elite"
+  },
+  "848:Katsup": {
+    "hell": "elite"
+  },
+  "849:Monochamp Normal": {
+    "hell": "ace"
+  },
+  "850:Monochamp Fighting": {
+    "hell": "ace"
+  },
+  "851:Monochamp Flying": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "852:Monochamp Poison": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "853:Monochamp Ground": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "854:Monochamp Rock": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "855:Monochamp Bug": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "856:Monochamp Ghost": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "857:Monochamp Steel": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "858:Monochamp Fire": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "859:Monochamp Water": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "860:Monochamp Grass": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "861:Monochamp Electric": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "862:Monochamp Psychic": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "863:Monochamp Ice": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "864:Monochamp Dragon": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "865:Monochamp Dark": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "866:Monochamp Fairy": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "867:Trent 5": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "868:Alfredo": {
+    "hell": "elite"
+  },
+  "869:Teriyaki": {
+    "hell": "ace"
+  },
+  "870:New Trainer": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "871:Cindy 5": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "872:Mega Fidough": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "873:Blunder": {
+    "elite": "ace",
+    "hell": "ace"
+  },
+  "882:Ace Trainer Goat": {
+    "hell": "elite"
+  },
+  "883:Ace Trainer Neo": {
+    "hell": "elite"
+  },
+  "884:Ace Trainer Anabelle": {
+    "hell": "elite"
+  },
+  "885:Ace Trainer Violet": {
+    "hell": "elite"
+  },
+  "886:Skier Janet": {
+    "hell": "elite"
+  },
+  "887:Skier Glovel": {
+    "hell": "elite"
+  },
+  "888:Ace Trainer Pagani": {
+    "hell": "elite"
+  },
+  "889:Ace Trainer Ashley": {
+    "hell": "elite"
+  },
+  "890:Ace Trainer Leela": {
+    "hell": "elite"
+  },
+  "891:Ace Trainer Dick": {
+    "hell": "elite"
+  },
+  "892:Skier Guin": {
+    "hell": "elite"
+  },
+  "893:Ace Trainer Mike": {
+    "hell": "elite"
+  }
+}

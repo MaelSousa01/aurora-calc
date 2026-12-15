@@ -1,3 +1,4 @@
+import sources from './eliteTeamSources.json' with {type:'json'}
 import {natures,trainerLevel} from './elite.mjs'
 export function fromSave(save,data){
   const item=new Map(data.items.map(x=>[x.id,x.name]))
@@ -10,10 +11,14 @@ export function fromSave(save,data){
       speedIv0:p.ivs.spe===0,problem,uid:[p.location,p.box,p.slot].join('-')}
   })
 }
+export function resolveTeam(trainer,chosen){
+  const source=trainer[chosen]?.length?chosen:sources[trainer.id+':'+trainer.name]?.[chosen]
+  const fallback=!source||!trainer[source]?.length
+  return {team:fallback?trainer.ace:trainer[source],fallback}
+}
 export function prepare(trainer,party,options,override){
   const chosen=options.difficulty==='easy'?'ace':options.difficulty
-  const fallback=!trainer[chosen]?.length
-  const team=fallback?trainer.ace:trainer[chosen]
+  const {team,fallback}=resolveTeam(trainer,chosen)
   const auto=party.length?trainerLevel(party,options.difficulty,options.badges):null
   const level=override||auto
   const field={...options,double:trainer.double}, warnings=new Set()

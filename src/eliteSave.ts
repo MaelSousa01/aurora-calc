@@ -29,6 +29,8 @@ const MAX_ITEM_ID = 2047;
 
 /** Event flags, one bit each */
 const FLAGS = 3 * DATA_SIZE + 0x984;
+// Elite Redux 2.65.5.2b: SaveBlock1 + 0x1c78, VAR_STARTER_MON = 0x4023.
+const STARTER_VAR = FLAGS + 0x300 + 2 * 0x23;
 const FLAG_GAME_CLEAR = 2885;
 /** Badges 1 to 8 follow */
 const FLAG_FIRST_BADGE = 2889;
@@ -165,6 +167,7 @@ export function parseEliteRedux(
       isAlpha,
 
       metLocation: data[offset + 0x1e],
+      metLevel: (misc >>> 19) & 0x7f,
       ...run,
     };
   };
@@ -206,13 +209,21 @@ export function parseEliteRedux(
     return decodeText(data.subarray(offset, offset + BOX_NAME_SIZE));
   });
 
+  const starterIndex=view.getUint16(STARTER_VAR,true)
+  const starterChoice=['Treecko','Torchic','Mudkip'][starterIndex]??null
+  const rivalName=['May','Brendan'][data[PLAYER+8]]??null
+  // A randomizer changes the species, not the branch used by rival scripts.
+  // Keep the inferred encounter separate, and never decide by party position.
+  const candidates=[...team,...pc].filter(m=>m.metLocation===16&&m.metLevel===5&&!m.isEgg&&
+    m.trainerId===(otId&0xffff)&&m.secretId===(otId>>>16))
+  const probableStarterId=candidates.length===1?candidates[0].speciesId:null
   const owned: number[] = [];
   for (let id = 1; id <= MAX_ITEM_ID; id++) {
     if ((data[ITEM_FLAGS + (id >>> 3)] >>> (id & 7)) & 1) owned.push(id);
   }
 
   return {
-    game: 'elite-redux',difficulty:['easy','ace','elite','hell'][difficulty], badges:Array.from({length:8},(_,i)=>FLAG_FIRST_BADGE+i).filter(id=>data[FLAGS+(id>>>3)]&(1<<(id&7))).length,
+    game: 'elite-redux',starterChoice,rivalName,probableStarterId,difficulty:['easy','ace','elite','hell'][difficulty], badges:Array.from({length:8},(_,i)=>FLAG_FIRST_BADGE+i).filter(id=>data[FLAGS+(id>>>3)]&(1<<(id&7))).length,
     team,
     pc,
     trainerName: decodeText(data.subarray(PLAYER, PLAYER + 8)),

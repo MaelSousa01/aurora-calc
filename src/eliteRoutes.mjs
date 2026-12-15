@@ -1,3 +1,5 @@
+import order from './eliteOrder.json' with {type:'json'}
+
 // First visit on the main path, with optional areas near their access point.
 const path = [
  'Route 103','Route 102','Route 104','Petalburg Woods','Route 116','Rustboro City Gym','Rusturf Tunnel','Rustboro City',
@@ -41,6 +43,26 @@ export function groupRoutes(trainers){
  const position=r=>path.includes(r)?path.indexOf(r):path.length
  return [...groups].sort(([a],[b])=>position(a)-position(b)).map(([route,list])=>{
   list.sort((a,b)=>rank(a)-rank(b)||(route.includes('Trick House')?a.room.localeCompare(b.room,'en',{numeric:true}):0)||a.id-b.id)
+  // Keep scripted events and subrooms in their slots. Oldplayer's two
+  // events are at the western end of Route 102, beyond the named trainers.
+  const keys=order[route]
+  if(keys){
+   const sequence=route==='Route 102'?[...keys,'TRAINER_OLDPLAYER']:keys
+   const positions=new Map(sequence.map((key,i)=>[key,i]))
+   const located=t=>!t.room&&!t.rematch&&!t.boss&&positions.has(t.key)
+   const sorted=list.filter(located).sort((a,b)=>positions.get(a.key)-positions.get(b.key))
+   let next=0
+   for(let i=0;i<list.length;i++)if(located(list[i]))list[i]=sorted[next++]
+  }
   return {route,list}
+ })
+}
+
+export function rivalVariants(trainers,save){
+ if(!save.starterChoice||!save.rivalName)return trainers
+ return trainers.filter(t=>{
+  if(t.boss!=='rival'||!/^(May|Brendan) /.test(t.name))return true
+  const branch=t.name.split(' ').find(x=>['Treecko','Torchic','Mudkip'].includes(x))
+  return !branch||(t.name.startsWith(save.rivalName+' ')&&branch===save.starterChoice)
  })
 }

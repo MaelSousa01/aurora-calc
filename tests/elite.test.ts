@@ -184,3 +184,25 @@ it('Combat complet des six Pokémon de Roxanne et ordre des attaques',()=>{
   expect(c.y?.ko).toBeGreaterThanOrEqual(0)
  }
 })
+
+import {resolveTeam} from '../src/eliteBattle.mjs'
+it('resolves shared ROM parties without replacing Hell battle rules',()=>{
+ const trainers=read('trainers')
+ let shared=0
+ for(const t of trainers){
+  for(const d of ['elite','hell']){
+   const {team,fallback}=resolveTeam(t,d)
+   expect(fallback).toBe(t.name==='Oldplayer')
+   if(t[d]?.length)expect(team).toBe(t[d])
+   if(d==='hell'&&!t.hell?.length&&team===t.elite)shared++
+  }
+ }
+ expect(shared).toBe(59)
+ for(const name of ['Andrew','Granbullite Route123','Justin','Teriyaki']){
+  const t=trainers.find((x:any)=>x.name===name)
+  const expected=['Justin','Teriyaki'].includes(name)?t.ace:t.elite
+  const battle=prepare(t,[{level:18}],{difficulty:'hell',badges:3},null)
+  expect(battle.auto).toBe(23)
+  expect(battle.foes.map(p=>p.species)).toEqual(expected.map((p:any)=>p.species))
+ }
+})
