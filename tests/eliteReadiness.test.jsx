@@ -1,6 +1,7 @@
 import {it,expect,vi} from 'vitest'
 import React from 'react'
 import {renderToStaticMarkup} from 'react-dom/server'
+import {ReadinessAbilities} from '../src/EliteReadiness.jsx'
 import {Desk} from '../src/Elite.jsx'
 import {profiles} from '../src/gameProfiles'
 import {matchup,prepare,fromSave} from '../src/eliteBattle.mjs'
@@ -26,6 +27,15 @@ it('Elite Redux : six emplacements par camp et quatre lignes de dégâts par sen
  expect(html.match(/aria-label="Growl"/g)?.length).toBeGreaterThanOrEqual(3)
  expect(bosses).toMatch(/class="boss-moves"><li><span class="calculator-hint"/)
  const b=prepare(engine.data.trainers[0],fromSave(save,engine.data),{difficulty:'elite',badges:0},null)
+ const imported=hp=>fromSave({...save,team:[{...save.team[0],currentHp:hp,stats:{maxHp:50}}]},engine.data)[0]
+ expect(imported(0).hp).toBe(0)
+ expect(imported(12).hp).toBe(12)
+ const down=matchup(engine,imported(0),b.foes[0],b.field)
+ expect(down.outgoing[0].error).toBe('Pokémon K.O.')
+ const wounded=matchup(engine,b.players[0],{...b.foes[0],hp:1},b.field).outgoing[0]
+ expect(wounded.minHp).toBe(wounded.result.rolls[0])
+ expect(wounded.max).toBeCloseTo(wounded.maxDamageHp*100/wounded.maxHp)
+ expect(wounded.ko).toBe(1)
  const cell=matchup(engine,b.players[0],b.foes[0],b.field)
  expect(cell.outgoing.map(l=>l.id)).toEqual(save.team[0].moves)
  expect(cell.incoming.map(l=>l.id)).toEqual(b.foes[0].moves)
@@ -34,3 +44,95 @@ it('Elite Redux : six emplacements par camp et quatre lignes de dégâts par sen
  expect(cell.outgoing[0].max).toBeGreaterThanOrEqual(cell.outgoing[0].min)
 })
 
+
+it('Calvin Elite, level 16: match the in-game Return preview and survive +3 Aura Sphere',async()=>{
+ vi.stubGlobal('fetch',async path=>Response.json(JSON.parse(fs.readFileSync('public/'+path))))
+ const engine=await profiles.eliteRedux.load().finally(()=>vi.unstubAllGlobals())
+ const trainer=engine.data.trainers.find(t=>t.name==='Calvin 1')
+ const cat={key:'SPECIES_PURUGLY',level:16,nature:'Jolly',ability:153,item:'Silk Scarf',moves:[216]}
+ const battle=prepare(trainer,[cat],{difficulty:'elite',badges:0,evs:false},null)
+ const target=battle.foes[0]
+ expect(target.item).toBe('Eviolite')
+ const hit=matchup(engine,cat,target,battle.field).outgoing[0]
+ expect(hit.menu).toEqual({min:16,max:20,minPct:34,maxPct:43})
+ expect(hit.hitCount).toBe(2)
+ expect(hit.maxDamageHp).toBe(25)
+ const deer={key:engine.data.species.find(s=>s.id===1738).key,level:16,nature:'Modest',ability:'Self Sufficient',item:'Leftovers',stages:{spa:3,spd:3},moves:[396]}
+ const aura=matchup(engine,deer,target,battle.field).outgoing[0]
+ expect([aura.maxDamageHp,aura.hp,aura.ko]).toEqual([44,46,0])
+})
+
+it('shows all four abilities with hints and only locks player innates',()=>{
+ const innates=['Super Slammer','Rattled','Mold Breaker']
+ for(const trainer of [true,false]){
+  const html=renderToStaticMarkup(<ReadinessAbilities mon={{trainer,level:16,innates}} primary="Readied Action" levels={[1,17,24]}/>)
+  for(const name of ['Readied Action',...innates])expect(html).toContain(name)
+  expect(html.match(/class="calculator-hint"/g)).toHaveLength(4)
+  expect((html.match(/class="er-locked"/g)||[]).length).toBe(trainer?0:2)
+ }
+})
+
+it('replays first-hit ranges measured by the Elite Redux 2.65.5.2b menu routine',async()=>{
+ vi.stubGlobal('fetch',async path=>Response.json(JSON.parse(fs.readFileSync('public/'+path))))
+ const engine=await profiles.eliteRedux.load().finally(()=>vi.unstubAllGlobals())
+ const base={ability:0,innates:[],nature:'Jolly',level:16,turn:2}
+ const defender={...base,key:'SPECIES_PURUGLY',ability:153,innates:['Hyper Aggressive'],item:'Silk Scarf',moves:[]}
+ for(const [key,item,name,min,max] of [
+  ['PIKACHU','Light Ball','Thunderbolt',26,32],['RAICHU','Light Ball','Thunderbolt',30,36],
+  ['MAROWAK','Thick Club','Earthquake',49,59],['MACHOP','Punching Glove','Mach Punch',25,30],
+  ['GURDURR','Swirly Glasses','Focus Blast',73,87],['PURUGLY','Normal Gem','Return',45,54],
+  ['TAUROS_PALDEAN_COMBAT_BREED',null,'Raging Bull',65,78],
+  ['TAUROS_PALDEAN_AQUA_BREED',null,'Raging Bull',32,39],
+  ['TAUROS_PALDEAN_BLAZE_BREED',null,'Raging Bull',32,39],['SNEASEL',null,'Knock Off',26,32]
+ ]){
+  const a={...base,key:'SPECIES_'+key,item,moves:[name]}
+  const line=matchup(engine,a,defender,{difficulty:'elite',evs:false,badges:0}).outgoing[0]
+  expect(line.menu,key).toMatchObject({min,max})
+ }
+})
+
+
+// Original missed KO thresholds, ROM 2.65.5.2b, trainer / slot / move / maximum HP lost.
+const missedKOs=[
+ [78,4,802,66],
+ [109,1,761,62],
+ [124,2,902,66],
+ [196,4,708,70],
+ [269,1,761,62],
+ [357,1,183,61],
+ [383,3,819,62],
+ [386,1,902,66],
+ [388,1,512,61],
+ [411,4,883,64],
+ [432,0,999,62],
+ [433,0,999,62],
+ [434,0,999,62],
+ [465,1,883,64],
+ [478,3,309,63],
+ [570,4,512,59],
+ [584,0,542,60],
+ [611,4,309,63],
+ [656,0,512,75],
+ [675,1,704,72],
+ [738,1,87,63],
+ [820,4,348,72],
+ [837,2,884,68],
+ [856,1,883,70],
+ [864,4,295,72],
+ [868,2,902,72]
+]
+it('detects all 26 ROM KO threats against Purugly at 59 HP',async()=>{
+ vi.stubGlobal('fetch',async path=>Response.json(JSON.parse(fs.readFileSync('public/'+path))))
+ const engine=await profiles.eliteRedux.load().finally(()=>vi.unstubAllGlobals())
+ const field={difficulty:'elite',badges:0,evs:false}
+ const cat={key:'SPECIES_PURUGLY',ability:153,innates:['Hyper Aggressive'],item:'Silk Scarf',nature:'Jolly',level:16,moves:[],turn:2}
+ const trainers=JSON.parse(fs.readFileSync('public/elite2655/trainers.json'))
+ expect(engine.build(cat,field).stats.hp).toBe(59)
+ for(const [id,slot,move,max] of missedKOs){
+  const foe=prepare(trainers.find(t=>t.id===id),[cat],field).foes[slot]
+  const line=matchup(engine,{...foe,turn:2,moves:[move]},cat,field).outgoing[0]
+  expect(line.menu.max,[id,slot,move].join('-')).toBe(max)
+  expect(line.ko).toBeGreaterThan(0)
+  if(id===124)expect(line.ko).toBeCloseTo(.3*11/16,6)
+ }
+})

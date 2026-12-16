@@ -206,3 +206,30 @@ it('resolves shared ROM parties without replacing Hell battle rules',()=>{
   expect(battle.foes.map(p=>p.species)).toEqual(expected.map((p:any)=>p.species))
  }
 })
+
+it('checks trainer abilities, held items and Hidden Power for every static party',()=>{
+ const species=new Map<number,any>(read('species').map((s:any)=>[s.id,s]))
+ const items=new Set(read('items').map((i:any)=>i.name))
+ expect(species.get(715).abilities).toContain('Echolocation')
+ let hidden=0,entries=0
+ for(const t of read('trainers')){
+  if(t.key==='TRAINER_OLDPLAYER')continue
+  for(const difficulty of ['ace','elite','hell']){
+   if(!t[difficulty]?.length)continue
+   const battle=prepare(t,[{level:16}],{difficulty,badges:0},null)
+   for(const p of battle.foes){
+    const s=species.get(p.speciesId)
+    expect(s.abilityIds).toContain(p.abilityId)
+    expect(p.innates).toEqual(s.innates)
+    expect(p.item===null||items.has(p.item)).toBe(true)
+    if(p.moves.includes('Hidden Power')){
+     expect(p.hiddenType).toBe(p.hiddenPowerType)
+     expect(p.hiddenType).toBeTruthy()
+     hidden++
+    }
+    entries++
+   }
+  }
+ }
+ expect([entries,hidden]).toEqual([8202,150])
+})

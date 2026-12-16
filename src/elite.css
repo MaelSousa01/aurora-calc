@@ -102,3 +102,14 @@
     #root .shell .elite-build > .er-extra {grid-row:8 / -1;min-width:0}
   }
 }
+
+#root .shell .er-readiness-abilities {
+  display:grid;
+  gap:5px;
+  margin:10px 0;
+  line-height:1.35;
+  overflow-wrap:anywhere;
+}
+#root .shell .er-readiness-abilities strong {font-weight:650}
+#root .shell .er-readiness-abilities .er-locked {opacity:.78}
+#root .shell .er-readiness-abilities small {white-space:nowrap;font-size:11px}

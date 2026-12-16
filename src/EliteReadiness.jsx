@@ -13,12 +13,17 @@ export const moveName=name=>calculatorLabel('moves',name)||name
 export function MoveHint({name,children}){
  return name?<CalculatorHint kind="moves" value={name}>{children??moveName(name)}</CalculatorHint>:null
 }
-const range=l=>l.min.toFixed(1)+'–'+l.max.toFixed(1)+' %'
+const range=({menu,hitCount,minHp,maxDamageHp,powerBoostChance,previewDiffers})=>{
+ const first=menu.min+'–'+menu.max+' PV · '+menu.minPct+'–'+menu.maxPct+' %'
+ if(previewDiffers)return 'Menu '+first+' / Combat estim\u00e9 '+minHp+'-'+maxDamageHp+' PV'
+ if(powerBoostChance)return first+' · 30 % de chances de doubler la puissance'
+ return hitCount>1?'1er coup : '+first+' · Total estimé : '+minHp+'–'+maxDamageHp+' PV':first
+}
 const valid=l=>Number.isFinite(l?.max)
 const info=l=>l?.error|| (l?.status?'Effet de statut':'Indisponible')
 function Gauge({line:l,small=false}){
  const scale=l.hp/l.maxHp
- const {remaining,uncertain,lethal,tone}=hpGauge(l.min*scale,l.max*scale,100*scale,l.sash?100/l.maxHp:0)
+ const {remaining,uncertain,lethal,tone}=hpGauge(l.min,l.max,100*scale,l.sash?100/l.maxHp:0)
  const Fill=small?'i':'span'
  return <span className={(small?'readiness-hp-track tone-'+tone:'compat-damage-bar')+(lethal?' is-lethal':'')} style={{display:'block'}} aria-hidden="true">
   <Fill className={tone+'-fill'} style={{width:remaining+'%'}}/><i className={small?'readiness-hp-range':''} style={{left:remaining+'%',width:uncertain+'%'}}/>
@@ -32,6 +37,19 @@ export function Results({title,lines=[]}){
  {valid(l)?<><Gauge line={l}/><small>{range(l)}{l.sash?' · Survie à 1 PV':l.ko?' · K.O. '+Number((100*l.ko).toFixed(2))+' %':''}</small></>:<small>{info(l)}</small>}</div></div>)}
  {!lines.length&&<div className="compat-damage-row placeholder">Sélectionnez les Pokémon et leurs attaques.</div>}</section>
 }
+export function ReadinessAbilities({mon,primary,innates,levels}){
+ return <div className="er-readiness-abilities">
+  <strong><Effect value={primary}/></strong>
+  {(mon.innates??innates??[]).map((name,i)=>{
+   if(!name||name==='-------')return null
+   const locked=!mon.trainer&&mon.level<levels[i]
+   return <div key={i} className={locked?'er-locked':undefined}>
+    <Effect value={name}/>{locked&&<small title="Talent verrouillé"> 🔒 Niv. {levels[i]}</small>}
+   </div>
+  })}
+ </div>
+}
+
 export function EliteReadiness({party,foes,update,selected,setSelected,editor,editSlot,setEditSlot,matrix,engine,art,display,ability,species,battle,trainer}){
  const [incoming,setIncoming]=useState(false)
  const [pi,di]=selected, active=incoming?foes[di]:party[pi],targets=incoming?party:foes
@@ -54,7 +72,10 @@ export function EliteReadiness({party,foes,update,selected,setSelected,editor,ed
  <p className="readiness-direction">{incoming?'Leurs attaques contre votre équipe':'Vos attaques contre l’équipe adverse'} · {trainer.name}</p>
  {active&&<div className="readiness-matchup"><aside className="readiness-attacker-card">{art(active)}<div>
  <h3>{display(active)}</h3><div className="readiness-types">{species.get(active.key)?.types.map(t=><span data-type={t} key={t}>{t}</span>)}</div>
- <p>Niv. {active.level??'—'} · {active.nature}</p><Effect value={ability(active)}/><div className="readiness-held-item"><Effect item value={active.item}/></div></div></aside>
+ <p>Niv. {active.level??'—'} · {active.nature}</p>
+ <ReadinessAbilities mon={active} primary={ability(active)} innates={species.get(active.key)?.innates}
+  levels={engine.data['game-rules'].playerInnateUnlockLevels[battle.field.difficulty]??[]}/>
+ <div className="readiness-held-item"><Effect item value={active.item}/></div></div></aside>
  <div className="readiness-scroll" role="region" aria-label="Comparaison des six Pokémon" tabIndex={0}><div className="readiness-attack-list">
  {active.moves.filter(Boolean).map((id,k)=><div className="readiness-attack-row" key={k}>
  <div className="readiness-move-name"><strong>{title(id)}</strong></div>

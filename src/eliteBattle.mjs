@@ -1,5 +1,5 @@
 import sources from './eliteTeamSources.json' with {type:'json'}
-import {natures,trainerLevel} from './elite.mjs'
+import {natures,trainerLevel,variablePower} from './elite.mjs'
 export function fromSave(save,data){
   const item=new Map(data.items.map(x=>[x.id,x.name]))
   return [...save.team,...save.pc].map(p=>{
@@ -7,7 +7,9 @@ export function fromSave(save,data){
     const ability=species?.abilityIds[p.hiddenAbility?2:p.abilitySlot]
     const problem=!species?'Espèce inconnue '+p.speciesId:p.unknown?'Talents ou types randomisés inconnus':
       p.heldItem&&!item.has(p.heldItem)?'Objet inconnu '+p.heldItem:!ability?'Talent inconnu':null
-    return {...p,key:species?.key,name:species?.name??p.nickname,nature:natures[p.nature],ability,item:item.get(p.heldItem),
+    // Full health follows manual stat edits. Preserve damage and fainting on import.
+    const hp=p.location==='party'&&p.currentHp!==p.stats?.maxHp?p.currentHp:undefined
+    return {...p,hp,key:species?.key,name:species?.name??p.nickname,nature:natures[p.nature],ability,item:item.get(p.heldItem),
       speedIv0:p.ivs.spe===0,problem,uid:[p.location,p.box,p.slot].join('-')}
   })
 }
@@ -24,7 +26,7 @@ export function prepare(trainer,party,options,override){
   const field={...options,double:trainer.double}, warnings=new Set()
   const skills=chosen==='hell'?trainer.hellSkills??[]:[]
   const players=party.map(p=>({...p,stages:{...p.stages}}))
-  const foes=team.map((p,i)=>({...p,trainer:true,key:p.species,ability:p.abilityId||p.ability,level,
+  const foes=team.map((p,i)=>({...p,hiddenType:p.hiddenPowerType,trainer:true,key:p.species,ability:p.abilityId||p.ability,level,
     stages:{},extra:[],uid:trainer.id+'-'+chosen+'-'+i}))
   for(const {skill,target} of skills){
     const [side,num]=target.split(':')
@@ -100,7 +102,15 @@ export function matchup(engine,a,d,field){
     const options={...field,fainted:(p.fainted??0)+(q.fainted??0),attackerFirst:first,screen:!!q.screen||q.rainVeil&&field.weather==='rain',friendGuard:!!q.friendGuard}
     const maxHp=engine.build(q,{...options,hell:field.difficulty==='hell'}).stats.hp
     const hp=Math.min(q.hp??maxHp,maxHp)
-    if(!hp||p.hp===0){warnings.add('Pokémon K.O.');return null}
+    if(!hp||p.hp===0){
+      warnings.add('Pokémon K.O.')
+      for(const id of p.moves.filter(Boolean)){
+        let name=String(id)
+        try{name=engine.lookupMove(id).name}catch{}
+        lines.push({id,name,error:'Pokémon K.O.'})
+      }
+      return null
+    }
     const attacks=[]
     for(const id of p.moves.filter(Boolean)){
       const line={id,name:String(id),hp,maxHp}
@@ -114,13 +124,22 @@ export function matchup(engine,a,d,field){
           if(status.blocked||status.copy||status.last)warnings.add(m.name+' • '+status.applied.join(', '))
           continue
         }
-        if(m.power<=1||m.name==='Hidden Power'&&!p.hiddenType){line.error='Puissance ou type à confirmer';warnings.add(m.name+' • puissance ou type à confirmer');continue}
-        const hit=engine.damage(p,q,id,{...options,spread:field.double&&field.spread&&['BOTH','FOES_AND_ALLY'].includes(m.target)})
+        if((m.power<=1&&!variablePower.has(m.effect))||m.name==='Hidden Power'&&!p.hiddenType){line.error='Puissance ou type à confirmer';warnings.add(m.name+' • puissance ou type à confirmer');continue}
+        const context={...options,spread:field.double&&field.spread&&['BOTH','FOES_AND_ALLY'].includes(m.target)}
+        const hit=engine.damage(p,q,id,context)
         hit.warnings.forEach(w=>warnings.add(w))
         const rolls=hit.result.rolls??[0]
+        // Battle menu evaluates a single hit with random factors 16 and 0.
+        // Keep actual rolls for combined damage and KO probabilities.
+        const preview=hit.needsPreview?engine.damage(p,q,id,{...context,menuPreview:true}):hit
+        const rawMax=preview.firstHitMax??0
+        const firstMin=rawMax?Math.max(1,Math.floor((preview.normalMax??rawMax)*84/100)):0
+        const firstMax=hit.forceMinimum&&rawMax?Math.max(1,Math.floor(rawMax*84/100)):rawMax
+        line.previewDiffers=preview.firstHitMax!==hit.firstHitMax
+        line.menu={min:firstMin,max:firstMax,minPct:Math.floor(firstMin*100/hp),maxPct:Math.floor(firstMax*100/hp)}
         const sash=(q.sash||q.item==='Focus Sash')&&hp===maxHp
-        const ko=sash&&rolls.length<=16?0:rolls.filter(r=>r>=hp).length/rolls.length
-        attacks.push({...hit,name:m.name,ko,sash:sash&&rolls.length<=16&&rolls.at(-1)>=hp,min:rolls[0]*100/hp,max:rolls.at(-1)*100/hp,avg:rolls.reduce((x,y)=>x+y,0)/rolls.length})
+        const ko=sash&&hit.hitCount===1?0:rolls.filter(r=>r>=hp).length/rolls.length
+        attacks.push({...hit,name:m.name,ko,sash:sash&&hit.hitCount===1&&rolls.at(-1)>=hp,minHp:rolls[0],maxDamageHp:rolls.at(-1),min:rolls[0]*100/maxHp,max:rolls.at(-1)*100/maxHp,avg:rolls.reduce((x,y)=>x+y,0)/rolls.length})
         Object.assign(line,attacks.at(-1))
       }catch(e){line.error=e.message;warnings.add(e.message)}
     }

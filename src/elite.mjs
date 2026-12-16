@@ -1,3 +1,5 @@
+import sheerForceIds from './eliteSheerForce.json' with {type:'json'}
+const sheerForceMoves=new Set(sheerForceIds)
 export const manual = ['Opportunist','Teravolt','Mold Breaker','Turboblaze','Dazzling','Queenly Majesty','Armor Tail','Soundproof','Bulletproof','Wonder Guard','Galeforce Wings','Best Offense','Infiltrator','Normalize','Flash Fire','Protosynthesis','Quark Drive','Merciless','Perfectionist','Analytic','Exploit Weakness','Unburden','Slow Start','Tangled Feet','Rivalry','Plus','Minus','Dark Aura','Fairy Aura']
 const shieldNames=['Armor Tail','Dazzling','Queenly Majesty','Empress','Royal Decree','Lucha Libre']
 const sandNames=['Sand Guard','Sand Fiend','Sepia Lens']
@@ -31,6 +33,8 @@ export function trainerLevel(party,difficulty,badges) {
   return Math.min(100,Math.max(...party.map(p=>p.level))+(difficulty==='hell' && badges>=3?5:0))
 }
 
+const steelBreakers=new Set(['Acid','Sonic Boom','Magnet Bomb','Gigaton Hammer','Hacksaw','Crackle Slam'])
+export const variablePower=new Set(['Low Kick','Heat Crash','Electro Ball','Gyro Ball'])
 export function createEngine(data) {
   const items=new Map((data.items??[]).map(x=>[x.name,x]))
   const chart=data['type-chart'], unlock=data['game-rules'].playerInnateUnlockLevels
@@ -70,12 +74,23 @@ export function createEngine(data) {
       else active.unshift({...a,slot:i})
     })
     for(const key of p.extra??[]) active.push({...ability(key),slot:4})
-    return {...p,stats:result,hp:p.hp??result.hp,active,locked,types:p.soaked?['Water']:s.types,canEvolve:s.canEvolve}
+    return {...p,stats:result,hp:Math.min(p.hp??result.hp,result.hp),active,locked,types:p.soaked?['Water']:s.types,canEvolve:s.canEvolve}
   }
 
   function damage(attacker,defender,name,options={}) {
     const o={...options,hell:options.hell||options.difficulty==='hell'}
     let m={...move(name)}
+    // Fickle Beam doubles base power before defense and integer rounding.
+    if(m.name==='Fickle Beam'&&o.fickleBoost===undefined){
+      const low=damage(attacker,defender,name,{...o,fickleBoost:false})
+      if(!low.result.rolls)return low
+      const high=damage(attacker,defender,name,{...o,fickleBoost:true})
+      const weighted=Array.from({length:10},(_,i)=>i<3?high:low)
+        .flatMap(hit=>hit.result.rolls).sort((a,b)=>a-b)
+      return {...low,normalMax:low.firstHitMax,firstHitMax:high.firstHitMax,
+        powerBoostChance:0.3,result:{...low.result,rolls:weighted}}
+    }
+    if(m.name==='Fickle Beam'&&o.fickleBoost)m.power*=2
     if(!m.power && m.category!=='status') throw Error('Puissance non calculable : '+name)
     const A=build(attacker,o), defenderBase=build(defender,o)
     let D=defenderBase;const flag=(p,f)=>p.active.some(a=>a.flags?.includes(f))
@@ -104,6 +119,9 @@ export function createEngine(data) {
       return {status:true,blocked,last,copy,flags:[...tags],applied,warnings,priority:m.priority}
     }
     if(A.hiddenType&&m.name==='Hidden Power')m.type=A.hiddenType
+    if(m.name==='Raging Bull'&&A.key.startsWith('SPECIES_TAUROS_PALDEAN_'))m.type=A.types[1]??A.types[0]
+    if(m.effect==='Synchronoise')m.type=A.types[1]??A.types[0]
+    if(m.effect==='Revelation Dance')m.type=A.types[0]
     const baseActive=D.active
     const flags=new Set(m.flags);if(A.allBone)flags.add('bone')
     if(has(A,'Power Outage')&&A.electricUsed)A.types=A.types.filter(t=>t!=='Electric')
@@ -126,6 +144,8 @@ export function createEngine(data) {
     change('Rippling Punch',flags.has('punch'),'sound')
     change('Backstreet Boy',flags.has('kick')||flags.has('dance'),'kick','dance')
     change('Festivities',flags.has('dance')||flags.has('sound'),'sound','dance')
+    if(A.item==='Punching Glove'&&flags.has('punch'))flags.delete('contact')
+    if(sheerForceMoves.has(m.id))flags.add('sheerForce')
     m.flags=[...flags]
     if(has(A,'Temporal Rupture')&&m.name==='Roar of Time'){m.power=100;m.priority=0;changes.push('Temporal Rupture')}
     function evaluate(initialType) {
@@ -136,7 +156,6 @@ export function createEngine(data) {
       if(has(D,'Parroting')&&flags.has('sound')){applied.add('Parroting');warnings.add('Parroting • attaque copiée hors calcul')}
       if(has(A,"Angel's Wrath")&&['Poison Sting','Tackle','String Shot','Harden','Iron Defense','Electroweb','Bug Bite'].includes(m.name))warnings.add('Angel’s Wrath • bonus de puissance inconnu')
       if(/multi hit|multi-hit|hit 2|double hit|triple kick|hit two/i.test(m.effect))warnings.add(m.name+' • dégâts par impact')
-      if(A.item==='Punching Glove'&&flags.has('punch'))warnings.add('Punching Glove • bonus inconnu')
       if(has(A,'Victory Bomb')&&A.fainting&&m.name==='Explosion')applied.add('Victory Bomb')
       if(has(A,'Ape Shift')&&A.hp<=A.stats.hp/2){crit=true;applied.add('Ape Shift')}
       if(has(A,'Teraform Zero')&&o.entry)applied.add('Teraform Zero')
@@ -177,7 +196,7 @@ export function createEngine(data) {
             case 'ownerHasStatus': return Boolean(p.status)===v
             case 'targetHasType': case 'attackerHasType': return other.types.some(one)
             case 'targetFirstTurn': return !!other.firstTurn===v
-            case 'attackerMovesBeforeOwner': return o.attackerFirst===v
+            case 'attackerMovesBeforeOwner': return (o.attackerFirst??true)===v
             case 'moveTypeChangedByAbility': return (type!==initialType)===v
             case 'movePriorityAbove': return priority>v
             case 'basePowerMax': return m.power<=v
@@ -190,9 +209,9 @@ export function createEngine(data) {
       }
       function* rules(p,phase,ctx={}) {
         for(const a of p.active) {
-          if(a.versionDrift&&!blades.includes(a.name)&&!['Chestnut Axe','Dual Wield'].includes(a.name)) continue
+          if(a.versionDrift&&!blades.includes(a.name)&&!['Chestnut Axe','Dual Wield','Blademaster','Molten Blades','Power Edge','Power Fists'].includes(a.name)) continue
           for(const r of a.calc?.[phase]??[]) {
-            if(r.appliesTo?.startsWith('ally')) {warn(a);continue}
+            if(r.appliesTo?.startsWith('ally')&&!['Steely Spirit','Airborne'].includes(a.name)) {warn(a);continue}
             if(ctx.filter && !ctx.filter(r)) continue
             if(match(r.if??{},p,ctx)) yield {a,r}
           }
@@ -202,14 +221,23 @@ export function createEngine(data) {
       if(A.soundCrit&&flags.has('sound'))crit=true
       if(flags.has('alwaysCrits'))crit=true
       if(flags.has('highCrit'))critStage++
+      if(A.item==='Leek'&&/^SPECIES_FARFETCHD(_|$)/.test(A.key))critStage++
       const ambush=any(A,['Ambush',"Hunter's Mark"])
       if(ambush&&(A.turn??1)===1){crit=true;applied.add(ambush)}
       if(has(A,'Strategic Pause')&&o.attackerFirst===false){critStage+=2;applied.add('Strategic Pause')}
       const mercy=any(A,['Merciless','Depravity','Relentless'])
       if(mercy&&(['poison','bleed','paralysis'].includes(D.status)||D.stages?.spe<0)){crit=true;applied.add(mercy)}
       if(has(A,'Perfectionist')&&m.power<51){critStage++;if(m.power<26)priority++;applied.add('Perfectionist')}
+      const ballType=m.effect==='Weather Ball'&&({sun:'Fire',rain:'Water',hail:'Ice',sand:'Rock'}[o.weather]||(any(A,['Solar Flare','Chloroplast'])?'Fire':null))
+      if(ballType)type=ballType
       for(const {a,r} of rules(A,'moveType')) {type=r.becomes;mark(a);break}
-      const raw=D.types.reduce((x,t)=>x*(chart[type]?.[t]??1),1)
+      function moveFactor(t){
+        if(m.name==='Struggle')return 1
+        if(t==='Steel'&&steelBreakers.has(m.name))return 2
+        const base=chart[type]?.[t]??1
+        return !base&&m.effect==='Ignore Type Immunity'?1:base
+      }
+      const raw=D.types.reduce((x,t)=>x*moveFactor(t),1)
       effectiveness=raw
       const precision=raw>1&&any(A,['Deadly Precision','Flawless Precision','Mach 3'])
       if(precision&&!D.shield&&D.item!=='Ability Shield'){D.active=D.active.filter(a=>!a.flags?.includes('breakable'));applied.add(precision)}
@@ -231,7 +259,7 @@ export function createEngine(data) {
       for(const {a,r} of rules(A,'priority')) {priority+=r.priority;mark(a)}
       if(has(A,'Opportunist') && D.hp*2<=D.stats.hp) {priority++;applied.add('Opportunist')}
       for(const targetType of D.types) {
-        let factor=chart[type]?.[targetType]??1
+        let factor=moveFactor(targetType)
         for(const {a,r} of rules(A,'typeMatchup',{targetType,factor})) {factor=r.setMatchup==='super'?2:r.setMatchup;mark(a)}
         if(has(A,'Normalize')&&type==='Normal'&&factor>0&&factor<1){factor=1;applied.add('Normalize')}
         if(has(A,'Corrupted Mind')&&type==='Psychic'&&factor<1){factor=1;applied.add('Corrupted Mind')}
@@ -283,6 +311,7 @@ export function createEngine(data) {
         const ratio=m.splitRule==='USE_HIGHEST_DAMAGE'?D.stats.def/D.stats.spd:1
         category=A.stats.atk>=A.stats.spa*ratio?'physical':'special'
       }
+      if(A.item==='Swirly Glasses')category=category==='physical'?'special':'physical'
       const physical=category==='physical'
       function stat(p,k,phase) {
         const other=p===A?D:A
@@ -301,12 +330,13 @@ export function createEngine(data) {
             if(ruin||own.some(x=>x.r.nonStacking==='ruin')) continue
             ruin=true
           }
-          value=scale(value,r.multiply);mark(a)
+          value=a.name==='Majestic Bird'?Math.floor(value*r.multiply):scale(value,r.multiply);mark(a)
         }
+        let bonus=0
         const resolve=s=>p.stats[typeof s==='string'?s:s[category]]
         if(k!=='spe') for(const source of [A,D]) for(const {a,r} of rules(source,phase,{...ctx,filter:r=>(r.appliesTo==='owner is the target')===(source===D)})) {
-          if(r.useStat) value=resolve(r.useStat)
-          if(r.addPercentOfStat) value+=Math.floor(resolve(r.addPercentOfStat)*r.percent/100)
+          if(r.useStat&&a.name!=='Power Fists') value=resolve(r.useStat)
+          if(r.addPercentOfStat&&m.effect!=='Body Press') bonus+=Math.floor(resolve(r.addPercentOfStat)*r.percent/100)
           mark(a)
         }
         if(p===A&&k!=='spe'){
@@ -324,8 +354,8 @@ export function createEngine(data) {
         if(p===D&&has(p,'Tangled Feet')&&(p.confused||p.enraged)){value=p.stats.spe;applied.add('Tangled Feet')}
         const highest=stats.reduce((a,b)=>p.stats[a]>=p.stats[b]?a:b)
         if(k===highest)for(const a of p.active){
-          if((a.name==='Protosynthesis'&&(o.weather==='sun'||p.item==='Booster Energy'))||
-             (a.name==='Quark Drive'&&(o.terrain==='electric'||p.item==='Booster Energy'))){
+          if((a.name==='Protosynthesis'&&(o.weather==='sun'||(!o.menuPreview&&p.item==='Booster Energy')))||
+             (a.name==='Quark Drive'&&(o.terrain==='electric'||(!o.menuPreview&&p.item==='Booster Energy')))){
             value=scale(value,k==='spe'?1.5:1.3);mark(a)
           }
         }
@@ -336,10 +366,12 @@ export function createEngine(data) {
         if(p.flower&&o.weather==='sun'&&['spa','spd'].includes(k)){value=scale(value,1.5);applied.add('Flower Gift')}
         if(p===A&&k!=='spe'&&p.useSpeed)value=p.stats.spe
         if(p===A&&k==='spa'&&p.useSpd)value=p.stats.spd
+        value+=bonus
         let stage=p.stages?.[k]??0
         if(p.bestUp&&k===(p.stats.atk>=p.stats.spa?'atk':'spa'))stage++
         if(p.doubleStages&&stage>0)stage*=2
         stage=Math.min(6,Math.max(p.noDrops?0:-6,stage,k==='spe'?p.speedFloor??-6:-6))
+        if(stage>0&&p===D&&flags.has('ignoresDefenseBoosts')&&['def','spd'].includes(k))stage=0
         if(stage>0&&p.status==='bleed'||crit&&(p===A?stage<0:stage>0)||flag(other,'unaware')) stage=0
         value=Math.floor(value*(2+Math.max(0,stage))/(2+Math.max(0,-stage)))
         if(k==='spe'){
@@ -348,23 +380,64 @@ export function createEngine(data) {
           if(p.tailwind)value*=2
           return value
         }
-        if(({atk:'Choice Band',spa:'Choice Specs',def:'Tactical Vest',spd:'Assault Vest'})[k]===p.item ||
+        if(p===A&&k!=='spe'){
+          if(p.item==='Light Ball'){
+            if(/^SPECIES_PI(CHU|KACHU)(_|$)/.test(p.key))value*=2
+            if(/^SPECIES_RAICHU(_|$)/.test(p.key))value=scale(value,1.5)
+          }
+          if(p.item==='Thick Club'&&physical&&/^SPECIES_(CUBONE|MAROWAK)(_|$)/.test(p.key))value*=2
+          if(p.item==='Deep Sea Tooth'&&!physical&&p.key==='SPECIES_CLAMPERL')value*=2
+          if(p.item==='Leek'&&physical&&/^SPECIES_FARFETCHD(_|$)/.test(p.key))value*=2
+        }
+        if((phase==='attackStat'&&(physical?'Choice Band':'Choice Specs')===A.item) ||
+          (phase==='defenseStat'&&({def:'Tactical Vest',spd:'Assault Vest'})[k]===p.item&&p.item) ||
+          (phase==='defenseStat'&&k==='spd'&&p.item==='Soul Dew'&&/^SPECIES_LATI(AS|OS)(_|$)/.test(p.key)) ||
           p===D&&(p.eviolite||p.item==='Eviolite')&&p.canEvolve) value=scale(value,1.5)
         return value
       }
-      let power=m.power
+      let power=ballType?2*m.power:m.power
+      const weight=p=>{
+        const kg=species(p.key).weightKg
+        if(!(kg>0))throw Error('Poids inconnu')
+        return Math.max(1,Math.floor(Math.round(kg*10)*(has(p,'Heavy Metal')?2:has(p,'Light Metal')?.5:1)))
+      }
+      switch(m.effect){
+        case 'Low Kick': {
+          const w=weight(D)
+          power=w>=2000?120:w>=1000?100:w>=500?80:w>=250?60:w>=100?40:20
+          break
+        }
+        case 'Heat Crash': {
+          const ratio=weight(A)/weight(D)
+          power=ratio>=5?120:ratio>=4?100:ratio>=3?80:ratio>=2?60:40
+          break
+        }
+        case 'Gyro Ball': power=Math.min(150,1+Math.floor(25*speeds[1]/Math.max(1,speeds[0])));break
+        case 'Electro Ball': {
+          const ratio=speeds[0]/Math.max(1,speeds[1])
+          power=ratio>=4?150:ratio>=3?120:ratio>=2?80:ratio>=1?60:40
+          break
+        }
+        case 'Acrobatics': if(!A.item||A.consumed||A.item==='Flying Gem')power=Math.floor(power*1.5);break
+        case 'Bolt Beak': if(o.attackerFirst!==false)power*=2;break
+        case 'Punishment': power=Math.min(200,60+20*Object.values(D.stages??{}).reduce((n,v)=>n+Math.max(0,v),0));break
+      }
       const held=items.get(A.item),berry=items.get(D.item)
-      if(held?.type===type&&['HOLD_EFFECT_GEMS','HOLD_EFFECT_TYPE_POWER'].includes(held.holdEffect)&&held.strength)power=scale(power,1+held.strength/100)
+      if(m.effect==='Knock Off'&&berry&&!D.consumed&&!['HOLD_EFFECT_MEGA_STONE','HOLD_EFFECT_PRIMAL_ORB','HOLD_EFFECT_MEMORY','HOLD_EFFECT_Z_CRYSTAL'].includes(berry.holdEffect)&&!has(D,'Sticky Hold'))power=scale(power,1.5)
+      if(!physical&&A.item==='Soul Dew'&&/^SPECIES_LATI(AS|OS)(_|$)/.test(A.key))power=scale(power,1.5)
+      if(held?.type===type&&(held.holdEffect==='HOLD_EFFECT_PLATE'||held.holdEffect==='HOLD_EFFECT_TYPE_POWER'||held.holdEffect==='HOLD_EFFECT_GEMS')&&held.strength)power=scale(power,1+held.strength/100)
       if(held?.strength&&((physical&&held.holdEffect==='HOLD_EFFECT_MUSCLE_BAND')||(!physical&&held.holdEffect==='HOLD_EFFECT_WISE_GLASSES')))power=scale(power,1+held.strength/100)
       if(o.helpingHand) power=scale(power,1.5)
       if(o.charge&&type==='Electric') power*=2
       if(({electric:'Electric',grassy:'Grass',psychic:'Psychic',toxic:'Poison'})[o.terrain]===type && (A.grounded??(!A.types.includes('Flying')&&!flag(A,'levitate')))) power=scale(power,1.3)
       if(A.doubleType===type)power*=2
       if(A.punchKick&&m.flags?.some(f=>['punch','kick'].includes(f)))power=scale(power,1.5)
-      const attackStat=stat(A,physical?'atk':'spa','attackStat')
+      const attackStat=m.effect==='Foul Play'?stat(D,'atk','attackStat'):
+        stat(A,m.effect==='Body Press'?'def':physical?'atk':'spa','attackStat')
       const exploit=(D.status&&any(A,['Exploit Weakness','Relentless']))||(crit&&any(A,['Deadeye',"Hunter's Mark"]))||(flags.has('kick')&&any(A,['Roundhouse']))
       if(exploit)applied.add(exploit)
-      const defenseStat=stat(D,exploit||A.lowest?(D.stats.def<=D.stats.spd?'def':'spd'):m.splitRule==='HITS_DEF'?'def':m.splitRule==='HITS_SPDEF'?'spd':physical?'def':'spd','defenseStat')
+      const useSpecialDefense=physical&&((flags.has('punch')&&has(A,'Power Fists'))||(flags.has('kick')&&has(A,'Power Shoes'))||(flags.has('slicing')&&has(A,'Power Edge')))
+      const defenseStat=stat(D,useSpecialDefense?'spd':exploit||A.lowest?(D.stats.def<=D.stats.spd?'def':'spd'):m.splitRule==='HITS_DEF'?'def':m.splitRule==='HITS_SPDEF'?'spd':physical?'def':'spd','defenseStat')
       const damageBeforeModifiers=Math.floor(Math.floor((Math.floor(2*A.level/5)+2)*power*attackStat/defenseStat)/50)+2
       let mod=scale(o.spread?768:1024,effectiveness), abilities=1024
       for(const p of [A,D]) {
@@ -376,10 +449,11 @@ export function createEngine(data) {
       }
       function boost(name,x){abilities=scale(abilities,x);applied.add(name)}
       if(!flag(D,'fortKnox')){
+        if(flags.has('kick')&&has(A,'Power Shoes'))boost('Power Shoes',1.3)
         const flash=any(A,['Flash Fire','Elemental Vortex'])
         if(flash&&A.flashFire&&type==='Fire')boost(flash,1.5)
-        if(has(A,'Illusion')&&!A.hit)boost('Illusion',1.3)
-        if(has(A,'Dreamscape')){boost('Dreamscape',1.2);boost('Dreamscape',2)}
+        if(has(A,'Illusion')&&!A.hit&&!o.menuPreview)boost('Illusion',1.3)
+        if(has(A,'Dreamscape')){boost('Dreamscape',1.2);if(!o.menuPreview||D.status==='sleep'||A.status==='sleep')boost('Dreamscape',2)}
         if(has(A,'Color Spectrum')&&A.currentType===type)boost('Color Spectrum',1.2)
         if(has(A,'Dreamcatcher')&&D.status==='sleep')boost('Dreamcatcher',2)
         if(has(A,'Avenger')&&A.allyLost)boost('Avenger',1.5)
@@ -421,9 +495,10 @@ export function createEngine(data) {
         if(has(A,'Catastrophe')){base=scale(base,o.permanent?1.2:1.5);applied.add('Catastrophe')}
         else base=scale(base,0.5)
       }
+      if(effectiveness>1&&['Collision Course','Electro Drift'].includes(m.name))mod=scale(mod,4/3)
       if(D.halfSuper&&effectiveness>1)mod=scale(mod,.5)
       if(o.weather==='fog'&&D.types.includes('Ghost')) base=scale(base,0.8)
-      let stab=A.types.includes(type)||flag(A,'omniStab')
+      let stab=m.name==='Present'||m.name!=='Struggle'&&(A.types.includes(type)||A.active.some(a=>a.flags?.includes('omniStab')&&(!o.menuPreview||!['Protean','Libero','RKS System'].includes(a.name))))
       for(const {a,r} of rules(A,'stab')) {stab=r.stab;mark(a)}
       if(stab) mod=scale(mod,flag(A,'adaptability')?2:1.5)
       const infiltrate=any(A,shields)||(has(A,'Demolitionist')&&(A.turn??1)===1&&'Demolitionist')||(type==='Fighting'&&A.types.includes('Fighting')&&any(A,fighterNames))
@@ -432,6 +507,7 @@ export function createEngine(data) {
       if(A.noItemBonus&&!A.item)mod=scale(mod,1.5)
       if(o.friendGuard) mod=scale(mod,0.75)
       mod=scale(mod,o.item??(A.item==='Life Orb'?1.3:(A.belt||A.item==='Expert Belt')&&effectiveness>1?1.2:1))
+      if(A.item==='Punching Glove'&&flags.has('punch'))mod=scale(mod,1.1)
       if(o.berry||berry?.holdEffect==='HOLD_EFFECT_RESIST_BERRY'&&berry.type===type&&(effectiveness>1||type==='Normal')&&!flag(A,'unnerve'))mod=scale(mod,flag(D,'ripen')?.25:.5)
       const max=Math.max(1,mul(mod,base))
       if(!Number.isFinite(max)) throw Error('Calcul incomplet pour '+name)
@@ -450,11 +526,14 @@ export function createEngine(data) {
         }else warnings.add(heads+' • préciser le nombre de têtes')
       }
       if(has(A,'Magus Blades')&&flags.has('slicing'))hits=[max,scale(max,.6)]
+      const forceMinimum=has(D,'Bad Luck')||has(D,'Bad Omen')
       let rolls=[0]
-      for(const hit of hits)rolls=rolls.flatMap(sum=>Array.from({length:16},(_,i)=>sum+Math.floor(hit*(85+i)/100)))
+      for(const hit of hits)rolls=rolls.flatMap(sum=>Array.from({length:16},(_,i)=>sum+Math.max(1,Math.floor(hit*(forceMinimum?85:85+i)/100))))
       if(hits.length>1){rolls.sort((a,b)=>a-b);warnings.add('Coups multiples • effets entre impacts non simulés')}
-      return finish({moveType:type,effectiveness,attackStat,defenseStat,damageBeforeModifiers,stab,
-        abilityMultiplier:decimal(abilities),finalMultiplier:decimal(mod),abilitiesApplied:[...applied],rolls,defenderHp:D.stats.hp})
+      // The menu runs before type changes and activation of held Booster Energy.
+      const needsPreview=any(A,['Protean','Libero','RKS System','Dreamscape','Illusion'])||A.item==='Booster Energy'||D.item==='Booster Energy'
+      return {needsPreview,forceMinimum,firstHitMax:max,hitCount:hits.length,...finish({moveType:type,effectiveness,attackStat,defenseStat,damageBeforeModifiers,stab,
+        abilityMultiplier:decimal(abilities),finalMultiplier:decimal(mod),abilitiesApplied:[...applied],rolls,defenderHp:D.stats.hp})}
     }
     const best=x=>x.result.rolls?.at(-1)??0
     const first=evaluate(m.type)
