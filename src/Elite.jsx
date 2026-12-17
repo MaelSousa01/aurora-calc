@@ -19,11 +19,11 @@ const key=profile.storageKey
 const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}}
 const unique=a=>[...new Set(a.filter(Boolean))].sort()
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
-function Select({label,value,choices,onChange,empty}){
+function Select({label,value,choices,onChange,empty,hiddenType}){
  const select=<select value={value??''} onChange={e=>onChange(e.target.value)}>
  {empty&&<option value="">{empty}</option>}{choices.map(x=><option key={x.id??x} value={x.id??x}>{x.name??x}</option>)}</select>
  const move=label.startsWith('Attaque ')?choices.find(c=>c.id===value)?.name:null
- if(move)return <label>{label}<MoveHint name={move}>{select}</MoveHint></label>
+ if(move)return <label>{label}<MoveHint name={move} hiddenType={hiddenType}>{select}</MoveHint></label>
  const name=label==='Talent'?choices.find(c=>c.id===value)?.name:label==='Objet'?value:null
  return <label>{label}{name?<Effect value={name} item={label==='Objet'}>{select}</Effect>:select}</label>
 }
@@ -125,7 +125,7 @@ function EliteDesk({engine,save,tab,onTab,refresh,busy}){
    {['screen','tailwind'].map((k,i)=><label key={k}><input type="checkbox" checked={!!p[k]} onChange={e=>change({[k]:e.target.checked})}/>{['Mur','Vent arrière'][i]}</label>)}</div>
    <div className="compat-stat-tiles">{['hp','atk','def','spa','spd','spe'].map((k,i)=><div key={k}><span>{['PV','Atq','Déf','Atq S','Déf S','Vit'][i]}</span><strong>{mon.stats[k]}</strong>
    {i>0&&<select aria-label={'Boost '+k} value={p.stages?.[k]??0} onChange={e=>change({stages:{...p.stages,[k]:+e.target.value}})}>{Array.from({length:13},(_,j)=><option key={j} value={j-6}>{j>6?'+':''}{j-6}</option>)}</select>}</div>)}</div>
-   <div className="er-extra">{p.moves.some(x=>x===237||x==='Hidden Power')&&<Select label="Type de Hidden Power" empty="Inconnu" choices={Object.keys(data['type-chart'])} value={p.hiddenType} onChange={hiddenType=>change({hiddenType})}/>}
+   <div className="er-extra">{p.moves.some(x=>[237,290,'Hidden Power','Secret Power'].includes(x))&&<Select label="Type de Hidden Power / Secret Power" empty="Inconnu" choices={Object.keys(data['type-chart'])} value={p.hiddenType} onChange={hiddenType=>change({hiddenType})}/>}
  <details><summary>Conditions des talents</summary>
  <div className="row">
  {mon.active.some(x=>['Multi-Headed','Hand Barnacles','Hydra','3 > 1'].includes(x.name))&&<Select label="Nombre de têtes" choices={[2,3]} value={p.heads} empty="Inconnu" onChange={v=>change({heads:+v})}/>}
@@ -136,9 +136,9 @@ function EliteDesk({engine,save,tab,onTab,refresh,busy}){
  {mon.active.some(x=>x.name==='Color Spectrum')&&<Select label="Type actuel" empty="Inconnu" value={p.currentType} choices={Object.keys(data['type-chart'])} onChange={currentType=>change({currentType})}/>}
  {Object.entries({confused:'Confus',enraged:'Enragé',consumed:'Objet consommé',flashFire:'Flash Fire actif',allyLost:'Allié KO au tour précédent',allyPlusMinus:'Allié Plus ou Minus',allyRatKing:'Allié Rat King',hit:'Déjà touché',switching:'En retrait',electricUsed:'Attaque Électrik déjà utilisée'}).map(([k,label])=><label key={k}><input type="checkbox" checked={!!p[k]} onChange={e=>change({[k]:e.target.checked})}/>{label}</label>)}
  </div></details>
- {enemy?<p>{p.moves.map((name,i)=><React.Fragment key={i}>{i>0?' · ':''}<MoveHint name={name}/></React.Fragment>)}</p>:<><div className="row">{[0,1,2,3].map(i=>{
+ {enemy?<p>{p.moves.map((name,i)=><React.Fragment key={i}>{i>0?' · ':''}<MoveHint name={name} hiddenType={p.hiddenType}/></React.Fragment>)}</p>:<><div className="row">{[0,1,2,3].map(i=>{
     const cur=moves.get(p.moves[i])
-    return <Select key={i} label={'Attaque '+(i+1)} empty={p.moves[i]&&!cur?'Inconnue '+p.moves[i]:'Choisir'} choices={cur&&!available.includes(cur)?[cur,...available]:available} value={p.moves[i]||''} onChange={v=>{const list=p.moves.slice();list[i]=+v;change({moves:list})}}/>
+    return <Select key={i} hiddenType={p.hiddenType} label={'Attaque '+(i+1)} empty={p.moves[i]&&!cur?'Inconnue '+p.moves[i]:'Choisir'} choices={cur&&!available.includes(cur)?[cur,...available]:available} value={p.moves[i]||''} onChange={v=>{const list=p.moves.slice();list[i]=+v;change({moves:list})}}/>
    })}</div>{!learn&&<p>Capacités inconnues</p>}
    {opts.evs&&<details><summary>EV</summary><div className="row">{Object.keys(mon.stats).map(k=><Num key={k} label={k} max={252} value={p.evs?.[k]??0} onChange={v=>change({evs:{...p.evs,[k]:v||0}})}/>)}</div></details>}</>}
    </div></div>
@@ -176,7 +176,7 @@ function EliteDesk({engine,save,tab,onTab,refresh,busy}){
   </section><section className="collection-machines">
   <div className="collection-section-title"><h3>Attaques actuelles</h3><span className="machine-count">{detail.moves.length} / 4</span></div>
   <div className="collection-machine-scroll"><table className="collection-machine-table"><thead><tr><th>Attaque</th><th>Type</th><th>Puissance</th><th>PP</th></tr></thead>
-  <tbody>{detail.moves.map((id,i)=>{const m=moves.get(id);return <tr key={i}><td>{m?<MoveHint name={m.name}/>:'#'+id}</td><td>{m&&<TypePill type={m.type}/>}</td><td>{m?.power||'—'}</td><td>{m?.pp??'—'}</td></tr>})}</tbody></table></div>
+  <tbody>{detail.moves.map((id,i)=>{const m=moves.get(id);return <tr key={i}><td>{m?<MoveHint name={m.name} hiddenType={detail.hiddenType} showType={false}/>:'#'+id}</td><td>{m&&(m.effect==='Hidden Power'?(detail.hiddenType?<TypePill type={detail.hiddenType}/>:'Inconnu'):<TypePill type={m.type}/>)}</td><td>{m?.power||'—'}</td><td>{m?.pp??'—'}</td></tr>})}</tbody></table></div>
   </section></div></section></div>}</>
  }
  const picker=<section className="panel er-route-picker">

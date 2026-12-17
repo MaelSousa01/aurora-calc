@@ -135,7 +135,10 @@ export function createEngine(data) {
       if(copy)applied.push('Parroting')
       return {status:true,blocked,last,copy,flags:[...tags],applied,warnings,priority:m.priority}
     }
-    if(A.hiddenType&&m.name==='Hidden Power')m.type=A.hiddenType
+    if(m.effect==='Hidden Power'){
+      if(!A.hiddenType)throw Error('Type de '+m.name+' inconnu')
+      m.type=A.hiddenType
+    }
     if(m.name==='Raging Bull'&&A.key.startsWith('SPECIES_TAUROS_PALDEAN_'))m.type=A.types[1]??A.types[0]
     if(m.effect==='Synchronoise')m.type=A.types[1]??A.types[0]
     if(m.effect==='Revelation Dance')m.type=A.types[0]

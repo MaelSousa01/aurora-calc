@@ -47,7 +47,7 @@ export function EliteBossHub({trainer,routes,choose,trainers,opts,art,species,di
  <h3>{display(m)}</h3><small>Niveau {level??'—'}</small><div className="types">{sp?.types.map(type=><TypePill key={type} type={type}/>)}</div></div>
  <button className="calc-shortcut" onClick={()=>openCalc(t,i)}>Calc <ArrowRight size={12}/></button></div>
  <dl>{[['Talent',<Effect value={m.ability}/>],['Objet',<Effect item value={m.item||'Aucun'}/>],['Nature',m.nature],['Innés',<Innates names={m.innates}/>]].map(([label,v])=><div key={label}><dt>{label}</dt><dd>{v}</dd></div>)}</dl>
- <ul className="boss-moves">{m.moves.map((mv,j)=><li key={j}><MoveHint name={mv}/></li>)}</ul></article>
+ <ul className="boss-moves">{m.moves.map((mv,j)=><li key={j}><MoveHint name={mv} hiddenType={m.hiddenPowerType}/></li>)}</ul></article>
  })}</div></div>}</section>
  })}</div></section></div>
 

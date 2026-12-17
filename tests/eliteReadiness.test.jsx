@@ -1,7 +1,7 @@
 import {it,expect,vi} from 'vitest'
 import React from 'react'
 import {renderToStaticMarkup} from 'react-dom/server'
-import {ReadinessAbilities} from '../src/EliteReadiness.jsx'
+import {ReadinessAbilities,MoveHint} from '../src/EliteReadiness.jsx'
 import {Desk} from '../src/Elite.jsx'
 import {profiles} from '../src/gameProfiles'
 import {matchup,prepare,fromSave} from '../src/eliteBattle.mjs'
@@ -190,4 +190,8 @@ it('Calvin 1: Tandemaus uses the native ten-hit counter before Parental Bond',as
   expect([line.minHits,line.hitCount,line.continuation]).toEqual([1,10,.9])
   expect([line.minHp,line.result.fullSeriesMin,line.maxDamageHp]).toEqual([min,10*min,10*max])
  }
+})
+
+it.each(['Hidden Power','Secret Power'])('shows a type badge on %s',name=>{
+ expect(renderToStaticMarkup(<MoveHint name={name} hiddenType="Ice"/>)).toContain('data-type="Ice"')
 })

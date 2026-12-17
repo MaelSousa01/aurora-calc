@@ -141,7 +141,12 @@ for(const [t,list] of candidates){
    p.ability=abilities.get(id).name
    p.innates=s.innates
    if(p.item==='????????'){p.item=null;counts.emptyItems++}
-   if(p.moves.includes('Hidden Power'))counts.hiddenPower++
+   if(p.moves.some(m=>m==='Hidden Power'||m==='Secret Power')){
+     const hpTypes=new Set(possible.map(r=>types[rom[r.teams[j].offset+28*i+16]]))
+     check(hpTypes.size===1&&!hpTypes.has(undefined),'Ambiguous power type '+t.name)
+     p.hiddenPowerType=[...hpTypes][0]
+     counts.hiddenPower++
+   }
    counts.entries++
   }
  }

@@ -133,3 +133,5 @@
 }
 #root .shell .elite-held-item:has(select) {display:flex;width:100%}
 #root .shell .elite-held-item select {flex:1;min-width:0;width:0}
+
+.er-power-type{display:inline-flex;align-items:center;vertical-align:middle;margin:2px 4px;font-size:11px}

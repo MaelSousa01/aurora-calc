@@ -134,7 +134,7 @@ check('Power Outage','Thunderbolt')
 check('Overclock','Thunderbolt',false,{},{key:'SPECIES_DIGGERSBY'})
 check('Pyroclastic Flow','Flamethrower',false,{},{key:'SPECIES_GEODUDE'})
 check('Desert Spirit','Earthquake',false,{},{key:'SPECIES_CHARIZARD'},{weather:'sand'})
-check('Unown Power','Secret Power')
+check('Unown Power','Secret Power',false,{hiddenType:'Normal'})
 check('Bone Zone','Bone Club',false,{},{key:'SPECIES_CHARIZARD'})
 check('Super Sniper','Tackle',false,{},{},{crit:true})
 check('Eternal Flower','Tackle',true,{key:'SPECIES_CHARIZARD_MEGA_X'})
@@ -232,4 +232,14 @@ it('checks trainer abilities, held items and Hidden Power for every static party
   }
  }
  expect([entries,hidden]).toEqual([8202,150])
+})
+
+it.each(['Hidden Power','Secret Power'])('uses the saved type for %s',move=>{
+ const p={key:'SPECIES_MEW',level:50,nature:'Hardy',ability:0,innates:[],moves:[move],hiddenType:'Electric'}
+ const q={...p,key:'SPECIES_SQUIRTLE',moves:[]}
+ const line=matchup(engine,p,q,{}).outgoing[0]
+ expect(line.hiddenType).toBe('Electric')
+ expect(line.result.moveType).toBe('Electric')
+ expect(line.result.effectiveness).toBe(2)
+ expect(matchup(engine,{...p,hiddenType:undefined},q,{}).outgoing[0].error).toBeTruthy()
 })

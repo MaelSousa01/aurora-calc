@@ -1,6 +1,7 @@
 // Elite Redux 2.65 save: one copy of 20 sections spread over the first 28 sectors (not two blocks
 // of 14). Sections 0-1 hold the player, 2-7 the party and the bag, 8-19 the PC. Pokémon are plain
 // bit fields: 52 bytes in the PC, 76 in the party.
+const powerTypes='Normal Fighting Flying Poison Ground Rock Bug Ghost Steel Mystery Fire Water Grass Electric Psychic Ice Dragon Dark Fairy'.split(' ');
 const SECTOR_SIZE = 0x1000;
 /** Bytes of a sector before its footer (ID, checksum, signature, counter) */
 export const DATA_SIZE = 0xff4;
@@ -141,6 +142,7 @@ export function parseEliteRedux(
       otName: decodeText(data.subarray(offset + 0x1f, offset + 0x26)),
       language: (misc >>> 16) & 0x7,
       speciesId,
+      hiddenType: (third >>> 27) === 9 ? undefined : powerTypes[third >>> 27],
       heldItem: misc & 0x3ff,
       experience: first >>> 11,
       friendship: (second >>> 22) & 0xff,

@@ -118,13 +118,14 @@ export function matchup(engine,a,d,field){
       try{
         const m=engine.lookupMove(id)
         line.name=m.name
+        if(m.effect==='Hidden Power')line.hiddenType=p.hiddenType
         if(m.category==='status'){
           line.status=true
           const status=engine.damage(p,q,id,options)
           if(status.blocked||status.copy||status.last)warnings.add(m.name+' • '+status.applied.join(', '))
           continue
         }
-        if((m.power<=1&&!variablePower.has(m.effect))||m.name==='Hidden Power'&&!p.hiddenType){line.error='Puissance ou type à confirmer';warnings.add(m.name+' • puissance ou type à confirmer');continue}
+        if((m.power<=1&&!variablePower.has(m.effect))||m.effect==='Hidden Power'&&!p.hiddenType){line.error='Puissance ou type à confirmer';warnings.add(m.name+' • puissance ou type à confirmer');continue}
         const context={...options,spread:field.double&&field.spread&&['BOTH','FOES_AND_ALLY'].includes(m.target)}
         const hit=engine.damage(p,q,id,context)
         hit.warnings.forEach(w=>warnings.add(w))

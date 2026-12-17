@@ -1,3 +1,4 @@
+import {TypeBadge} from './TypeBadge'
 import {CalculatorHint,Effect} from './CalculatorHint'
 import React,{useState} from 'react'
 import {ArrowLeftRight,X,Zap,Equal} from 'lucide-react'
@@ -10,8 +11,10 @@ import './calculator-setup.css'
 import './calculator-reference.css'
 
 export const moveName=name=>calculatorLabel('moves',name)||name
-export function MoveHint({name,children}){
- return name?<CalculatorHint kind="moves" value={name}>{children??moveName(name)}</CalculatorHint>:null
+export function MoveHint({name,children,hiddenType,showType=true}){
+ const variable=name==='Hidden Power'||name==='Secret Power'
+ const type=variable?(hiddenType||'Inconnu'):undefined
+ return name?<CalculatorHint kind="moves" value={name} moveType={type}>{children??moveName(name)}{variable&&showType&&<span className="er-power-type">{hiddenType?<TypeBadge type={hiddenType}/>:'Type inconnu'}</span>}</CalculatorHint>:null
 }
 const range=({menu,result,minHits,hp,hitCount,minHp,maxDamageHp,powerBoostChance,previewDiffers})=>{
  const first=menu.min+'–'+menu.max+' PV · '+menu.minPct+'–'+menu.maxPct+' %'
@@ -36,7 +39,7 @@ function Gauge({line:l,small=false}){
 export function Results({title,lines=[]}){
  return <section className="compat-damage"><h2>{title}</h2>
  {[...lines].sort((a,b)=>(b.max??-1)-(a.max??-1)).map((l,i)=><div className="compat-damage-row" key={i}>
- <span className="calculator-setup-move"><strong><MoveHint name={l.name}/></strong></span>
+ <span className="calculator-setup-move"><strong><MoveHint name={l.name} hiddenType={l.hiddenType}/></strong></span>
  <div title={valid(l)?[l.result.weights?l.minHp+'-'+l.maxDamageHp+' PV':l.result.rolls?.join(' / ')||'Immunité',...l.applied,...l.warnings].join(' · '):info(l)}>
  {valid(l)?<><Gauge line={l}/><small>{range(l)}{l.sash?' · Survie à 1 PV':l.ko?' · K.O. '+(l.minHits?'si le premier touche ':'')+(l.ko<.0001?'< 0,01':Number((100*l.ko).toFixed(2)))+' %':''}</small></>:<small>{info(l)}</small>}</div></div>)}
  {!lines.length&&<div className="compat-damage-row placeholder">Sélectionnez les Pokémon et leurs attaques.</div>}</section>
@@ -62,7 +65,7 @@ export function EliteReadiness({party,foes,update,selected,setSelected,editor,ed
   const team=next.map(id=>party.find(p=>p.uid===id)).filter(Boolean)
   update(team);setSelected([Math.max(0,team.indexOf(party[pi])),di])
  }
- const title=id=>{try{return <MoveHint name={engine.lookupMove(id).name}/>}catch{return String(id)}}
+ const title=id=>{try{return <MoveHint name={engine.lookupMove(id).name} hiddenType={active.hiddenType}/>}catch{return String(id)}}
  return <details className="readiness-panel" open>
  <ReadinessHeading/>
  <div className="readiness-body">
