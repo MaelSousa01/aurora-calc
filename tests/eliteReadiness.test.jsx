@@ -11,9 +11,12 @@ it('Elite Redux : six emplacements par camp et quatre lignes de dégâts par sen
  vi.stubGlobal('fetch',async path=>Response.json(JSON.parse(fs.readFileSync('public/'+path))))
  const engine=await profiles.eliteRedux.load().finally(()=>vi.unstubAllGlobals())
  const save={trainerId:1,secretId:2,badges:0,difficulty:'elite',pc:[],team:[{
-  speciesId:1,location:'party',slot:1,abilitySlot:0,level:18,nature:0,moves:[33,45,73,75],ivs:{spe:31}
+  speciesId:1,heldItem:416,location:'party',slot:1,abilitySlot:0,level:18,nature:0,moves:[33,45,73,75],ivs:{spe:31}
  }]}
  const html=renderToStaticMarkup(<Desk engine={engine} save={save} tab="calc"/>)
+ expect(html.match(/loaded-dice\.png/g)?.length).toBeGreaterThanOrEqual(2)
+ expect(html).toMatch(/readiness-held-item[^]*?loaded-dice\.png/)
+ expect(html).toMatch(/elite-build[^]*?loaded-dice\.png[^]*?<select/)
  const bosses=renderToStaticMarkup(<Desk engine={engine} save={save} tab="bosses"/>)
  for(const view of [html,bosses]){
   expect(view.includes('Route ou lieu')).toBe(true)
@@ -134,5 +137,57 @@ it('detects all 26 ROM KO threats against Purugly at 59 HP',async()=>{
   expect(line.menu.max,[id,slot,move].join('-')).toBe(max)
   expect(line.ko).toBeGreaterThan(0)
   if(id===124)expect(line.ko).toBeCloseTo(.3*11/16,6)
+ }
+})
+
+it('matches Drill Run against Calvin with Eviolite in Elite Redux',async()=>{
+ vi.stubGlobal('fetch',async path=>Response.json(JSON.parse(fs.readFileSync('public/'+path))))
+ const engine=await profiles.eliteRedux.load().finally(()=>vi.unstubAllGlobals())
+ const field={difficulty:'elite',badges:0,evs:false}
+ const p={key:'SPECIES_CLOYSTER',level:16,ability:326,innates:['Shell Armor','Skill Link','Sturdy'],nature:'Adamant',item:'Loaded Dice',moves:[529]}
+ const foe=prepare(engine.data.trainers.find(t=>t.id===631),[p],field).foes[0]
+ expect(foe.item).toBe('Eviolite')
+ const line=matchup(engine,p,foe,field).outgoing[0]
+ expect(line.menu).toEqual({min:30,max:36,minPct:65,maxPct:78})
+ expect(line.ko).toBe(0)
+})
+
+it('Population Bomb uses independent rolls and stops on a missed follow-up',async()=>{
+ vi.stubGlobal('fetch',async path=>Response.json(JSON.parse(fs.readFileSync('public/'+path))))
+ const engine=await profiles.eliteRedux.load().finally(()=>vi.unstubAllGlobals())
+ const field={difficulty:'elite',badges:0,evs:false}
+ const mon={key:'SPECIES_MAUSHOLD',level:16,nature:'Jolly',innates:[],moves:[852]}
+ const foe=prepare(engine.data.trainers.find(t=>t.id===631),[mon],field).foes[0]
+ const attack=(ability,item)=>matchup(engine,{...mon,ability,item},foe,field).outgoing[0]
+ const regular=attack('Technician'),lens=attack('Technician','Wide Lens')
+ expect(regular.menu).toMatchObject({min:4,max:5})
+ expect([regular.minHp,regular.maxDamageHp]).toEqual([4,50])
+ expect([lens.minHp,lens.maxDamageHp]).toEqual([40,50])
+ expect(regular.result.weights.reduce((a,b)=>a+b,0)).toBeCloseTo(1,12)
+ // At 46 HP, nine 5 HP hits cannot KO. All nine follow-up checks must pass.
+ expect(lens.ko).toBeGreaterThan(0)
+ expect(regular.ko/lens.ko).toBeCloseTo(.9**9,10)
+ for(const hit of [attack('Skill Link'),attack('Parental Bond','Loaded Dice')]){
+  expect(hit.menu).toMatchObject({min:2,max:3})
+  expect([hit.minHp,hit.maxDamageHp]).toEqual([20,30])
+ }
+ expect(attack("Kunoichi's Blade").result.rolls).toEqual(lens.result.rolls)
+})
+
+it('Calvin 1: Tandemaus uses the native ten-hit counter before Parental Bond',async()=>{
+ vi.stubGlobal('fetch',async path=>Response.json(JSON.parse(fs.readFileSync('public/'+path))))
+ const engine=await profiles.eliteRedux.load().finally(()=>vi.unstubAllGlobals())
+ const field={difficulty:'elite',badges:0,evs:false}
+ const cat={key:'SPECIES_PURUGLY',ability:153,innates:['Hyper Aggressive'],item:'Silk Scarf',nature:'Jolly',level:16,moves:[]}
+ const mouse=prepare(engine.data.trainers.find(t=>t.id===631),[cat],field).foes[1]
+ expect(mouse.key).toBe('SPECIES_TANDEMAUS')
+ expect(mouse.item).toBe('Focus Sash')
+ expect(mouse.innates).toContain('Parental Bond')
+ for(const [target,min,max] of [[cat,7,9],[{...cat,key:'SPECIES_CLOYSTER',ability:326,innates:undefined,item:'Loaded Dice',nature:'Adamant'},4,5]]){
+  const line=matchup(engine,mouse,target,field).outgoing.find(l=>l.name==='Population Bomb')
+  expect(line.applied).toEqual(expect.arrayContaining(['Normalize','Technician']))
+  expect(line.menu).toMatchObject({min,max})
+  expect([line.minHits,line.hitCount,line.continuation]).toEqual([1,10,.9])
+  expect([line.minHp,line.result.fullSeriesMin,line.maxDamageHp]).toEqual([min,10*min,10*max])
  }
 })

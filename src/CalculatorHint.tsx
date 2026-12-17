@@ -1,3 +1,4 @@
+import {ItemSprite} from './ItemSprite'
 import {createContext,useContext,useMemo,useEffect,useId,useRef,useState,type ReactNode} from 'react';
 import {createPortal} from 'react-dom';
 import {calculatorInfo} from './calculatorLabels';
@@ -21,7 +22,7 @@ export function EliteHints({data,children}:{data:Catalog;children:ReactNode}){
 }
 export function Effect({value,item=false,children}:{value?:string;item?:boolean;children?:ReactNode}){
  if(!value||['Aucun','None','Non résolu','Sans objet','-'].includes(value))return <>{children??value}</>
- return <CalculatorHint kind={item?'items':'abilities'} value={value}>{children??value}</CalculatorHint>
+ return <CalculatorHint kind={item?'items':'abilities'} value={value}>{item?<span className="elite-held-item"><ItemSprite key={value} name={value}/>{children??value}</span>:children??value}</CalculatorHint>
 }
 export function Innates({names=[]}:{names?:string[]}){
  return <>{names.map((name,i)=><span key={i}>{i>0?' · ':''}<Effect value={name}/></span>)}</>

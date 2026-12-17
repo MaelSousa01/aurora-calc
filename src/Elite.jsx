@@ -224,7 +224,7 @@ function EliteDesk({engine,save,tab,onTab,refresh,busy}){
   {battle?.fallback&&<p className="warn">Équipe {opts.difficulty} inconnue. Équipe Ace affichée.</p>}
  {battle?.skills.length>0&&<p>Hell · {battle.skills.map(x=>x.skill+' ('+x.target+')').join(' · ')}</p>}
  {battle?.warnings.length>0&&<p className="warn">Non simulé · {battle.warnings.join(' · ')}</p>}
- {cell&&<details className="compat-extra"><summary>Détail des meilleurs jets</summary> {[cell.x,cell.y].map((r,i)=>r&&<p key={i}>{r.name} · {r.result.rolls?.length>16?r.result.rolls[0]+'–'+r.result.rolls.at(-1)+' ('+r.result.rolls.length+' combinaisons)':r.result.rolls?.join(' / ')??'Immunité'} · Talents appliqués · {r.applied.join(', ')||'Aucun'}</p>)}</details>}
+ {cell&&<details className="compat-extra"><summary>Détail des meilleurs jets</summary> {[cell.x,cell.y].map((r,i)=>r&&<p key={i}>{r.name} · {r.result.weights?r.minHp+'-'+r.maxDamageHp+' PV (total)':r.result.rolls?.length>16?r.result.rolls[0]+'–'+r.result.rolls.at(-1)+' ('+r.result.rolls.length+' combinaisons)':r.result.rolls?.join(' / ')??'Immunité'} · Talents appliqués · {r.applied.join(', ')||'Aucun'}</p>)}</details>}
  </div></section>
  <section className="compat-panel"><div className="compat-panel-title"><h2>Adversaire</h2></div>
  <select aria-label="Pokémon adverse" value={di} onChange={e=>setSelected([pi,+e.target.value])}>{foes.map((p,i)=><option key={p.uid} value={i}>{display(p)} · Niv. {p.level??'—'}</option>)}</select>

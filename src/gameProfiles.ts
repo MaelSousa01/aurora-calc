@@ -14,7 +14,7 @@ export const profiles = {
     async load() {
       const {createEngine} = await import('./elite.mjs')
       const data = Object.fromEntries(await Promise.all(files.map(async name => {
-        const response = await fetch('elite2655/'+name+'.json')
+        const response = await fetch('elite2655/'+name+'.json', {cache:'no-cache'})
         if (!response.ok) throw Error('Données Elite Redux indisponibles pour '+name)
         return [name,await response.json()]
       })))

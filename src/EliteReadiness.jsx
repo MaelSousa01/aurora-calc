@@ -13,8 +13,12 @@ export const moveName=name=>calculatorLabel('moves',name)||name
 export function MoveHint({name,children}){
  return name?<CalculatorHint kind="moves" value={name}>{children??moveName(name)}</CalculatorHint>:null
 }
-const range=({menu,hitCount,minHp,maxDamageHp,powerBoostChance,previewDiffers})=>{
+const range=({menu,result,minHits,hp,hitCount,minHp,maxDamageHp,powerBoostChance,previewDiffers})=>{
  const first=menu.min+'–'+menu.max+' PV · '+menu.minPct+'–'+menu.maxPct+' %'
+ if(minHits){
+  const total=min=>min+'-'+maxDamageHp+' PV ('+Math.floor(min*100/hp)+'-'+Math.floor(maxDamageHp*100/hp)+' %)'
+  return first+' par coup \u00b7 '+(minHits===10?'':'1 \u00e0 10 coups : '+total(minHp)+' \u00b7 ')+'10 coups : '+total(result.fullSeriesMin)
+ }
  if(previewDiffers)return 'Menu '+first+' / Combat estim\u00e9 '+minHp+'-'+maxDamageHp+' PV'
  if(powerBoostChance)return first+' · 30 % de chances de doubler la puissance'
  return hitCount>1?'1er coup : '+first+' · Total estimé : '+minHp+'–'+maxDamageHp+' PV':first
@@ -33,8 +37,8 @@ export function Results({title,lines=[]}){
  return <section className="compat-damage"><h2>{title}</h2>
  {[...lines].sort((a,b)=>(b.max??-1)-(a.max??-1)).map((l,i)=><div className="compat-damage-row" key={i}>
  <span className="calculator-setup-move"><strong><MoveHint name={l.name}/></strong></span>
- <div title={valid(l)?[l.result.rolls?.join(' / ')||'Immunité',...l.applied,...l.warnings].join(' · '):info(l)}>
- {valid(l)?<><Gauge line={l}/><small>{range(l)}{l.sash?' · Survie à 1 PV':l.ko?' · K.O. '+Number((100*l.ko).toFixed(2))+' %':''}</small></>:<small>{info(l)}</small>}</div></div>)}
+ <div title={valid(l)?[l.result.weights?l.minHp+'-'+l.maxDamageHp+' PV':l.result.rolls?.join(' / ')||'Immunité',...l.applied,...l.warnings].join(' · '):info(l)}>
+ {valid(l)?<><Gauge line={l}/><small>{range(l)}{l.sash?' · Survie à 1 PV':l.ko?' · K.O. '+(l.minHits?'si le premier touche ':'')+(l.ko<.0001?'< 0,01':Number((100*l.ko).toFixed(2)))+' %':''}</small></>:<small>{info(l)}</small>}</div></div>)}
  {!lines.length&&<div className="compat-damage-row placeholder">Sélectionnez les Pokémon et leurs attaques.</div>}</section>
 }
 export function ReadinessAbilities({mon,primary,innates,levels}){

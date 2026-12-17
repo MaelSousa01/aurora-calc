@@ -138,8 +138,10 @@ export function matchup(engine,a,d,field){
         line.previewDiffers=preview.firstHitMax!==hit.firstHitMax
         line.menu={min:firstMin,max:firstMax,minPct:Math.floor(firstMin*100/hp),maxPct:Math.floor(firstMax*100/hp)}
         const sash=(q.sash||q.item==='Focus Sash')&&hp===maxHp
-        const ko=sash&&hit.hitCount===1?0:rolls.filter(r=>r>=hp).length/rolls.length
-        attacks.push({...hit,name:m.name,ko,sash:sash&&hit.hitCount===1&&rolls.at(-1)>=hp,minHp:rolls[0],maxDamageHp:rolls.at(-1),min:rolls[0]*100/maxHp,max:rolls.at(-1)*100/maxHp,avg:rolls.reduce((x,y)=>x+y,0)/rolls.length})
+        const weights=hit.result.weights
+        const ko=weights?Math.min(1,rolls.reduce((sum,r,i)=>sum+(r>=hp?weights[i]:0),0)):
+          sash&&hit.hitCount===1?0:rolls.filter(r=>r>=hp).length/rolls.length
+        attacks.push({...hit,name:m.name,ko,sash:sash&&hit.hitCount===1&&rolls.at(-1)>=hp,minHp:rolls[0],maxDamageHp:rolls.at(-1),min:rolls[0]*100/maxHp,max:rolls.at(-1)*100/maxHp,avg:weights?rolls.reduce((sum,r,i)=>sum+r*weights[i],0):rolls.reduce((x,y)=>x+y,0)/rolls.length})
         Object.assign(line,attacks.at(-1))
       }catch(e){line.error=e.message;warnings.add(e.message)}
     }

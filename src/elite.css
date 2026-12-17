@@ -113,3 +113,23 @@
 #root .shell .er-readiness-abilities strong {font-weight:650}
 #root .shell .er-readiness-abilities .er-locked {opacity:.78}
 #root .shell .er-readiness-abilities small {white-space:nowrap;font-size:11px}
+
+#root .shell .elite-held-item {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  max-width:100%;
+  min-width:0;
+  vertical-align:middle;
+}
+#root .shell .elite-held-item .item-sprite,
+#root .shell .elite-held-item .item-sprite img {
+  width:26px;
+  height:26px;
+  margin:0;
+  flex:none;
+  object-fit:contain;
+  image-rendering:pixelated;
+}
+#root .shell .elite-held-item:has(select) {display:flex;width:100%}
+#root .shell .elite-held-item select {flex:1;min-width:0;width:0}

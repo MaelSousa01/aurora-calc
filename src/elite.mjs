@@ -35,6 +35,23 @@ export function trainerLevel(party,difficulty,badges) {
 
 const steelBreakers=new Set(['Acid','Sonic Boom','Magnet Bomb','Gigaton Hammer','Hacksaw','Crackle Slam'])
 export const variablePower=new Set(['Low Kick','Heat Crash','Electro Ball','Gyro Ball'])
+// Conditional on landing hit one. Merge equal damage totals instead of enumerating 16^10 rolls.
+function populationDamage(max,forceMinimum,continuation){
+  const perHit=new Map(), totals=new Map()
+  const add=(map,n,p)=>map.set(n,(map.get(n)??0)+p)
+  for(let i=0;i<16;i++)add(perHit,Math.max(1,Math.floor(max*(forceMinimum?85:85+i)/100)),1/16)
+  let current=new Map([[0,1]])
+  for(let count=1;count<=10;count++){
+    const next=new Map()
+    for(const [sum,p] of current)for(const [damage,q] of perHit)add(next,sum+damage,p*q)
+    const stop=continuation**(count-1)*(count===10?1:1-continuation)
+    if(stop)for(const [sum,p] of next)add(totals,sum,p*stop)
+    current=next
+  }
+  const rolls=[...totals.keys()].sort((a,b)=>a-b)
+  return {rolls,weights:rolls.map(n=>totals.get(n)),fullSeriesMin:10*Math.min(...perHit.keys())}
+}
+
 export function createEngine(data) {
   const items=new Map((data.items??[]).map(x=>[x.name,x]))
   const chart=data['type-chart'], unlock=data['game-rules'].playerInnateUnlockLevels
@@ -512,6 +529,26 @@ export function createEngine(data) {
       const max=Math.max(1,mul(mod,base))
       if(!Number.isFinite(max)) throw Error('Calcul incomplet pour '+name)
       const heads=any(A,headNames)
+      // Ten Hits has its own hit counter, separate from extra-hit abilities.
+      const forceMinimum=has(D,'Bad Luck')||has(D,'Bad Omen')
+      if(m.effect==='Ten Hits'){
+        const link=A.active.find(a=>a.flags?.includes('skillLink'))
+        const guard=has(A,'No Guard')||has(D,'No Guard')
+        const item=A.consumed?null:items.get(A.item)
+        let accuracy=m.accuracy
+        if(has(A,'Compound Eyes')){accuracy=Math.floor(accuracy*1.3);applied.add('Compound Eyes')}
+        if(item?.holdEffect==='HOLD_EFFECT_WIDE_LENS')accuracy=Math.floor(accuracy*(100+item.strength)/100)
+        if(has(A,'Parental Bond'))warnings.add('Parental Bond : aucun coup en plus sur Population Bomb')
+        if(link)mark(link)
+        if(guard)applied.add('No Guard')
+        const continuation=link||guard||item?.holdEffect==='HOLD_EFFECT_LOADED_DICE'?1:Math.min(1,accuracy/100)
+        const distribution=populationDamage(max,forceMinimum,continuation)
+        warnings.add('Population Bomb : estimation si le premier coup touche, sans effets entre impacts')
+        return {forceMinimum,firstHitMax:max,hitCount:10,minHits:continuation===1?10:1,continuation,
+          ...finish({moveType:type,effectiveness,attackStat,defenseStat,damageBeforeModifiers,stab,
+            abilityMultiplier:decimal(abilities),finalMultiplier:decimal(mod),abilitiesApplied:[...applied],
+            ...distribution,defenderHp:D.stats.hp})}
+      }
       let hits=[max]
       for(const {a,r} of rules(A,'extraHits')){
         if(flag(D,'fortKnox')&&!a.flags?.includes('resistsFortKnox'))continue
@@ -526,7 +563,6 @@ export function createEngine(data) {
         }else warnings.add(heads+' • préciser le nombre de têtes')
       }
       if(has(A,'Magus Blades')&&flags.has('slicing'))hits=[max,scale(max,.6)]
-      const forceMinimum=has(D,'Bad Luck')||has(D,'Bad Omen')
       let rolls=[0]
       for(const hit of hits)rolls=rolls.flatMap(sum=>Array.from({length:16},(_,i)=>sum+Math.max(1,Math.floor(hit*(forceMinimum?85:85+i)/100))))
       if(hits.length>1){rolls.sort((a,b)=>a-b);warnings.add('Coups multiples • effets entre impacts non simulés')}
