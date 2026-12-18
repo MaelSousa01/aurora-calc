@@ -196,7 +196,7 @@ it.each(['Hidden Power','Secret Power'])('shows a type badge on %s',name=>{
  expect(renderToStaticMarkup(<MoveHint name={name} hiddenType="Ice"/>)).toContain('data-type="Ice"')
 })
 
-import {pcPool,evaluateReplacement} from '../src/ElitePcRanking'
+import {ElitePcRanking,pcPool,evaluateReplacement} from '../src/ElitePcRanking'
 it('ranks available PC candidates against the selected trainer slot',async()=>{
  vi.stubGlobal('fetch',async path=>Response.json(JSON.parse(fs.readFileSync('public/'+path))))
  const engine=await profiles.eliteRedux.load().finally(()=>vi.unstubAllGlobals())
@@ -209,6 +209,7 @@ it('ranks available PC candidates against the selected trainer slot',async()=>{
  expect(first.score).toBeCloseTo(first.attack.min-first.threat.max)
  expect(evaluateReplacement(p,{...job,di:1}).attack.menu.max).not.toBe(36)
  expect(evaluateReplacement(p,{...job,party:[]}).score).toBe(first.score)
+ expect(evaluateReplacement(p,{...job,party:[],editSlot:5}).score).toBe(first.score)
  expect(party[0].uid).toBe('b')
 })
 
@@ -217,4 +218,10 @@ it('shows priority rank and its source beside enemy moves',()=>{
  expect(badge(1,['Gale Wings'])).toContain('+1 via Gale Wings')
  expect(badge(3,[])).toContain('+3')
  expect(badge(0,[])).toBe('')
+})
+
+it('renders the Radical Red PC layout for Elite Redux',()=>{
+ const mon={location:'box',box:1,uid:'b',name:'Cloyster'}
+ const html=renderToStaticMarkup(<ElitePcRanking roster={[mon]} party={[]} editSlot={0} display={p=>p.name} art={()=>null} target={{name:'Tinkatink'}}/>)
+ for(const token of ['readiness-pc-panel','readiness-pc-actions','pc-matchup-summary','readiness-pc-grid','readiness-pc-candidate','pc-candidate-header','Contre Tinkatink','Cloyster','PC uniquement','Avantages uniquement'])expect(html).toContain(token)
 })

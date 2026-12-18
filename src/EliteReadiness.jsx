@@ -65,8 +65,7 @@ export function ReadinessAbilities({mon,primary,innates,levels}){
  </div>
 }
 
-export function EliteReadiness({party,foes,update,selected,setSelected,editor,ranking,editSlot,setEditSlot,matrix,engine,art,display,ability,species,battle,trainer}){
- const [ranked,setRanked]=useState(false)
+export function EliteReadiness({party,foes,update,selected,setSelected,editor,editSlot,setEditSlot,matrix,engine,art,display,ability,species,battle,trainer}){
  const [incoming,setIncoming]=useState(false)
  const [pi,di]=selected, active=incoming?foes[di]:party[pi],targets=incoming?party:foes
  const ids=Array.from({length:6},(_,i)=>party[i]?.uid||'')
@@ -79,13 +78,12 @@ export function EliteReadiness({party,foes,update,selected,setSelected,editor,ra
  <ReadinessHeading/>
  <div className="readiness-body">
  <div className="readiness-team-tools">
- <button onClick={()=>{setRanked(false);setEditSlot(editSlot===null||ranked?(party.length<6?party.length:pi):null)}}><ArrowLeftRight size={15}/>Modifier l'équipe / PC</button>
- <button type="button" aria-expanded={ranked&&editSlot!==null} onClick={()=>{setRanked(true);setEditSlot(ranked&&editSlot!==null?null:party.length<6?party.length:pi)}}>Meilleurs du PC</button>
- <button className="readiness-clear-team" disabled={!party.length} onClick={()=>{setRanked(false);setIds([]);setEditSlot(0)}}><X size={14}/>Vider l'équipe</button></div>
+ <button onClick={()=>{setEditSlot(editSlot===null?pi:null)}}><ArrowLeftRight size={15}/>Modifier l'équipe / PC</button>
+ <button className="readiness-clear-team" disabled={!party.length} onClick={()=>{setIds([]);setEditSlot(0)}}><X size={14}/>Vider l'équipe</button></div>
  <ReadinessStrips team={party} enemies={foes} allySlot={pi} enemySlot={di} ids={ids} setIds={setIds}
  editSlot={editSlot} setEditSlot={setEditSlot} setAllySlot={i=>setSelected([i,di])} setEnemySlot={i=>setSelected([pi,i])}
  setIncoming={setIncoming} name={display} portrait={art} enabled={()=>true}/>
- {editSlot!==null&&(ranked?ranking:editor)}
+ {editSlot!==null&&editor}
  <p className="readiness-direction">{incoming?'Leurs attaques contre votre équipe':'Vos attaques contre l’équipe adverse'} · {trainer.name}</p>
  {active&&<div className="readiness-matchup"><aside className="readiness-attacker-card">{art(active)}<div>
  <h3>{display(active)}</h3><div className="readiness-types">{species.get(active.key)?.types.map(t=><span data-type={t} key={t}>{t}</span>)}</div>
