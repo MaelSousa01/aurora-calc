@@ -1,3 +1,4 @@
+import {ElitePcRanking} from './ElitePcRanking'
 import {Effect,EliteHints,Innates} from './CalculatorHint'
 import React,{useEffect,useMemo,useState} from 'react'
 import {CollectionGrid,CollectionCard} from './CollectionGrid'
@@ -197,6 +198,7 @@ function EliteDesk({engine,save,tab,onTab,refresh,busy}){
  <label><input type="checkbox" checked={opts.evs} onChange={e=>option('evs',e.target.checked)}/> Activer les EV</label>
  <Num label="Niveau adverse" min={1} value={override} placeholder={battle?.auto??'—'} onChange={setOverride}/><button onClick={()=>setOverride(null)}>Auto · {battle?.auto??'—'}</button>
  <b>Elite Redux · Plafond {save.levelCap}</b></div>
+ const ranking=<ElitePcRanking {...{engine,trainer,party,roster,opts,override,edits,di,editSlot,setEditSlot,display,art,add}} target={foes[di]}/>
  const partyEditor=<div className="elite-roster panel">
  <div className="section-heading"><h3>Emplacement {editSlot+1} · Équipe et PC</h3><button onClick={()=>setEditSlot(null)} aria-label="Fermer"><X size={16}/></button></div>
  {save&&<><Select label="Sauvegarde" empty="Équipe et PC" value={box} onChange={setBox} choices={Array.from({length:26},(_,i)=>({id:i+1,name:'Boîte '+(i+1)}))}/>
@@ -209,7 +211,7 @@ function EliteDesk({engine,save,tab,onTab,refresh,busy}){
  const left=party[pi],right=foes[di]
  const reset=()=>{setOpts({difficulty:save.difficulty,badges:save.badges,evs:!save.evsDisabled});setOverride(null);setEdits({});setSelected([0,0]);setParty(roster.filter(p=>p.location==='party'&&!p.dead&&!p.isEgg));setEditSlot(null)}
  return <>{picker}{notice}<div className="calculator calc-compat elite-calculator">
- {battle&&<EliteReadiness {...{party,foes,update,selected,setSelected,editSlot,setEditSlot,matrix,engine,art,display,ability,species,battle,trainer}} editor={partyEditor}/>}
+ {battle&&<EliteReadiness {...{party,foes,update,selected,setSelected,editSlot,setEditSlot,matrix,engine,art,display,ability,species,battle,trainer}} editor={partyEditor} ranking={ranking}/>}
  {cell&&<div className="duel-speed-line"><div className={cell.first===-1?"compat-speed opponent-first":"compat-speed"}><strong>{cell.x&&cell.y?(cell.first?(cell.first>0?party[pi].name:foes[di].name)+' agit en premier':'Égalité de vitesse'):'Ordre indéterminé'}</strong><span>Vitesse {cell.x?.speeds.join(' / ')??'—'}</span></div></div>}
  {cell?.warnings.length>0&&<p className="fineprint">{cell.warnings.join(' · ')}</p>}
  <div className="compat-damage-columns"><Results title="Vos attaques" lines={cell?.outgoing}/><Results title={right?'Attaques de '+display(right):'Attaques adverses'} lines={cell?.incoming}/></div>

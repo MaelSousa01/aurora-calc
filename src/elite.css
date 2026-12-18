@@ -135,3 +135,9 @@
 #root .shell .elite-held-item select {flex:1;min-width:0;width:0}
 
 .er-power-type{display:inline-flex;align-items:center;vertical-align:middle;margin:2px 4px;font-size:11px}
+
+.er-pc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:8px;max-height:420px;overflow:auto}
+#root .shell .er-pc-grid button{display:flex;align-items:center;text-align:left;gap:8px;white-space:normal;height:auto;padding:10px}
+.er-pc-grid small{display:block;line-height:1.55}
+.er-pc-grid .er-dealt{color:#70e1ac}
+.er-pc-grid .er-received{color:#ff9797}

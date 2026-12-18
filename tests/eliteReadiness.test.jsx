@@ -195,3 +195,19 @@ it('Calvin 1: Tandemaus uses the native ten-hit counter before Parental Bond',as
 it.each(['Hidden Power','Secret Power'])('shows a type badge on %s',name=>{
  expect(renderToStaticMarkup(<MoveHint name={name} hiddenType="Ice"/>)).toContain('data-type="Ice"')
 })
+
+import {pcPool,evaluateReplacement} from '../src/ElitePcRanking'
+it('ranks available PC candidates against the selected trainer slot',async()=>{
+ vi.stubGlobal('fetch',async path=>Response.json(JSON.parse(fs.readFileSync('public/'+path))))
+ const engine=await profiles.eliteRedux.load().finally(()=>vi.unstubAllGlobals())
+ const p={key:'SPECIES_CLOYSTER',level:16,ability:326,innates:[],nature:'Adamant',moves:[529],uid:'a',location:'box',box:1}
+ const party=[{...p,uid:'b'}]
+ expect(pcPool([p,...party,{...p,dead:true},{...p,isEgg:true},{...p,box:25},{...p,location:'party'}],party)).toEqual([p])
+ const job={engine,trainer:engine.data.trainers.find(t=>t.id===631),party,opts:{difficulty:'elite',badges:0,evs:false},edits:{},di:0,editSlot:0}
+ const first=evaluateReplacement(p,job)
+ expect(first.attack.menu.max).toBe(36)
+ expect(first.score).toBeCloseTo(first.attack.min-first.threat.max)
+ expect(evaluateReplacement(p,{...job,di:1}).attack.menu.max).not.toBe(36)
+ expect(evaluateReplacement(p,{...job,party:[]}).score).toBe(first.score)
+ expect(party[0].uid).toBe('b')
+})
