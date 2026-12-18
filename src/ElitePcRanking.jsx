@@ -13,7 +13,7 @@ export function evaluateReplacement(p,{engine,trainer,party,opts,override,edits,
   team[editSlot]=p
   const battle=prepare(trainer,team,opts,override)
   const foe=battle.foes[di]
-  const duel=matchup(engine,battle.players[editSlot],{...foe,...edits[foe.uid]},battle.field)
+  const duel=matchup(engine,battle.players[editSlot],{...foe,...edits[foe.uid]},{...battle.field,playerTeam:battle.players,enemyTeam:battle.foes.map(f=>({...f,...edits[f.uid]}))})
   if(!duel.outgoing?.length||!duel.incoming?.length||[...duel.outgoing,...duel.incoming].some(l=>l.error))return unknown
   const attack=duel.outgoing.filter(l=>Number.isFinite(l.min)).sort((a,b)=>b.min-a.min||b.max-a.max)[0]
   const threat=duel.incoming.filter(l=>Number.isFinite(l.max)).sort((a,b)=>b.max-a.max)[0]

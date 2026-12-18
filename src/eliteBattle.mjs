@@ -117,16 +117,17 @@ export function matchup(engine,a,d,field){
       lines.push(line)
       try{
         const m=engine.lookupMove(id)
-        line.name=m.name
+        line.name=m.name;line.priority=m.priority
         if(m.effect==='Hidden Power')line.hiddenType=p.hiddenType
         if(m.category==='status'){
           line.status=true
           const status=engine.damage(p,q,id,options)
+          line.priority=status.priority;line.prioritySources=status.prioritySources
           if(status.blocked||status.copy||status.last)warnings.add(m.name+' • '+status.applied.join(', '))
           continue
         }
         if((m.power<=1&&!variablePower.has(m.effect))||m.effect==='Hidden Power'&&!p.hiddenType){line.error='Puissance ou type à confirmer';warnings.add(m.name+' • puissance ou type à confirmer');continue}
-        const context={...options,spread:field.double&&field.spread&&['BOTH','FOES_AND_ALLY'].includes(m.target)}
+        const context={...options,allies:p===a?field.playerTeam:field.enemyTeam,spread:field.double&&field.spread&&['BOTH','FOES_AND_ALLY'].includes(m.target)}
         const hit=engine.damage(p,q,id,context)
         hit.warnings.forEach(w=>warnings.add(w))
         const rolls=hit.result.rolls??[0]
@@ -140,8 +141,8 @@ export function matchup(engine,a,d,field){
         line.menu={min:firstMin,max:firstMax,minPct:Math.floor(firstMin*100/hp),maxPct:Math.floor(firstMax*100/hp)}
         const sash=(q.sash||q.item==='Focus Sash')&&hp===maxHp
         const weights=hit.result.weights
-        const ko=weights?Math.min(1,rolls.reduce((sum,r,i)=>sum+(r>=hp?weights[i]:0),0)):
-          sash&&hit.hitCount===1?0:rolls.filter(r=>r>=hp).length/rolls.length
+        const ko=sash&&hit.hitCount===1?0:weights?Math.min(1,rolls.reduce((sum,r,i)=>sum+(r>=hp?weights[i]:0),0)):
+          rolls.filter(r=>r>=hp).length/rolls.length
         attacks.push({...hit,name:m.name,ko,sash:sash&&hit.hitCount===1&&rolls.at(-1)>=hp,minHp:rolls[0],maxDamageHp:rolls.at(-1),min:rolls[0]*100/maxHp,max:rolls.at(-1)*100/maxHp,avg:weights?rolls.reduce((sum,r,i)=>sum+r*weights[i],0):rolls.reduce((x,y)=>x+y,0)/rolls.length})
         Object.assign(line,attacks.at(-1))
       }catch(e){line.error=e.message;warnings.add(e.message)}

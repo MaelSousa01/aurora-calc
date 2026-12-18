@@ -20,7 +20,9 @@ const range=({menu,result,minHits,hp,hitCount,minHp,maxDamageHp,powerBoostChance
  const first=menu.min+'–'+menu.max+' PV · '+menu.minPct+'–'+menu.maxPct+' %'
  if(minHits){
   const total=min=>min+'-'+maxDamageHp+' PV ('+Math.floor(min*100/hp)+'-'+Math.floor(maxDamageHp*100/hp)+' %)'
-  return first+' par coup \u00b7 '+(minHits===10?'':'1 \u00e0 10 coups : '+total(minHp)+' \u00b7 ')+'10 coups : '+total(result.fullSeriesMin)
+  const count=minHits===hitCount?hitCount:minHits+' \u00e0 '+hitCount
+  if(hitCount===1)return first
+  return '1er coup '+first+' \u00b7 '+count+' coups : '+total(minHp)+(minHits===hitCount?'':' \u00b7 '+hitCount+' coups : '+total(result.fullSeriesMin))
  }
  if(previewDiffers)return 'Menu '+first+' / Combat estim\u00e9 '+minHp+'-'+maxDamageHp+' PV'
  if(powerBoostChance)return first+' · 30 % de chances de doubler la puissance'
@@ -36,10 +38,16 @@ function Gauge({line:l,small=false}){
   <Fill className={tone+'-fill'} style={{width:remaining+'%'}}/><i className={small?'readiness-hp-range':''} style={{left:remaining+'%',width:uncertain+'%'}}/>
  </span>
 }
-export function Results({title,lines=[]}){
+export function PriorityBadge({line}){
+ if(!(line?.priority>0))return null
+ const via=line.prioritySources?.join(', ')
+ const title='Priorit\u00e9 +'+line.priority+(via?' via '+via:' (attaque)')
+ return <span className={'er-priority'+(via?' boosted':'')} title={title} aria-label={title} role="img"><Zap size={12} fill="currentColor"/>+{line.priority}</span>
+}
+export function Results({title,lines=[],enemy=false}){
  return <section className="compat-damage"><h2>{title}</h2>
  {[...lines].sort((a,b)=>(b.max??-1)-(a.max??-1)).map((l,i)=><div className="compat-damage-row" key={i}>
- <span className="calculator-setup-move"><strong><MoveHint name={l.name} hiddenType={l.hiddenType}/></strong></span>
+ <span className="calculator-setup-move"><strong><MoveHint name={l.name} hiddenType={l.hiddenType}/>{enemy&&<PriorityBadge line={l}/>}</strong></span>
  <div title={valid(l)?[l.result.weights?l.minHp+'-'+l.maxDamageHp+' PV':l.result.rolls?.join(' / ')||'Immunité',...l.applied,...l.warnings].join(' · '):info(l)}>
  {valid(l)?<><Gauge line={l}/><small>{range(l)}{l.sash?' · Survie à 1 PV':l.ko?' · K.O. '+(l.minHits?'si le premier touche ':'')+(l.ko<.0001?'< 0,01':Number((100*l.ko).toFixed(2)))+' %':''}</small></>:<small>{info(l)}</small>}</div></div>)}
  {!lines.length&&<div className="compat-damage-row placeholder">Sélectionnez les Pokémon et leurs attaques.</div>}</section>
@@ -87,7 +95,7 @@ export function EliteReadiness({party,foes,update,selected,setSelected,editor,ra
  <div className="readiness-held-item"><Effect item value={active.item}/></div></div></aside>
  <div className="readiness-scroll" role="region" aria-label="Comparaison des six Pokémon" tabIndex={0}><div className="readiness-attack-list">
  {active.moves.filter(Boolean).map((id,k)=><div className="readiness-attack-row" key={k}>
- <div className="readiness-move-name"><strong>{title(id)}</strong></div>
+ <div className="readiness-move-name"><strong>{title(id)}{incoming&&<PriorityBadge line={matrix[pi]?.[di]?.incoming?.[k]??engine.data.moves.find(m=>m.id===id||m.name===id)}/>}</strong></div>
  <div className="readiness-move-targets">{Array.from({length:6},(_,i)=>{
  const t=targets[i]
  if(!t)return <div key={i} className="readiness-target-card readiness-empty"><span>Emplacement vide</span></div>
@@ -97,7 +105,7 @@ export function EliteReadiness({party,foes,update,selected,setSelected,editor,ra
  const speed=speeds&&speedComparison(...speeds,battle.field.trick)
  return <button key={i} className={'readiness-target-card'+(ko?' readiness-ko':'')} onClick={()=>setSelected(pair)} title={l?.error||cell?.warnings.join(' · ')}>
  {art(t)}<span className="readiness-target-info"><strong>{display(t)}{speed&&<span className={'readiness-speed '+speed.winner} title={speed.label}>{speed.winner==='tie'?<Equal size={14}/>:<Zap size={14}/>}</span>}</strong>
- {valid(l)&&<Gauge small line={l}/>}<small className={ko?(incoming?'readiness-threat':'readiness-finish'):''}>{valid(l)?(l.sash?'Survie à 1 PV · ':ko?'K.O. possible · ':'')+range(l):info(l)}</small></span></button>
+ {incoming&&l?.priority!==matrix[pi]?.[di]?.incoming?.[k]?.priority&&<PriorityBadge line={l}/>}{valid(l)&&<Gauge small line={l}/>}<small className={ko?(incoming?'readiness-threat':'readiness-finish'):''}>{valid(l)?(l.sash?'Survie à 1 PV · ':ko?'K.O. possible · ':'')+range(l):info(l)}</small></span></button>
  })}</div></div>)}
  {!active.moves.length&&<p>Aucune attaque renseignée pour ce Pokémon.</p>}
  </div></div></div>}

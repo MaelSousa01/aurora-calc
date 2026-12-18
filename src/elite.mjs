@@ -34,23 +34,27 @@ export function trainerLevel(party,difficulty,badges) {
 }
 
 const steelBreakers=new Set(['Acid','Sonic Boom','Magnet Bomb','Gigaton Hammer','Hacksaw','Crackle Slam'])
-export const variablePower=new Set(['Low Kick','Heat Crash','Electro Ball','Gyro Ball'])
+export const variablePower=new Set(['Low Kick','Heat Crash','Electro Ball','Gyro Ball','Beat Up'])
 // Conditional on landing hit one. Merge equal damage totals instead of enumerating 16^10 rolls.
-function populationDamage(max,forceMinimum,continuation){
-  const perHit=new Map(), totals=new Map()
+function seriesDamage(maxima,forceMinimum,chances){
+  const totals=new Map()
   const add=(map,n,p)=>map.set(n,(map.get(n)??0)+p)
-  for(let i=0;i<16;i++)add(perHit,Math.max(1,Math.floor(max*(forceMinimum?85:85+i)/100)),1/16)
-  let current=new Map([[0,1]])
-  for(let count=1;count<=10;count++){
-    const next=new Map()
+  let current=new Map([[0,1]]),fullSeriesMin=0
+  for(const [index,max] of maxima.entries()){
+    const perHit=new Map(),next=new Map()
+    for(let i=0;i<16;i++)add(perHit,Math.max(1,Math.floor(max*(forceMinimum?85:85+i)/100)),1/16)
+    fullSeriesMin+=Math.min(...perHit.keys())
     for(const [sum,p] of current)for(const [damage,q] of perHit)add(next,sum+damage,p*q)
-    const stop=continuation**(count-1)*(count===10?1:1-continuation)
-    if(stop)for(const [sum,p] of next)add(totals,sum,p*stop)
+    if(chances[index])for(const [sum,p] of next)add(totals,sum,p*chances[index])
     current=next
   }
   const rolls=[...totals.keys()].sort((a,b)=>a-b)
-  return {rolls,weights:rolls.map(n=>totals.get(n)),fullSeriesMin:10*Math.min(...perHit.keys())}
+  return {rolls,weights:rolls.map(n=>totals.get(n)),fullSeriesMin}
 }
+// Fixed hit overrides in the 2.65.5.2b move table.
+const fixedHits={'Twineedle':2,'Cross Poison':2,'Double Iron Bash':2,'Double Shock':2,'Rapid River':2,
+  'Chiller':3,'Surging Strikes':3,'Sparkling Barrage':3}
+
 
 export function createEngine(data) {
   const items=new Map((data.items??[]).map(x=>[x.name,x]))
@@ -122,6 +126,14 @@ export function createEngine(data) {
     if((ignored||m.flags?.includes('ignoresAbility')) && !D.shield && D.item!=='Ability Shield')
       D.active=D.active.filter(a=>!a.flags?.includes('breakable'))
     for(const p of [A,D]) p.types=[...new Set([...p.types,...p.active.map(a=>a.addsType).filter(Boolean)])]
+    const prioritySources=[]
+    function entryPriority(priority,flags){
+      const onEntry=any(A,['On the Prowl','Overwatch'])&&(A.turn??1)===1
+      if(onEntry){prioritySources.push(any(A,['On the Prowl','Overwatch']));priority=priority<0?0:priority+1}
+      const first=flags.has('bite')?any(A,['Coil Up','Sidewinder']):flags.has('slicing')?any(A,['Cutthroat','Edgelord']):null
+      if(first&&!A.priorityUsed){priority++;prioritySources.push(first)}
+      return priority
+    }
     if(m.category==='status'){
       const tags=new Set(m.flags), applied=[], warnings=[]
       const direct=['BOTH','SELECTED','RANDOM','FOES_AND_ALLY'].includes(m.target)
@@ -133,8 +145,24 @@ export function createEngine(data) {
       if(blocked)applied.push('Good As Gold')
       const copy=tags.has('sound')&&has(D,'Parroting')
       if(copy)applied.push('Parroting')
-      return {status:true,blocked,last,copy,flags:[...tags],applied,warnings,priority:m.priority}
+      let priority=m.priority
+      for(const a of A.active)for(const r of a.calc?.priority??[]){
+        const c=r.if??{}
+        if(c.category&&c.category!=='status'||c.ownerFullHp&&A.hp!==A.stats.hp||c.moveType&&!c.moveType.includes(m.type)||c.moveFlag&&!c.moveFlag.some(f=>tags.has(f)))continue
+        priority+=r.priority;prioritySources.push(a.name)
+      }
+      if(has(A,'Triage')&&/^(Restore Hp|Rest|Roost|Synthesis|Moonlight|Morning Sun|Heal Pulse|Shore Up|Strength Sap|Life Dew|Milk Drink|Soft Boiled|Slack Off|Heal Order|Floral Healing|Jungle Healing|Lunar Blessing)$/.test(m.effect)){priority+=3;prioritySources.push('Triage')}
+      if(has(A,'Galeforce Wings')&&m.type==='Flying'){priority++;prioritySources.push('Galeforce Wings')}
+      if(direct&&has(A,'Opportunist')&&D.hp*2<=D.stats.hp){priority++;prioritySources.push('Opportunist')}
+      priority=entryPriority(priority,tags)
+      return {status:true,blocked,last,copy,flags:[...tags],applied,warnings,priority,prioritySources}
     }
+    const giant=m.name==='Water Shuriken'&&has(A,'Giant Shuriken')
+    if(m.name==='Water Shuriken'&&A.key==='SPECIES_GRENINJA_ASH')m.power=20
+    else if(giant)m.power=100
+    const partyPowers=m.effect==='Beat Up'?(o.allies??[]).filter(p=>!p.dead&&!p.isEgg&&p.hp!==0&&!p.status).map(p=>5+Math.floor(species(p.key).baseStats.atk/10)):null
+    if(partyPowers&&!partyPowers.length)throw Error('Beat Up : equipe disponible inconnue')
+    if(partyPowers)m.power=partyPowers[0]
     if(m.effect==='Hidden Power'){
       if(!A.hiddenType)throw Error('Type de '+m.name+' inconnu')
       m.type=A.hiddenType
@@ -175,7 +203,7 @@ export function createEngine(data) {
       if(ignored)applied.add(ignored)
       if(has(D,'Parroting')&&flags.has('sound')){applied.add('Parroting');warnings.add('Parroting • attaque copiée hors calcul')}
       if(has(A,"Angel's Wrath")&&['Poison Sting','Tackle','String Shot','Harden','Iron Defense','Electroweb','Bug Bite'].includes(m.name))warnings.add('Angel’s Wrath • bonus de puissance inconnu')
-      if(/multi hit|multi-hit|hit 2|double hit|triple kick|hit two/i.test(m.effect))warnings.add(m.name+' • dégâts par impact')
+
       if(has(A,'Victory Bomb')&&A.fainting&&m.name==='Explosion')applied.add('Victory Bomb')
       if(has(A,'Ape Shift')&&A.hp<=A.stats.hp/2){crit=true;applied.add('Ape Shift')}
       if(has(A,'Teraform Zero')&&o.entry)applied.add('Teraform Zero')
@@ -247,7 +275,7 @@ export function createEngine(data) {
       if(has(A,'Strategic Pause')&&o.attackerFirst===false){critStage+=2;applied.add('Strategic Pause')}
       const mercy=any(A,['Merciless','Depravity','Relentless'])
       if(mercy&&(['poison','bleed','paralysis'].includes(D.status)||D.stages?.spe<0)){crit=true;applied.add(mercy)}
-      if(has(A,'Perfectionist')&&m.power<51){critStage++;if(m.power<26)priority++;applied.add('Perfectionist')}
+      if(has(A,'Perfectionist')&&m.power<51){critStage++;if(m.power<26){priority++;prioritySources.push('Perfectionist')}applied.add('Perfectionist')}
       const ballType=m.effect==='Weather Ball'&&({sun:'Fire',rain:'Water',hail:'Ice',sand:'Rock'}[o.weather]||(any(A,['Solar Flare','Chloroplast'])?'Fire':null))
       if(ballType)type=ballType
       for(const {a,r} of rules(A,'moveType')) {type=r.becomes;mark(a);break}
@@ -273,11 +301,12 @@ export function createEngine(data) {
       if(crit&&has(A,'Overrule')&&!D.shield&&D.item!=='Ability Shield'){D.active=D.active.filter(a=>!a.flags?.includes('breakable'));applied.add('Overrule')}
       const sight=any(A,['Sighting System','Iron Barrage'])
       if(sight&&m.accuracy>0&&m.accuracy<80){priority-=3;applied.add(sight)}
-      if(has(A,'Triage')&&(/absorb|drain/i.test(m.effect)||['Leech Life','Dream Eater','Bitter Blade'].includes(m.name))){priority+=3;applied.add('Triage')}
+      if(has(A,'Triage')&&(/absorb|drain/i.test(m.effect)||['Leech Life','Dream Eater','Bitter Blade'].includes(m.name))){priority+=3;prioritySources.push('Triage');applied.add('Triage')}
       const critChance=blocked?0:[1/24,1/8,1/2,1][Math.min(3,critStage)]
-      if(has(A,'Galeforce Wings')&&type==='Flying'){priority++;applied.add('Galeforce Wings')}
-      for(const {a,r} of rules(A,'priority')) {priority+=r.priority;mark(a)}
-      if(has(A,'Opportunist') && D.hp*2<=D.stats.hp) {priority++;applied.add('Opportunist')}
+      if(has(A,'Galeforce Wings')&&type==='Flying'){priority++;prioritySources.push('Galeforce Wings');applied.add('Galeforce Wings')}
+      for(const {a,r} of rules(A,'priority')) {priority+=r.priority;prioritySources.push(a.name);mark(a)}
+      if(has(A,'Opportunist') && D.hp*2<=D.stats.hp) {priority++;prioritySources.push('Opportunist');applied.add('Opportunist')}
+      priority=entryPriority(priority,flags)
       for(const targetType of D.types) {
         let factor=moveFactor(targetType)
         for(const {a,r} of rules(A,'typeMatchup',{targetType,factor})) {factor=r.setMatchup==='super'?2:r.setMatchup;mark(a)}
@@ -324,7 +353,7 @@ export function createEngine(data) {
       if(A.noPriority&&priority>0)effectiveness=0
       const speeds=[stat(A,'spe','speed'),stat(D,'spe','speed')]
       if(has(A,'Aerilate')&&type==='Flying'&&A.types.includes('Flying')){speeds[0]=scale(speeds[0],1.1);applied.add('Aerilate')}
-      const finish=result=>({result,speeds,flags:m.flags,priority,critChance,warnings:[...warnings],applied:[...applied]})
+      const finish=result=>({result,speeds,flags:m.flags,priority,prioritySources:[...new Set(prioritySources)],critChance,warnings:[...warnings],applied:[...applied]})
       if(!effectiveness) return finish({type,effectiveness,min:0,max:0})
       if(o.hell) effectiveness=effectiveness===4?2.5:effectiveness===2?1.5:effectiveness
       if(m.splitRule==='USE_HIGHEST_OFFENSE'||m.splitRule==='USE_HIGHEST_DAMAGE') {
@@ -415,7 +444,8 @@ export function createEngine(data) {
           p===D&&(p.eviolite||p.item==='Eviolite')&&p.canEvolve) value=scale(value,1.5)
         return value
       }
-      let power=ballType?2*m.power:m.power
+      let power=o.impactPower??(ballType?2*m.power:m.power)
+      if(m.name==='Dragon Darts'&&has(A,'Parental Bond')){power=Math.floor(power*5/4);applied.add('Parental Bond')}
       const weight=p=>{
         const kg=species(p.key).weightKg
         if(!(kg>0))throw Error('Poids inconnu')
@@ -533,21 +563,33 @@ export function createEngine(data) {
       if(!Number.isFinite(max)) throw Error('Calcul incomplet pour '+name)
       const heads=any(A,headNames)
       // Ten Hits has its own hit counter, separate from extra-hit abilities.
+      const needsPreview=any(A,['Protean','Libero','RKS System','Dreamscape','Illusion'])||A.item==='Booster Energy'||D.item==='Booster Energy'
       const forceMinimum=has(D,'Bad Luck')||has(D,'Bad Omen')
-      if(m.effect==='Ten Hits'){
+      const fixed=fixedHits[m.name]??(m.effect==='Double Hit'?2:0)
+      const triple=m.effect==='Triple Kick',ten=m.effect==='Ten Hits'
+      const variable=m.effect==='Multi Hit'&&!giant
+      if(!o.impactPower&&(fixed||triple||ten||variable||partyPowers)){
         const link=A.active.find(a=>a.flags?.includes('skillLink'))
         const guard=has(A,'No Guard')||has(D,'No Guard')
         const item=A.consumed?null:items.get(A.item)
         let accuracy=m.accuracy
         if(has(A,'Compound Eyes')){accuracy=Math.floor(accuracy*1.3);applied.add('Compound Eyes')}
         if(item?.holdEffect==='HOLD_EFFECT_WIDE_LENS')accuracy=Math.floor(accuracy*(100+item.strength)/100)
-        if(has(A,'Parental Bond'))warnings.add('Parental Bond : aucun coup en plus sur Population Bomb')
+        if(has(A,'Parental Bond'))warnings.add('Parental Bond : aucun coup en plus sur '+m.name)
         if(link)mark(link)
         if(guard)applied.add('No Guard')
-        const continuation=link||guard||item?.holdEffect==='HOLD_EFFECT_LOADED_DICE'?1:Math.min(1,accuracy/100)
-        const distribution=populationDamage(max,forceMinimum,continuation)
-        warnings.add('Population Bomb : estimation si le premier coup touche, sans effets entre impacts')
-        return {forceMinimum,firstHitMax:max,hitCount:10,minHits:continuation===1?10:1,continuation,
+        const continuation=link||guard||any(A,['Sighting System','Iron Barrage'])||item?.holdEffect==='HOLD_EFFECT_LOADED_DICE'?1:Math.min(1,accuracy/100)
+        const ash=m.name==='Water Shuriken'&&has(A,'Battle Bond')&&A.key==='SPECIES_GRENINJA_ASH'
+        const hitCount=partyPowers?.length??(fixed||(ten?10:triple||ash?3:5))
+        let chances=Array(hitCount).fill(0)
+        chances[hitCount-1]=1
+        if(variable&&!ash&&!link)chances=item?.holdEffect==='HOLD_EFFECT_LOADED_DICE'?[0,0,0,.5,.5]:[0,1/3,1/3,1/6,1/6]
+        if(ten||triple)chances=chances.map((_,i)=>continuation**i*(i===hitCount-1?1:1-continuation))
+        const maxima=chances.map((_,i)=>i&&(triple||partyPowers)?
+          damage(attacker,defender,name,{...o,impactPower:partyPowers?.[i]??m.power*(i+1)}).firstHitMax:max)
+        const distribution=seriesDamage(maxima,forceMinimum,chances)
+        warnings.add(m.name+' : estimation si le premier coup touche, sans effets entre impacts')
+        return {needsPreview,forceMinimum,firstHitMax:max,hitCount,minHits:chances.findIndex(p=>p>0)+1,continuation,
           ...finish({moveType:type,effectiveness,attackStat,defenseStat,damageBeforeModifiers,stab,
             abilityMultiplier:decimal(abilities),finalMultiplier:decimal(mod),abilitiesApplied:[...applied],
             ...distribution,defenderHp:D.stats.hp})}
@@ -570,7 +612,6 @@ export function createEngine(data) {
       for(const hit of hits)rolls=rolls.flatMap(sum=>Array.from({length:16},(_,i)=>sum+Math.max(1,Math.floor(hit*(forceMinimum?85:85+i)/100))))
       if(hits.length>1){rolls.sort((a,b)=>a-b);warnings.add('Coups multiples • effets entre impacts non simulés')}
       // The menu runs before type changes and activation of held Booster Energy.
-      const needsPreview=any(A,['Protean','Libero','RKS System','Dreamscape','Illusion'])||A.item==='Booster Energy'||D.item==='Booster Energy'
       return {needsPreview,forceMinimum,firstHitMax:max,hitCount:hits.length,...finish({moveType:type,effectiveness,attackStat,defenseStat,damageBeforeModifiers,stab,
         abilityMultiplier:decimal(abilities),finalMultiplier:decimal(mod),abilitiesApplied:[...applied],rolls,defenderHp:D.stats.hp})}
     }

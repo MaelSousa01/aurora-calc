@@ -1,7 +1,7 @@
 import {it,expect,vi} from 'vitest'
 import React from 'react'
 import {renderToStaticMarkup} from 'react-dom/server'
-import {ReadinessAbilities,MoveHint} from '../src/EliteReadiness.jsx'
+import {ReadinessAbilities,MoveHint,PriorityBadge} from '../src/EliteReadiness.jsx'
 import {Desk} from '../src/Elite.jsx'
 import {profiles} from '../src/gameProfiles'
 import {matchup,prepare,fromSave} from '../src/eliteBattle.mjs'
@@ -210,4 +210,11 @@ it('ranks available PC candidates against the selected trainer slot',async()=>{
  expect(evaluateReplacement(p,{...job,di:1}).attack.menu.max).not.toBe(36)
  expect(evaluateReplacement(p,{...job,party:[]}).score).toBe(first.score)
  expect(party[0].uid).toBe('b')
+})
+
+it('shows priority rank and its source beside enemy moves',()=>{
+ const badge=(priority,prioritySources)=>renderToStaticMarkup(<PriorityBadge line={{priority,prioritySources}}/>)
+ expect(badge(1,['Gale Wings'])).toContain('+1 via Gale Wings')
+ expect(badge(3,[])).toContain('+3')
+ expect(badge(0,[])).toBe('')
 })

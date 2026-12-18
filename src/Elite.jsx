@@ -12,7 +12,7 @@ import {fromSave,prepare,matchup} from './eliteBattle.mjs'
 import './pokemon-detail.css'
 import './collection-build.css'
 import './elite.css'
-import {EliteReadiness,Results,MoveHint} from './EliteReadiness'
+import {EliteReadiness,Results,MoveHint,PriorityBadge} from './EliteReadiness'
 import {EliteBossHub} from './EliteBossHub'
 import {TypePill} from './BossHub'
 const profile=profiles.eliteRedux
@@ -78,7 +78,7 @@ function EliteDesk({engine,save,tab,onTab,refresh,busy}){
  const trainer=trainers.find(t=>t.id===tid)??trainers[0]
  const battle=useMemo(()=>trainer?prepare(trainer,party,opts,override):null,[trainer,party,opts,override])
  const foes=useMemo(()=>battle?.foes.map(p=>({...p,...edits[p.uid]}))??[],[battle,edits])
- const matrix=useMemo(()=>tab==='calc'&&battle?.level?battle.players.map(p=>foes.map(d=>matchup(engine,p,d,battle.field))):[],[battle,foes,engine,tab])
+ const matrix=useMemo(()=>tab==='calc'&&battle?.level?battle.players.map(p=>foes.map(d=>matchup(engine,p,d,{...battle.field,playerTeam:battle.players,enemyTeam:foes}))):[],[battle,foes,engine,tab])
  const cell=matrix[pi]?.[di]
  function selectFight(id,index=0){setTid(id);setSelected([0,index]);setEdits({});setEditSlot(null)}
  const results=data.species.filter(s=>(!tag||s.tags?.includes(tag))&&norm(s.name).includes(norm(query)))
@@ -135,9 +135,9 @@ function EliteDesk({engine,save,tab,onTab,refresh,busy}){
  <Num label="Répétitions" value={p.repeats??0} onChange={repeats=>change({repeats})}/>
  <Select label="Sexe" empty="Inconnu" choices={['♂','♀']} value={p.gender} onChange={gender=>change({gender})}/>
  {mon.active.some(x=>x.name==='Color Spectrum')&&<Select label="Type actuel" empty="Inconnu" value={p.currentType} choices={Object.keys(data['type-chart'])} onChange={currentType=>change({currentType})}/>}
- {Object.entries({confused:'Confus',enraged:'Enragé',consumed:'Objet consommé',flashFire:'Flash Fire actif',allyLost:'Allié KO au tour précédent',allyPlusMinus:'Allié Plus ou Minus',allyRatKing:'Allié Rat King',hit:'Déjà touché',switching:'En retrait',electricUsed:'Attaque Électrik déjà utilisée'}).map(([k,label])=><label key={k}><input type="checkbox" checked={!!p[k]} onChange={e=>change({[k]:e.target.checked})}/>{label}</label>)}
+ {Object.entries({priorityUsed:'Priorit\u00e9 morsure / tranche consomm\u00e9e',confused:'Confus',enraged:'Enragé',consumed:'Objet consommé',flashFire:'Flash Fire actif',allyLost:'Allié KO au tour précédent',allyPlusMinus:'Allié Plus ou Minus',allyRatKing:'Allié Rat King',hit:'Déjà touché',switching:'En retrait',electricUsed:'Attaque Électrik déjà utilisée'}).map(([k,label])=><label key={k}><input type="checkbox" checked={!!p[k]} onChange={e=>change({[k]:e.target.checked})}/>{label}</label>)}
  </div></details>
- {enemy?<p>{p.moves.map((name,i)=><React.Fragment key={i}>{i>0?' · ':''}<MoveHint name={name} hiddenType={p.hiddenType}/></React.Fragment>)}</p>:<><div className="row">{[0,1,2,3].map(i=>{
+ {enemy?<p>{p.moves.map((name,i)=><React.Fragment key={i}>{i>0?' · ':''}<MoveHint name={name} hiddenType={p.hiddenType}/><PriorityBadge line={cell?.incoming?.[i]??data.moves.find(m=>m.name===name)}/></React.Fragment>)}</p>:<><div className="row">{[0,1,2,3].map(i=>{
     const cur=moves.get(p.moves[i])
     return <Select key={i} hiddenType={p.hiddenType} label={'Attaque '+(i+1)} empty={p.moves[i]&&!cur?'Inconnue '+p.moves[i]:'Choisir'} choices={cur&&!available.includes(cur)?[cur,...available]:available} value={p.moves[i]||''} onChange={v=>{const list=p.moves.slice();list[i]=+v;change({moves:list})}}/>
    })}</div>{!learn&&<p>Capacités inconnues</p>}
@@ -206,7 +206,7 @@ function EliteDesk({engine,save,tab,onTab,refresh,busy}){
  <div className="row"><label>Pokémon<input placeholder="Nom ou forme" value={query} onChange={e=>setQuery(e.target.value)}/></label><Select label="Forme" empty="Toutes" choices={['redux','regional','mega','primal']} value={tag} onChange={setTag}/>
  <Select label={results.length+' résultats'} empty="Ajouter à l’équipe" choices={results} value="" onChange={id=>{const s=results.find(x=>x.id===+id);if(s)add({uid:crypto.randomUUID(),key:s.key,name:s.name,ability:s.abilityIds[0],moves:[],level:battle?.auto??save?.levelCap??1,nature:'Hardy',evs:{}})}}/></div>
  </div>
- if(tab==='bosses')return <>{picker}<EliteBossHub key={trainer.id} {...{trainers,opts,art,species,display,trainer,routes}} choose={selectFight} level={battle?.level} storageKey={deathKey+'-wins'}
+ if(tab==='bosses')return <>{picker}<EliteBossHub engine={engine} key={trainer.id} {...{trainers,opts,art,species,display,trainer,routes}} choose={selectFight} level={battle?.level} storageKey={deathKey+'-wins'}
  settings={<div className="elite-settings panel">{filters}</div>} openCalc={(t,i)=>{selectFight(t.id,i);onTab('calc')}}/></>
  const left=party[pi],right=foes[di]
  const reset=()=>{setOpts({difficulty:save.difficulty,badges:save.badges,evs:!save.evsDisabled});setOverride(null);setEdits({});setSelected([0,0]);setParty(roster.filter(p=>p.location==='party'&&!p.dead&&!p.isEgg));setEditSlot(null)}
@@ -214,7 +214,7 @@ function EliteDesk({engine,save,tab,onTab,refresh,busy}){
  {battle&&<EliteReadiness {...{party,foes,update,selected,setSelected,editSlot,setEditSlot,matrix,engine,art,display,ability,species,battle,trainer}} editor={partyEditor} ranking={ranking}/>}
  {cell&&<div className="duel-speed-line"><div className={cell.first===-1?"compat-speed opponent-first":"compat-speed"}><strong>{cell.x&&cell.y?(cell.first?(cell.first>0?party[pi].name:foes[di].name)+' agit en premier':'Égalité de vitesse'):'Ordre indéterminé'}</strong><span>Vitesse {cell.x?.speeds.join(' / ')??'—'}</span></div></div>}
  {cell?.warnings.length>0&&<p className="fineprint">{cell.warnings.join(' · ')}</p>}
- <div className="compat-damage-columns"><Results title="Vos attaques" lines={cell?.outgoing}/><Results title={right?'Attaques de '+display(right):'Attaques adverses'} lines={cell?.incoming}/></div>
+ <div className="compat-damage-columns"><Results title="Vos attaques" lines={cell?.outgoing}/><Results title={right?'Attaques de '+display(right):'Attaques adverses'} enemy lines={cell?.incoming}/></div>
  <div className="compat-panels">
  <section className="compat-panel"><div className="compat-panel-title"><h2>Votre Pokémon</h2></div>
  <select aria-label="Votre Pokémon" value={pi} onChange={e=>setSelected([+e.target.value,di])}>{party.map((p,i)=><option key={p.uid} value={i}>{display(p)} · Niv. {p.level}</option>)}</select>

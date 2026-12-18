@@ -2,10 +2,10 @@ import {resolveTeam} from './eliteBattle.mjs'
 import {Effect,Innates} from './CalculatorHint'
 import React,{useState} from 'react'
 import {ArrowRight,ChevronDown,Check,Search} from 'lucide-react'
-import {MoveHint} from './EliteReadiness'
+import {MoveHint,PriorityBadge} from './EliteReadiness'
 import {TypePill} from './BossHub'
 
-export function EliteBossHub({trainer,routes,choose,trainers,opts,art,species,display,openCalc,level,settings,storageKey}){
+export function EliteBossHub({engine,trainer,routes,choose,trainers,opts,art,species,display,openCalc,level,settings,storageKey}){
  const [query,setQuery]=useState(''),[expanded,setExpanded]=useState(trainer.id)
  const [completed,setCompleted]=useState(()=>{try{return JSON.parse(localStorage.getItem(storageKey))||[]}catch{return []}})
  const [showDone,setShowDone]=useState(true)
@@ -43,11 +43,16 @@ export function EliteBossHub({trainer,routes,choose,trainers,opts,art,species,di
  {chosen==='hell'&&t.hellSkills?.length>0&&<p className="battle-effect">{t.hellSkills.map(x=>x.skill).join(' · ')}</p>}
  <div className="boss-detail-grid er-team-grid">{members(t).map((m,i)=>{
  const sp=species.get(m.species)
+ const priority=mv=>{
+  const user={...m,key:m.species,ability:m.abilityId,trainer:true,hiddenType:m.hiddenPowerType,level:level||16}
+  try{return engine.damage(user,{key:'SPECIES_MEW',level:user.level,nature:'Hardy',ability:0,innates:[]},mv,opts)}
+  catch{return engine?.data.moves.find(x=>x.name===mv)}
+ }
  return <article className="boss-detail-card" key={i}><div className="boss-card-heading">{art({...m,key:m.species})}<div>
  <h3>{display(m)}</h3><small>Niveau {level??'—'}</small><div className="types">{sp?.types.map(type=><TypePill key={type} type={type}/>)}</div></div>
  <button className="calc-shortcut" onClick={()=>openCalc(t,i)}>Calc <ArrowRight size={12}/></button></div>
  <dl>{[['Talent',<Effect value={m.ability}/>],['Objet',<Effect item value={m.item||'Aucun'}/>],['Nature',m.nature],['Innés',<Innates names={m.innates}/>]].map(([label,v])=><div key={label}><dt>{label}</dt><dd>{v}</dd></div>)}</dl>
- <ul className="boss-moves">{m.moves.map((mv,j)=><li key={j}><MoveHint name={mv} hiddenType={m.hiddenPowerType}/></li>)}</ul></article>
+ <ul className="boss-moves">{m.moves.map((mv,j)=><li key={j}><MoveHint name={mv} hiddenType={m.hiddenPowerType}/><PriorityBadge line={priority(mv)}/></li>)}</ul></article>
  })}</div></div>}</section>
  })}</div></section></div>
 

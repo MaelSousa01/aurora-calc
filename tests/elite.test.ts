@@ -243,3 +243,45 @@ it.each(['Hidden Power','Secret Power'])('uses the saved type for %s',move=>{
  expect(line.result.effectiveness).toBe(2)
  expect(matchup(engine,{...p,hiddenType:undefined},q,{}).outgoing[0].error).toBeTruthy()
 })
+
+const auditMon={key:'SPECIES_MEW',level:50,nature:'Hardy',ability:0,innates:[],moves:[33]}
+const auditTarget={...auditMon,key:'SPECIES_SNORLAX'}
+it('checks every listed priority and all native hit counts',()=>{
+ const moves=read('moves')
+ let multi=0,positive=0
+ for(const move of moves){
+  const line=matchup(engine,{...auditMon,hiddenType:'Water',moves:[move.id]},auditTarget,{playerTeam:[auditMon,auditTarget]}).outgoing[0]
+  if(move.priority>0)positive++
+  expect(line.priority,move.name).toBe(move.priority)
+  if(['Multi Hit','Double Hit','Triple Kick','Ten Hits','Beat Up'].includes(move.effect)||['Twineedle','Cross Poison','Double Iron Bash','Double Shock','Rapid River','Chiller'].includes(move.name)){
+   multi++
+   expect(line.hitCount,move.name).toBeGreaterThan(1)
+   expect(line.result.weights.reduce((a:number,b:number)=>a+b,0),move.name).toBeCloseTo(1,9)
+   expect(line.maxDamageHp,move.name).toBeGreaterThan(line.menu.max)
+  }
+ }
+ expect([moves.length,positive,multi]).toEqual([1040,77,55])
+})
+it('uses the correct Fury Swipes counts and independent rolls',()=>{
+ for(const [ability,item,min] of [['','',2],['Skill Link','',5],['','Loaded Dice',4],['Parental Bond','',2]] as const){
+  const r=engine.damage({...auditMon,ability,item},auditTarget,'Fury Swipes')
+  expect(r.minHits).toBe(min)
+  expect(r.result.rolls[0]).toBe(min*Math.floor(r.firstHitMax*.85))
+  expect(r.result.rolls.at(-1)).toBe(5*r.firstHitMax)
+ }
+})
+it('handles escalating hits, fixed counts and consumed priority',()=>{
+ const hit=(name:string,ability:string,changes={})=>engine.damage({...auditMon,ability,...changes},auditTarget,name)
+ expect(hit('Triple Axel','Skill Link').result.rolls.at(-1)).toBeGreaterThan(3*hit('Triple Axel','Skill Link').firstHitMax)
+ expect(hit('Surging Strikes','Skill Link').hitCount).toBe(3)
+ expect(hit('Water Shuriken','Giant Shuriken').hitCount).toBe(1)
+ expect(hit('Bite','Coil Up').priority).toBe(1)
+ expect(hit('Bite','Coil Up',{priorityUsed:true}).priority).toBe(0)
+ expect(hit('Air Slash','Gale Wings').priority).toBe(1)
+ expect(hit('Air Slash','Gale Wings',{hp:1}).priority).toBe(0)
+ expect(hit('Tackle','Overwatch',{turn:2}).priority).toBe(0)
+ expect(hit('Tackle','Overwatch',{turn:1}).priority).toBe(1)
+ expect(hit('Growl','Prankster').priority).toBe(0)
+ expect(hit('Charm','Prankster').priority).toBe(1)
+ expect(hit('Recover','Triage').priority).toBe(3)
+})

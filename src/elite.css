@@ -141,3 +141,6 @@
 .er-pc-grid small{display:block;line-height:1.55}
 .er-pc-grid .er-dealt{color:#70e1ac}
 .er-pc-grid .er-received{color:#ff9797}
+
+#root .shell .er-priority{display:inline-flex;align-items:center;vertical-align:middle;gap:2px;margin:2px 4px;padding:2px 5px;border-radius:6px;font-size:11px;font-weight:800;line-height:1.2;color:#ffdc81;background:#49351e;white-space:nowrap;cursor:help}
+#root .shell .er-priority.boosted{color:#f3d9ff;background:#52356a}
