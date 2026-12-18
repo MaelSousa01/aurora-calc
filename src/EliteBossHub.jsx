@@ -1,3 +1,4 @@
+import {BossTypes,eliteTypeTeam} from './BossTypes'
 import {resolveTeam} from './eliteBattle.mjs'
 import {Effect,Innates} from './CalculatorHint'
 import React,{useState} from 'react'
@@ -41,6 +42,7 @@ export function EliteBossHub({engine,trainer,routes,choose,trainers,opts,art,spe
  <button className="primary" onClick={()=>openCalc(t,0)}>Ouvrir le calculateur <ArrowRight size={14}/></button></div>
  {resolveTeam(t,chosen).fallback&&<p className="battle-effect">Variante indisponible · Équipe Ace affichée</p>}
  {chosen==='hell'&&t.hellSkills?.length>0&&<p className="battle-effect">{t.hellSkills.map(x=>x.skill).join(' · ')}</p>}
+ <BossTypes team={eliteTypeTeam(members(t),species,engine,display)} chart={engine.data['type-chart']}/>
  <div className="boss-detail-grid er-team-grid">{members(t).map((m,i)=>{
  const sp=species.get(m.species)
  const priority=mv=>{
